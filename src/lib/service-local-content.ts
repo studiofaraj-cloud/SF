@@ -64,6 +64,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
       { href: '/siti-web/imprese-di-ristrutturazione', label: 'Siti per imprese di ristrutturazione' },
       { href: '/servizi/e-commerce', label: 'E-commerce su misura' },
       { href: '/servizi/software-gestionale', label: 'Software gestionale' },
+      { href: '/servizi/sviluppo-nextjs-react', label: 'Sviluppo Next.js e React' },
     ],
   },
   ecommerce: {

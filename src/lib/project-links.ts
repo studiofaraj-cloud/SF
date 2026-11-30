@@ -18,9 +18,9 @@ export const SECTOR_PAGES = {
 export type SectorSlug = keyof typeof SECTOR_PAGES;
 
 export const PROJECT_LINKS: Record<string, { services: ServiceSlug[]; sectors?: SectorSlug[] }> = {
-  'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim': { services: ['sviluppo-web', 'software-gestionale'] },
+  'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim': { services: ['sviluppo-web', 'software-gestionale', 'sviluppo-nextjs-react'] },
   'sito-web-per-unimpresa-di-pulizie-adc-service': { services: ['sviluppo-web', 'software-gestionale', 'seo-marketing'] },
-  'menu-digitale-ristorante-bella-napoli-da-luigi-a-wrzburg': { services: ['sviluppo-web', 'design-ui-ux'] },
+  'menu-digitale-ristorante-bella-napoli-da-luigi-a-wrzburg': { services: ['sviluppo-web', 'design-ui-ux', 'sviluppo-nextjs-react'] },
   'sito-web-per-serramentista-in-romagna-a-infissi-gambettola': { services: ['sviluppo-web', 'seo-marketing'], sectors: ['edilizia'] },
   'sito-web-di-colosimo-peinture-a-ginevra': { services: ['sviluppo-web', 'design-ui-ux'], sectors: ['imprese-di-ristrutturazione'] },
   'ecommerce-personalizzato-di-olio-di-valeria': { services: ['e-commerce'] },
@@ -45,4 +45,6 @@ export const SERVICE_PROJECTS: Partial<Record<ServiceSlug, string[]>> = {
   ],
   'seo-marketing': ['sito-web-per-serramentista-in-romagna-a-infissi-gambettola', 'sito-web-per-unimpresa-di-pulizie-adc-service'],
   'ai-automazione': ['corso-italiamo'],
+  // The case studies whose own technology list says Next.js.
+  'sviluppo-nextjs-react': ['menu-digitale-ristorante-bella-napoli-da-luigi-a-wrzburg'],
 };

@@ -10,6 +10,7 @@ export type ServiceSlug =
   | 'sviluppo-web'
   | 'e-commerce'
   | 'software-gestionale'
+  | 'sviluppo-nextjs-react'
   | 'design-ui-ux'
   | 'seo-marketing'
   | 'ai-automazione'
@@ -55,6 +56,16 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     },
     itOnly: true,
     quoteValue: 'altro',
+    proof: 'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim',
+  },
+  'sviluppo-nextjs-react': {
+    name: { it: 'Sviluppo Next.js e React', en: 'Next.js and React development' },
+    line: {
+      it: 'Siti, e-commerce e web app con Next.js, React e TypeScript, e il backend adatto a ogni progetto.',
+      en: 'Websites, e-commerce and web apps with Next.js, React and TypeScript, and the right backend for each project.',
+    },
+    itOnly: true,
+    quoteValue: 'sviluppo-web',
     proof: 'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim',
   },
   'design-ui-ux': {
@@ -119,7 +130,7 @@ export const SERVICE_GROUPS: {
     id: 'build',
     title: { it: 'Costruire', en: 'Build' },
     about: { it: 'Il prodotto, dal sito al gestionale.', en: 'The product, from website to business system.' },
-    services: ['sviluppo-web', 'e-commerce', 'software-gestionale', 'design-ui-ux'],
+    services: ['sviluppo-web', 'e-commerce', 'software-gestionale', 'sviluppo-nextjs-react', 'design-ui-ux'],
   },
   {
     id: 'grow',

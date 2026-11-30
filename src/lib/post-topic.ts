@@ -30,6 +30,7 @@ const SERVICE_LABELS: Record<ServiceSlug, string> = {
   'sviluppo-web': 'Sviluppo siti web a Padova',
   'e-commerce': 'Realizzazione e-commerce su misura',
   'software-gestionale': 'Software gestionale su misura',
+  'sviluppo-nextjs-react': 'Sviluppo Next.js e React',
   'design-ui-ux': 'Web designer a Padova',
   'seo-marketing': 'SEO e web marketing a Padova',
   'ai-automazione': 'AI e automazione per le aziende',

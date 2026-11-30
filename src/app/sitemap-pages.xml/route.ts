@@ -133,6 +133,7 @@ export async function GET() {
     { url: '/siti-web/geometri', priority: '0.8', changefreq: 'monthly' },
     { url: '/dall-idea-al-progetto', priority: '0.8', changefreq: 'monthly' },
     { url: '/servizi/software-gestionale', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/sviluppo-nextjs-react', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
   ];
 
   const all = [...staticPages, ...servicePages];

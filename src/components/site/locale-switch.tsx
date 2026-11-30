@@ -8,6 +8,7 @@ import type { Locale } from '@/i18n/config';
 // Published in Italian only: the English link for these goes to the closest English page.
 const IT_ONLY: [prefix: string, fallback: string][] = [
   ['/servizi/software-gestionale', '/servizi'],
+  ['/servizi/sviluppo-nextjs-react', '/servizi'],
   ['/siti-web', '/servizi'],
   ['/dall-idea-al-progetto', '/'],
   ['/quanto-costa-un-sito-web', '/'],

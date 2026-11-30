@@ -23,6 +23,7 @@
 - [Custom websites](https://studiofaraj.it/it/servizi/sviluppo-web): company websites and web applications.
 - [E-commerce](https://studiofaraj.it/it/servizi/e-commerce): complete online stores, from catalogue to payments, without third-party store platforms.
 - [Business software](https://studiofaraj.it/it/servizi/software-gestionale): management systems and CRMs built around the client's process (jobs, clients, work progress).
+- [Next.js and React development](https://studiofaraj.it/it/servizi/sviluppo-nextjs-react): websites, e-commerce, web apps and business software built with Next.js, React and TypeScript; Astro or plain HTML, CSS and JavaScript for content sites; Node.js, Express, Python or Java on the back end.
 - [UI/UX design](https://studiofaraj.it/it/servizi/design-ui-ux): interfaces designed for every device before any code is written.
 - [SEO and web marketing](https://studiofaraj.it/it/servizi/seo-marketing): search visibility and measurable campaigns.
 - [AI and automation](https://studiofaraj.it/it/servizi/ai-automazione): chatbots, analysis and automations inside the tools a business already uses.
