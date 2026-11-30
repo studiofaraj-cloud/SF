@@ -35,6 +35,10 @@ export const revalidate = 0;
 // Update these when the page copy is meaningfully changed.
 // 2026-09-28: the redesigned pages (home, chi siamo, contatti, servizi, blog) went live.
 const STATIC_PAGE_LASTMOD = '2026-09-28';
+// 2026-11-30: service names in the menu, footer and home services section
+// changed ("Web design e UI/UX", "Consulenza informatica"), with new copy on
+// the design and consulting pages and a guide link on /siti-web/imprese-edili.
+const SERVICES_LASTMOD = '2026-11-30';
 
 interface StaticPage {
   url: string;
@@ -72,7 +76,7 @@ export async function GET() {
   );
 
   const staticPages: StaticPage[] = [
-    { url: '', priority: '1.0', changefreq: 'weekly' },
+    { url: '', priority: '1.0', changefreq: 'weekly', lastmod: SERVICES_LASTMOD },
     { url: '/chi-siamo', priority: '0.8', changefreq: 'monthly' },
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
@@ -83,7 +87,7 @@ export async function GET() {
       changefreq: 'weekly',
       computedLastmod: companiesIndexLastmod,
     },
-    { url: '/servizi', priority: '0.9', changefreq: 'monthly' },
+    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/faq', priority: '0.7', changefreq: 'monthly' },
     {
       url: '/projects',
@@ -103,14 +107,14 @@ export async function GET() {
   ];
 
   const servicePages: StaticPage[] = [
-    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly' },
-    { url: '/servizi/e-commerce', priority: '0.9', changefreq: 'monthly' },
-    { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly' },
-    { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly' },
-    { url: '/servizi/ai-automazione', priority: '0.9', changefreq: 'monthly' },
-    { url: '/servizi/manutenzione', priority: '0.8', changefreq: 'monthly' },
-    { url: '/servizi/hosting-cloud', priority: '0.8', changefreq: 'monthly' },
-    { url: '/servizi/consulenza', priority: '0.8', changefreq: 'monthly' },
+    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/e-commerce', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/ai-automazione', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/manutenzione', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/hosting-cloud', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/consulenza', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
   ];
 
   /**
@@ -125,10 +129,10 @@ export async function GET() {
     { url: '/quanto-costa-un-sito-web', priority: '0.9', changefreq: 'monthly' },
     { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/siti-web/imprese-di-ristrutturazione', priority: '0.8', changefreq: 'monthly' },
-    { url: '/siti-web/imprese-edili', priority: '0.8', changefreq: 'monthly' },
+    { url: '/siti-web/imprese-edili', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/siti-web/geometri', priority: '0.8', changefreq: 'monthly' },
     { url: '/dall-idea-al-progetto', priority: '0.8', changefreq: 'monthly' },
-    { url: '/servizi/software-gestionale', priority: '0.8', changefreq: 'monthly' },
+    { url: '/servizi/software-gestionale', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
   ];
 
   const all = [...staticPages, ...servicePages];
