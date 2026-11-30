@@ -39,7 +39,7 @@ const COPY = {
     all: 'Tutti gli articoli',
     more: 'Continua a leggere',
     topic: { service: 'Il servizio', sector: 'Per il tuo settore', guide: 'La guida' },
-    topicCta: 'Scopri come lavoriamo',
+    topicCta: { service: 'Scopri come lavoriamo', sector: 'Scopri come lavoriamo', guide: 'Leggi la guida' },
   },
   en: {
     minutes: (n: number) => `${n} min read`,
@@ -51,7 +51,7 @@ const COPY = {
     all: 'All articles',
     more: 'Keep reading',
     topic: { service: 'The service', sector: 'For your sector', guide: 'The guide' },
-    topicCta: 'See how we work',
+    topicCta: { service: 'See how we work', sector: 'See how we work', guide: 'Read the guide' },
   },
 } as const;
 
@@ -253,7 +253,7 @@ export default async function BlogPostPage({ params }: Props) {
                   href={getLocalizedPath(topic.path, 'it')}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-opacity hover:opacity-80"
                 >
-                  {copy.topicCta} <span aria-hidden>→</span>
+                  {copy.topicCta[topic.kind]} <span aria-hidden>→</span>
                 </Link>
               </aside>
             )}
