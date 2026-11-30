@@ -78,7 +78,9 @@ export async function GET() {
     { path: '/sitemap-pages.xml',     lastmod: pagesLastmod },
     { path: '/sitemap-blog.xml',      lastmod: blogLastmod },
     { path: '/sitemap-projects.xml',  lastmod: projectsLastmod },
-    { path: '/sitemap-companies.xml', lastmod: companiesLastmod },
+    // Listed only when there is a published profile: an empty sitemap dated
+    // 1970 tells Google nothing and looks like a broken one.
+    ...(companies.length > 0 ? [{ path: '/sitemap-companies.xml', lastmod: companiesLastmod }] : []),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

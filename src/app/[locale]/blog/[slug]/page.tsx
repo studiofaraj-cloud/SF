@@ -23,6 +23,8 @@ import { formatPostDate, readingMinutes, toListItem } from '@/lib/blog-list';
 import { getLocalizedPath } from '@/lib/i18n-helpers';
 import { cleanBlogDoc, type JSONNode } from '@/lib/blog-content';
 import { articleOutline, parseTiptap, type TiptapDocument } from '@/lib/tiptap-outline';
+import { postTopic, relatedPosts } from '@/lib/post-topic';
+import { FOUNDER, isStudioAuthor } from '@/lib/seo';
 
 const MONO = 'font-mono text-[11px] uppercase tracking-[0.16em]';
 
@@ -36,6 +38,8 @@ const COPY = {
     published: 'pubblicato il',
     all: 'Tutti gli articoli',
     more: 'Continua a leggere',
+    topic: { service: 'Il servizio', sector: 'Per il tuo settore', guide: 'La guida' },
+    topicCta: 'Scopri come lavoriamo',
   },
   en: {
     minutes: (n: number) => `${n} min read`,
@@ -46,6 +50,8 @@ const COPY = {
     published: 'published on',
     all: 'All articles',
     more: 'Keep reading',
+    topic: { service: 'The service', sector: 'For your sector', guide: 'The guide' },
+    topicCta: 'See how we work',
   },
 } as const;
 
@@ -128,13 +134,12 @@ export default async function BlogPostPage({ params }: Props) {
   const blog: Blog | null = await getBlogBySlugAction(slug);
   if (!blog || !blog.published) notFound();
 
-  // Other published posts, newest first (non-critical).
+  // The page this post works for, and other posts on the same topic first
+  // (non-critical: without them the section is left out).
+  const topic = postTopic(blog);
   let related: Blog[] = [];
   try {
-    related = ((await getBlogsAction()) as Blog[])
-      .filter((b) => b.published && b.slug !== slug)
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .slice(0, 3);
+    related = relatedPosts(blog, (await getBlogsAction()) as Blog[]);
   } catch {
     // leave the section out
   }
@@ -154,7 +159,7 @@ export default async function BlogPostPage({ params }: Props) {
     blog.featuredImage || siteConfig.ogImage,
     blog.createdAt,
     blog.updatedAt,
-    siteConfig.name,
+    blog.author,
     blog.gallery,
   );
   const breadcrumbSD = generateStructuredDataBreadcrumbList([
@@ -235,9 +240,34 @@ export default async function BlogPostPage({ params }: Props) {
               </section>
             )}
 
+            {topic && (
+              <aside aria-label={copy.topic[topic.kind]} className="mt-16 rounded-2xl bg-navy p-7 text-white md:p-9">
+                <p className={`${MONO} text-white/55`}>{copy.topic[topic.kind]}</p>
+                <p className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.02em] md:text-[1.75rem]">
+                  <Link href={getLocalizedPath(topic.path, 'it')} className="underline decoration-white/30 decoration-2 underline-offset-[6px] transition-colors hover:decoration-white">
+                    {topic.label}
+                  </Link>
+                </p>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-white/70">{topic.line}</p>
+                <Link
+                  href={getLocalizedPath(topic.path, 'it')}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-opacity hover:opacity-80"
+                >
+                  {copy.topicCta} <span aria-hidden>→</span>
+                </Link>
+              </aside>
+            )}
+
             <footer className="mt-16 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
               <p>
-                {copy.by} <span className="font-medium text-foreground">{blog.author || siteConfig.name}</span>, {copy.published}{' '}
+                {copy.by}{' '}
+                {blog.author === FOUNDER.name ? (
+                  <Link href={getLocalizedPath(FOUNDER.path, 'it')} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary">
+                    {blog.author}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-foreground">{isStudioAuthor(blog.author) ? siteConfig.name : blog.author}</span>
+                )}, {copy.published}{' '}
                 <time dateTime={blog.createdAt}>{date}</time>
               </p>
               <Link

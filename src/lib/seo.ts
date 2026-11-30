@@ -395,7 +395,7 @@ export function generateStructuredDataLocalBusiness(
       itemListElement: [
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'Sviluppo Web Full-Stack su Misura' : 'Custom Full-Stack Web Development' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'E-Commerce Personalizzato' : 'Custom E-Commerce' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'Design UI/UX' : 'UI/UX Design' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'Web design e UI/UX' : 'Web and UI/UX design' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'SEO e Web Marketing' : 'SEO & Web Marketing' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'AI e Automazione' : 'AI & Automation' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: locale === 'it' ? 'Hosting Gestito e Cloud' : 'Managed Hosting & Cloud' } },
@@ -428,6 +428,15 @@ export function generateStructuredDataService(name: string, description: string,
   };
 }
 
+/** The founder, as /chi-siamo presents him: the one person a post can be credited to with a profile behind it. */
+export const FOUNDER = { name: 'Hussein Faraj', path: '/chi-siamo' } as const;
+
+/** "Studio Faraj", "Studio Faraj Team" or no byline: the studio, not a person. */
+export function isStudioAuthor(author?: string | null): boolean {
+  const name = (author ?? '').trim().toLowerCase();
+  return !name || name.startsWith(siteConfig.name.toLowerCase());
+}
+
 export function generateStructuredDataBlogPosting(
   title: string,
   description: string,
@@ -454,10 +463,16 @@ export function generateStructuredDataBlogPosting(
     // guidance on who-wrote-this leans on identifiable authors, and for a small
     // studio that is one of the few E-E-A-T signals available. Posts with no
     // byline stay attributed to the Organization rather than inventing one.
-    author:
-      author && author !== siteConfig.name
-        ? { '@type': 'Person', name: author }
-        : { '@type': 'Organization', name: siteConfig.name },
+    author: isStudioAuthor(author)
+      ? { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url }
+      : {
+          '@type': 'Person',
+          name: author!.trim(),
+          ...(author!.trim() === FOUNDER.name && {
+            url: `${siteConfig.url}/it${FOUNDER.path}`,
+            worksFor: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          }),
+        },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.name,

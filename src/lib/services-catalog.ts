@@ -58,7 +58,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     proof: 'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim',
   },
   'design-ui-ux': {
-    name: { it: 'Design UI/UX', en: 'UI/UX design' },
+    name: { it: 'Web design e UI/UX', en: 'Web and UI/UX design' },
     line: {
       it: 'Interfacce chiare, progettate per ogni dispositivo prima di scrivere codice.',
       en: 'Clear interfaces, designed for every device before any code is written.',
@@ -100,7 +100,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     quoteValue: 'manutenzione',
   },
   consulenza: {
-    name: { it: 'Consulenza', en: 'Consulting' },
+    name: { it: 'Consulenza informatica', en: 'IT consulting' },
     line: {
       it: 'Ti affianchiamo nelle scelte strategiche e tecnologiche, dall’analisi in poi.',
       en: 'We support your strategic and technical decisions, from analysis onwards.',

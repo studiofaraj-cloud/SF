@@ -130,12 +130,17 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
   },
 
   designUIUX: {
-    heading: 'Web design a Padova:',
+    heading: 'Web designer a Padova:',
     headingHighlight: 'siti chiari, che portano contatti',
     paragraphs: [
       'Un buon web design non si misura da quanto è bello il sito, ma da quanto è facile per un visitatore capire cosa fai e contattarti. Progettiamo interfacce per siti e applicazioni partendo da chi le userà: cosa cerca, da quale dispositivo arriva, cosa lo convince a scriverti o a comprare.',
       'Il lavoro parte da un’analisi del tuo brand, dei concorrenti e del pubblico, passa per wireframe e prototipi interattivi e arriva al design definitivo, con tutte le specifiche per lo sviluppo. Vedi e provi il sito prima che venga scritta una riga di codice, quando le modifiche costano poco.',
       'Seguiamo aziende e professionisti di Padova e del Veneto sia per siti vetrina e landing page sia per web app, gestionali ed e-commerce più complessi. Ogni progetto è responsive e attento all’accessibilità, perché una parte crescente dei tuoi clienti arriva da smartphone.',
+      {
+        before: 'Quando il sito deve soprattutto portare richieste di preventivo, il design parte da lì: cosa vede chi arriva, in che ordine, e quanto è facile scriverti. Ne parliamo in ',
+        link: { href: '/blog/landing-page-quando-serve-come-farla-convertire', label: 'quando basta una landing page e come farla convertire' },
+        after: '.',
+      },
     ],
     points: [
       { title: 'Prima il prototipo', body: 'Provi la navigazione su un prototipo cliccabile e decidi con noi prima dello sviluppo.' },
@@ -144,6 +149,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     ],
     faqs: [
       { question: 'Quanto tempo serve per il design di un sito?', answer: 'Per un sito vetrina o una landing page 1–2 settimane; per una web app o un e-commerce completo 3–5 settimane, in base al numero di schermate.' },
+      { question: 'Meglio un web designer freelance o uno studio?', answer: 'Conta meno l’etichetta e più chi fa cosa. Da noi chi progetta il design lavora con chi scrive il codice, e hai un unico referente dall’inizio alla fine: quello che approvi sul prototipo è quello che va online, senza passaggi di mano tra un grafico e uno sviluppatore.' },
       { question: 'Posso fare solo il design e far sviluppare il sito a qualcun altro?', answer: 'Sì. Consegniamo file e specifiche pronte per qualsiasi sviluppatore. Se preferisci, sviluppiamo noi anche il sito.' },
       { question: 'Quante revisioni sono incluse?', answer: 'Il numero di revisioni è indicato nel preventivo, in base alla dimensione del progetto. Lavorando su wireframe e prototipi, la maggior parte delle modifiche si fa prima dello sviluppo, quando costa poco.' },
     ],
@@ -183,7 +189,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     heading: 'Consulenza informatica a Padova:',
     headingHighlight: 'decisioni tecniche prese con i dati giusti',
     paragraphs: [
-      'Scegliere il software sbagliato, o il fornitore sbagliato, costa caro e si scopre tardi. La consulenza serve a prendere queste decisioni prima di spendere: che tipo di sito o applicazione ti serve davvero, quali tecnologie usare, cosa conviene sviluppare su misura e cosa invece acquistare.',
+      'Scegliere il software sbagliato, o il fornitore sbagliato, costa caro e si scopre tardi. La consulenza informatica (o consulenza IT) serve a prendere queste decisioni prima di spendere: che tipo di sito o applicazione ti serve davvero, quali tecnologie usare, cosa conviene sviluppare su misura e cosa invece acquistare.',
       'Partiamo da una call per capire il tuo business e i tuoi obiettivi. Poi analizziamo la situazione attuale — sito, strumenti, processi, concorrenti — e ti consegniamo una roadmap con priorità, stime di costo e tempi. Se vuoi, ti affianchiamo anche durante la realizzazione, con noi o con altri fornitori.',
       'Siamo a Padova e seguiamo aziende, professionisti e startup in tutto il Veneto: da chi deve digitalizzare un processo interno a chi sta valutando preventivi di altri fornitori e vuole un parere indipendente.',
     ],

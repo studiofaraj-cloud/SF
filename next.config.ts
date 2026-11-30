@@ -138,6 +138,10 @@ const nextConfig: NextConfig = {
       // A post that competed with the service page for "sviluppo siti web
       // Padova": its useful content moved there (the post is unpublished).
       { source: '/:locale(it|en)/blog/sviluppo-sito-web-padova-studio-faraj', destination: '/it/servizi/sviluppo-web', permanent: true },
+      // Its successor (published 2026-04) did the same: 20 impressions and no
+      // clicks in three months while the service page sat lower for the same
+      // searches. Unpublish it in the admin too, so it leaves the sitemap.
+      { source: '/:locale(it|en)/blog/sviluppo-siti-web-padova-studio-faraj', destination: '/it/servizi/sviluppo-web', permanent: true },
       // Posts and case studies exist in Italian only. The /en URLs used to
       // serve the Italian text as an English page; they now lead to the one
       // real page. Drop these rules for a slug once it has a translation.

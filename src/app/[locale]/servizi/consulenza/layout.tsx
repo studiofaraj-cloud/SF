@@ -67,9 +67,9 @@ export default async function ConsulenzaLayout({
   setRequestLocale(currentLocale);
 
   const serviceData = generateStructuredDataService(
-    currentLocale === 'it' ? 'Consulenza' : 'Consulting',
+    currentLocale === 'it' ? 'Consulenza informatica' : 'IT consulting',
     currentLocale === 'it'
-      ? 'Consulenza digitale per aziende e professionisti. Analisi, strategia e pianificazione per progetti web di successo.'
+      ? 'Consulenza informatica a Padova per aziende e professionisti: audit tecnologico, scelta delle tecnologie, revisione di preventivi e roadmap con priorità, costi e tempi.'
       : 'Digital consulting for companies and professionals. Analysis, strategy and planning for successful web projects.',
     `${siteConfig.url}/${currentLocale}/servizi/consulenza`,
     currentLocale
@@ -78,7 +78,7 @@ export default async function ConsulenzaLayout({
   const breadcrumbData = generateStructuredDataBreadcrumbList([
     { name: currentLocale === 'it' ? 'Home' : 'Home', url: `${siteConfig.url}/${currentLocale}` },
     { name: currentLocale === 'it' ? 'Servizi' : 'Services', url: `${siteConfig.url}/${currentLocale}/servizi` },
-    { name: currentLocale === 'it' ? 'Consulenza' : 'Consulting', url: `${siteConfig.url}/${currentLocale}/servizi/consulenza` },
+    { name: currentLocale === 'it' ? 'Consulenza informatica' : 'IT consulting', url: `${siteConfig.url}/${currentLocale}/servizi/consulenza` },
   ]);
 
   return (

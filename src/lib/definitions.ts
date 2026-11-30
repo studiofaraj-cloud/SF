@@ -35,6 +35,11 @@ export type Blog = {
   /** What Google shows, when it should differ from the title / summary. */
   seoTitle?: string;
   seoDescription?: string;
+  /**
+   * The service or sector page this post supports (e.g. /servizi/seo-marketing),
+   * see src/lib/post-topic.ts. Empty = the first such page linked in the text.
+   */
+  topic?: string;
   createdAt: string;
   updatedAt: string;
 };

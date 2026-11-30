@@ -38,6 +38,7 @@ import { sendTransactionalEmails, normalizeLocale } from './email/send';
 import { redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { uploadFile, type ImageMetadata } from './storage';
+import { topicPathOf } from './post-topic';
 import { logError, getFirebaseErrorMessage } from './error-logger';
 import { notifyContentPublished } from './indexnow';
 import { cleanBlogContent } from './blog-content';
@@ -298,6 +299,13 @@ const BlogSchema = z.object({
     author: z.string().trim().optional().default('Studio Faraj'),
     seoTitle: z.string().trim().max(70, 'Il titolo SEO può avere al massimo 70 caratteri.').optional().default(''),
     seoDescription: z.string().trim().max(200, 'La descrizione SEO può avere al massimo 200 caratteri.').optional().default(''),
+    // A page from TOPIC_PAGES (src/lib/post-topic.ts), or empty.
+    topic: z
+        .string()
+        .trim()
+        .optional()
+        .default('')
+        .refine((v) => !v || topicPathOf(v) === v, 'Scegli una pagina dall’elenco.'),
 });
 
 type BlogFormResult = { message: string; errors?: Record<string, string[] | undefined> };
@@ -319,6 +327,7 @@ async function readBlogForm(formData: FormData, id?: string) {
         author: formData.get('author') || 'Studio Faraj',
         seoTitle: formData.get('seoTitle') ?? '',
         seoDescription: formData.get('seoDescription') ?? '',
+        topic: formData.get('topic') ?? '',
     });
     if (!validated.success) {
         return { error: { errors: validated.error.flatten().fieldErrors, message: 'Controlla i campi segnati in rosso.' } satisfies BlogFormResult };

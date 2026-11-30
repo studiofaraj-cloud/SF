@@ -20,6 +20,7 @@ import { SlugInput } from '@/components/admin/slug-input';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import type { Blog } from '@/lib/definitions';
+import { TOPIC_PAGES, postTopic } from '@/lib/post-topic';
 
 const EMPTY_CONTENT = '{"type":"doc","content":[{"type":"paragraph"}]}';
 
@@ -33,6 +34,56 @@ function SubmitButton({ busy }: { busy: boolean }) {
       {pending || busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
       {busy ? 'Caricamento immagini…' : pending ? 'Salvataggio…' : 'Salva articolo'}
     </Button>
+  );
+}
+
+/**
+ * The page the post works for: a box at the end of the post links to it, and
+ * related posts are picked by it. Empty = the first such page linked in the text.
+ */
+function TopicField({ defaultValue, content, error }: { defaultValue: string; content: string; error?: string[] }) {
+  const [value, setValue] = useState(defaultValue);
+  const auto = value ? null : postTopic({ content });
+  const groups = [
+    { label: 'Servizi', kind: 'service' },
+    { label: 'Settori', kind: 'sector' },
+    { label: 'Guide', kind: 'guide' },
+  ] as const;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Pagina collegata</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <Label htmlFor="topic">L’articolo porta lettori a</Label>
+        <select
+          id="topic"
+          name="topic"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <option value="">Automatica (primo link nel testo)</option>
+          {groups.map((g) => (
+            <optgroup key={g.kind} label={g.label}>
+              {TOPIC_PAGES.filter((p) => p.kind === g.kind).map((p) => (
+                <option key={p.path} value={p.path}>
+                  {p.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <FieldError errors={error} />
+        <p className="text-xs text-muted-foreground">
+          {value
+            ? 'In fondo all’articolo compare un riquadro con il link a questa pagina; gli articoli correlati sono scelti sullo stesso tema.'
+            : auto
+              ? `Ora: ${auto.label}, dal primo link nel testo.`
+              : 'Nessun link a un servizio nel testo: niente riquadro in fondo. Scegli la pagina del servizio che l’articolo sostiene.'}
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -291,6 +342,7 @@ export function BlogForm({
               <p className="mt-2 text-xs text-muted-foreground">Spento: l’articolo resta una bozza, visibile solo qui.</p>
             </CardContent>
           </Card>
+          <TopicField defaultValue={blog?.topic ?? ''} content={content} error={errors.topic} />
           <Card>
             <CardHeader>
               <CardTitle>Immagini</CardTitle>

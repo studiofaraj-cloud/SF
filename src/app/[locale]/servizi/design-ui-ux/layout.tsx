@@ -65,9 +65,9 @@ export default async function DesignUIUXLayout({
   setRequestLocale(currentLocale);
 
   const serviceData = generateStructuredDataService(
-    currentLocale === 'it' ? 'Design UI/UX' : 'UI/UX Design',
+    currentLocale === 'it' ? 'Web design e UI/UX' : 'Web and UI/UX design',
     currentLocale === 'it'
-      ? 'Design UI/UX moderno e user-friendly per siti web e applicazioni. Creiamo interfacce intuitive che migliorano l\'esperienza utente e aumentano le conversioni.'
+      ? 'Web design e UI/UX a Padova per siti web e applicazioni: interfacce chiare, progettate su prototipo prima dello sviluppo, per portare contatti su desktop e mobile.'
       : 'Modern and user-friendly UI/UX design for websites and applications. We create intuitive interfaces that improve user experience and increase conversions.',
     `${siteConfig.url}/${currentLocale}/servizi/design-ui-ux`,
     currentLocale
@@ -76,7 +76,7 @@ export default async function DesignUIUXLayout({
   const breadcrumbData = generateStructuredDataBreadcrumbList([
     { name: currentLocale === 'it' ? 'Home' : 'Home', url: `${siteConfig.url}/${currentLocale}` },
     { name: currentLocale === 'it' ? 'Servizi' : 'Services', url: `${siteConfig.url}/${currentLocale}/servizi` },
-    { name: currentLocale === 'it' ? 'Design UI/UX' : 'UI/UX Design', url: `${siteConfig.url}/${currentLocale}/servizi/design-ui-ux` },
+    { name: currentLocale === 'it' ? 'Web design e UI/UX' : 'Web and UI/UX design', url: `${siteConfig.url}/${currentLocale}/servizi/design-ui-ux` },
   ]);
 
   return (
