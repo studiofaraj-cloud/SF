@@ -286,8 +286,8 @@ export default async function GeometriPage({ params }: Props) {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href={getLocalizedPath('/pagine-aziendali', 'it')}>
-                  Parti da una pagina aziendale
+                <Link href={getLocalizedPath('/blog/landing-page-quando-serve-come-farla-convertire', 'it')}>
+                  Basta una landing page?
                 </Link>
               </Button>
             </div>

@@ -1,7 +1,6 @@
 import {
   getBlogsAction,
   getProjectsAction,
-  getPublishedCompanyProfilesAction,
 } from '@/lib/actions';
 import { locales } from '@/i18n/config';
 import {
@@ -21,7 +20,7 @@ export const revalidate = 0;
  * For non-index static pages (home, /chi-siamo, /contatti, etc.) the lastmod
  * is a hardcoded date reflecting the last real content change. Bump it when
  * you meaningfully edit the page copy. For index pages that surface dynamic
- * lists (/blog, /projects, /pagine-aziendali) we compute lastmod from the
+ * lists (/blog, /projects) we compute lastmod from the
  * latest item, so the index page is treated as "changed" when new content
  * is added.
  *
@@ -52,11 +51,7 @@ interface StaticPage {
 
 export async function GET() {
   // Fetch dynamic lists once so we can derive accurate lastmod for index pages.
-  const [blogs, projects, companies] = await Promise.all([
-    getBlogsAction(),
-    getProjectsAction(),
-    getPublishedCompanyProfilesAction(),
-  ]);
+  const [blogs, projects] = await Promise.all([getBlogsAction(), getProjectsAction()]);
 
   const publishedBlogs = blogs.filter((b) => b.published);
   const publishedProjects = projects.filter((p) => p.published);
@@ -70,10 +65,6 @@ export async function GET() {
     publishedProjects.flatMap((p) => [p.updatedAt, p.createdAt]),
     STATIC_PAGE_LASTMOD,
   );
-  const companiesIndexLastmod = maxLastmod(
-    companies.flatMap((c) => [c.updatedAt, c.publishedAt]),
-    STATIC_PAGE_LASTMOD,
-  );
 
   const staticPages: StaticPage[] = [
     { url: '', priority: '1.0', changefreq: 'weekly', lastmod: SERVICES_LASTMOD },
@@ -81,12 +72,6 @@ export async function GET() {
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
-    {
-      url: '/pagine-aziendali',
-      priority: '0.95',
-      changefreq: 'weekly',
-      computedLastmod: companiesIndexLastmod,
-    },
     { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/faq', priority: '0.7', changefreq: 'monthly' },
     {

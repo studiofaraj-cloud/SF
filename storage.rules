@@ -7,9 +7,6 @@ rules_version = '2';
 //
 //   images/**, gallery/**    site images (blog, projects, slides, editor):
 //                            anyone reads a file (no listing), admins write
-//   companies/{uid}/**       a client's company-page logo and cover:
-//                            anyone reads a file (no listing), the
-//                            owner and admins write
 //   clients/{uid}/**         a client's files in the client area: the owner
 //                            and admins only
 //   requests/{requestId}/**  attachments on a service request: the request's
@@ -54,14 +51,6 @@ service firebase.storage {
     match /gallery/{path=**} {
       allow get: if true;
       allow write: if isAdmin() && (isDelete() || isImageUnder(10));
-    }
-
-    // Company-page images: public, written by the page's owner (images up to 5 MB).
-    match /companies/{uid}/{path=**} {
-      allow get: if true;
-      allow write: if (request.auth.uid == uid || isAdmin())
-        && isAuthenticated()
-        && (isDelete() || isImageUnder(5));
     }
 
     // Client-area files: private to the client and admins (up to 25 MB).

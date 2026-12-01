@@ -1,7 +1,6 @@
 import {
   getBlogsAction,
   getProjectsAction,
-  getPublishedCompanyProfilesAction,
 } from '@/lib/actions';
 import {
   SITE_URL,
@@ -14,11 +13,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 /**
- * SITEMAP INDEX — entry point that lists the 4 per-category sub-sitemaps:
+ * SITEMAP INDEX — entry point that lists the 3 per-category sub-sitemaps:
  *   /sitemap-pages.xml     static pages + service pages
  *   /sitemap-blog.xml      blog posts
  *   /sitemap-projects.xml  projects
- *   /sitemap-companies.xml company profiles (single-locale, /c/[slug])
  *
  * Each entry carries its own <lastmod> computed from the freshest item it
  * contains. Googlebot reads the index, compares each sub-sitemap's lastmod
@@ -33,14 +31,10 @@ export const revalidate = 0;
 const STATIC_PAGES_FLOOR_LASTMOD = '2026-11-30T00:00:00.000Z';
 
 export async function GET() {
-  // Fetch all three dynamic sources in parallel; same data the sub-sitemaps
+  // Fetch both dynamic sources in parallel; same data the sub-sitemaps
   // will fetch when crawled. Cheap because the actions are cached by
   // Firestore's own SDK and the route is s-maxage=600 anyway.
-  const [blogs, projects, companies] = await Promise.all([
-    getBlogsAction(),
-    getProjectsAction(),
-    getPublishedCompanyProfilesAction(),
-  ]);
+  const [blogs, projects] = await Promise.all([getBlogsAction(), getProjectsAction()]);
 
   const publishedBlogs = blogs.filter((b) => b.published);
   const publishedProjects = projects.filter((p) => p.published);
@@ -60,17 +54,13 @@ export async function GET() {
     publishedProjects.flatMap((p) => [p.updatedAt, p.createdAt]),
     EPOCH,
   );
-  const companiesLastmod = maxLastmod(
-    companies.flatMap((c) => [c.updatedAt, c.publishedAt]),
-    EPOCH,
-  );
 
   // The pages sub-sitemap includes static pages whose lastmod is the floor,
-  // plus index pages (/blog, /projects, /pagine-aziendali) whose effective
+  // plus index pages (/blog, /projects) whose effective
   // lastmod is the newest item they surface. The pages sub-sitemap's overall
   // lastmod is therefore the max of the floor + all three latest-item dates.
   const pagesLastmod = maxLastmod(
-    [blogLastmod, projectsLastmod, companiesLastmod],
+    [blogLastmod, projectsLastmod],
     STATIC_PAGES_FLOOR_LASTMOD,
   );
 
@@ -78,9 +68,6 @@ export async function GET() {
     { path: '/sitemap-pages.xml',     lastmod: pagesLastmod },
     { path: '/sitemap-blog.xml',      lastmod: blogLastmod },
     { path: '/sitemap-projects.xml',  lastmod: projectsLastmod },
-    // Listed only when there is a published profile: an empty sitemap dated
-    // 1970 tells Google nothing and looks like a broken one.
-    ...(companies.length > 0 ? [{ path: '/sitemap-companies.xml', lastmod: companiesLastmod }] : []),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

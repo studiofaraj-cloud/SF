@@ -142,6 +142,13 @@ const nextConfig: NextConfig = {
       // clicks in three months while the service page sat lower for the same
       // searches. Unpublish it in the admin too, so it leaves the sitemap.
       { source: '/:locale(it|en)/blog/sviluppo-siti-web-padova-studio-faraj', destination: '/it/servizi/sviluppo-web', permanent: true },
+      // Company pages were discontinued on 2026-12-01 (none were published):
+      // the offer page leads to the website service, the client-area screens
+      // to the client area, and the old /c/{slug} route to the homepage.
+      { source: '/:locale(it|en)/pagine-aziendali', destination: '/:locale/servizi/sviluppo-web', permanent: true },
+      { source: '/pagine-aziendali', destination: '/it/servizi/sviluppo-web', permanent: true },
+      { source: '/:locale(it|en)/hub/company-profile/:path*', destination: '/:locale/hub', permanent: true },
+      { source: '/c/:slug*', destination: '/it', permanent: true },
       // Posts and case studies exist in Italian only. The /en URLs used to
       // serve the Italian text as an English page; they now lead to the one
       // real page. Drop these rules for a slug once it has a translation.

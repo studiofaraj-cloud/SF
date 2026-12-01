@@ -48,7 +48,6 @@ const NAV = [
   { href: '/', key: 'home' },
   { href: '/chi-siamo', key: 'about' },
   { href: '/servizi', key: 'services' },
-  { href: '/pagine-aziendali', key: 'companyPages' },
   { href: '/projects', key: 'projects' },
   { href: '/blog', key: 'blog' },
   { href: '/contatti', key: 'contact' },

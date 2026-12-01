@@ -426,8 +426,8 @@ export default async function EdiliziaPillarPage({ params }: Props) {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href={getLocalizedPath('/pagine-aziendali', 'it')}>
-                  Non sei pronto per un sito completo?
+                <Link href={getLocalizedPath('/blog/landing-page-quando-serve-come-farla-convertire', 'it')}>
+                  Basta una landing page?
                 </Link>
               </Button>
             </div>

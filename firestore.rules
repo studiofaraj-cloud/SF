@@ -42,11 +42,6 @@ rules_version = '2';
 //   - body: string (required)
 //   - createdAt: timestamp
 //
-// Collection: slugs
-// Document ID: a company page slug (plus one '_index' document listing all slugs)
-// Fields (written by the server only):
-//   - profileId: string, ownerUid: string, createdAt: timestamp
-//
 // Collection: system-check-test (admin diagnostics page)
 // Document ID: auto
 // Fields (written by an admin from the browser):
@@ -56,7 +51,7 @@ rules_version = '2';
 //
 // Every other collection (blogs, projects, messages, subscribers, bookings,
 // settings, reviews, serviceRequests, requestMessages, requestFiles, quotes,
-// quotePayments, clientFiles, companyProfiles, …) is server-only: no
+// quotePayments, clientFiles, assistantChats, rateLimits, …) is server-only: no
 // browser access at all.
 //
 // ===============================================================
@@ -132,14 +127,6 @@ service cloud.firestore {
     // Writes: server only (the send actions).
     match /conversationMessages/{messageId} {
       allow read: if (isAuthenticated() && resource.data.conversationId == request.auth.uid) || isAdmin();
-    }
-
-    // Company-page slugs: the edge middleware checks with one unauthenticated
-    // REST get whether /{slug} is a company page. Single gets only (no list,
-    // so slugs can't be enumerated), and never the '_index' document that
-    // lists them all. Writes: server only.
-    match /slugs/{slug} {
-      allow get: if slug != '_index';
     }
 
     // Admin diagnostics (/admin/system-check): write, read back and delete a

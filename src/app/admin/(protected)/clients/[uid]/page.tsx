@@ -17,9 +17,7 @@ import {
   ExternalLink,
   Download,
   Shield,
-  Globe,
   Calendar,
-  Pencil,
 } from 'lucide-react';
 import {
   adminGetClientDetailAction,
@@ -42,20 +40,6 @@ function formatAmount(cents: number, currency: string) {
     style: 'currency',
     currency: (currency || 'eur').toUpperCase(),
   }).format(cents / 100);
-}
-
-function subStatusBadge(status?: string) {
-  if (!status) return <Badge variant="outline">—</Badge>;
-  const map: Record<string, { label: string; cls: string }> = {
-    trialing: { label: 'Trial', cls: 'bg-blue-500/15 text-blue-600 border-blue-500/30' },
-    active: { label: 'Attivo', cls: 'bg-green-500/15 text-green-600 border-green-500/30' },
-    past_due: { label: 'Past due', cls: 'bg-orange-500/15 text-orange-600 border-orange-500/30' },
-    canceled: { label: 'Cancellato', cls: 'bg-red-500/15 text-red-600 border-red-500/30' },
-    unpaid: { label: 'Non pagato', cls: 'bg-red-500/15 text-red-600 border-red-500/30' },
-    incomplete: { label: 'Incompleto', cls: 'bg-muted text-muted-foreground border-border' },
-  };
-  const v = map[status] ?? { label: status, cls: 'bg-muted text-muted-foreground' };
-  return <Badge variant="outline" className={v.cls}>{v.label}</Badge>;
 }
 
 function invoiceStatusBadge(status: string) {
@@ -103,8 +87,6 @@ export default function AdminClientDetailPage() {
   }
 
   const u = data.user;
-  const primaryProfile = data.companyProfiles.find((p: any) => !p.adminManaged) ?? null;
-  const adminProfiles = data.companyProfiles.filter((p: any) => p.adminManaged);
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-8">
@@ -218,88 +200,6 @@ export default function AdminClientDetailPage() {
         </CardContent>
       </Card>
 
-      {/* ── Company profiles ──────────────────────────────────────── */}
-      {(primaryProfile || adminProfiles.length > 0) && (
-        <Card className="mt-4">
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Globe className="h-5 w-5 text-primary" />
-              Pagine aziendali ({data.companyProfiles.length})
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {data.companyProfiles.map((p: any) => (
-              <div
-                key={p.id}
-                className="rounded-lg border border-border/40 bg-card/50 p-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold">{p.companyName || '(senza nome)'}</p>
-                      {p.adminManaged ? (
-                        <Badge
-                          variant="outline"
-                          className="border-purple-500/30 bg-purple-500/15 text-purple-600"
-                        >
-                          Admin-managed
-                        </Badge>
-                      ) : (
-                        <Badge variant="outline">Cliente</Badge>
-                      )}
-                      {p.isPublished ? (
-                        <Badge variant="outline" className="border-green-500/30 bg-green-500/15 text-green-600">
-                          Pubblicata
-                        </Badge>
-                      ) : (
-                        <Badge variant="outline" className="text-muted-foreground">Bozza</Badge>
-                      )}
-                      {!p.adminManaged && subStatusBadge(p.subscription?.status)}
-                    </div>
-                    {p.slug && (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        studiofaraj.it/<strong className="text-foreground">{p.slug}</strong>
-                      </p>
-                    )}
-                    {p.subscription?.billingCycle && (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Piano: {p.subscription.billingCycle === 'annual' ? '€49,99/anno' : '€4,99/mese'}
-                        {p.subscription.currentPeriodEnd && (
-                          <> · Rinnovo: <span className="text-foreground">{formatDate(p.subscription.currentPeriodEnd as any)}</span></>
-                        )}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex gap-2">
-                    {p.slug && (
-                      <Button asChild size="sm" variant="ghost">
-                        <Link href={`/${p.slug}?preview=1`} target="_blank" rel="noreferrer">
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </Link>
-                      </Button>
-                    )}
-                    <Button asChild size="sm" variant="outline">
-                      <Link href={`/admin/company-profiles/${p.id}/edit`}>
-                        <Pencil className="mr-1 h-3.5 w-3.5" />
-                        Modifica
-                      </Link>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
-
-      {!primaryProfile && adminProfiles.length === 0 && (
-        <Card className="mt-4">
-          <CardContent className="py-6 text-center text-sm text-muted-foreground">
-            <Globe className="mx-auto mb-2 h-8 w-8 opacity-40" />
-            Nessuna pagina aziendale collegata.
-          </CardContent>
-        </Card>
-      )}
 
       {/* ── Stripe invoices ──────────────────────────────────────── */}
       <Card className="mt-4">

@@ -75,7 +75,6 @@ const COPY = {
         { title: 'File', body: 'Brief, logo, testi e consegne in un posto solo, fino a 25 MB per file.' },
         { title: 'Preventivi e pagamenti', body: 'Preventivi da approvare, pagamenti online e fatture sempre a portata di mano.' },
       ],
-      company: ['Hai un’attività? Dall’area clienti puoi anche pubblicare una ', 'pagina aziendale', ' su studiofaraj.it.'],
     },
     prepare: {
       label: 'Prima di scriverci',
@@ -102,7 +101,7 @@ const COPY = {
       {
         question: 'Quanto costa creare l’account?',
         answer:
-          'Niente: l’account è gratuito. Paghi solo i lavori che approvi, dopo aver visto il preventivo. La pagina aziendale è un servizio a parte, a 4,99 € al mese.',
+          'Niente: l’account è gratuito. Paghi solo i lavori che approvi, dopo aver visto il preventivo.',
       },
       { question: 'In quanto tempo rispondete?', answer: 'Di solito entro 24 ore lavorative.' },
       {
@@ -171,7 +170,6 @@ const COPY = {
         { title: 'Files', body: 'Briefs, logos, copy and deliverables in one place, up to 25 MB per file.' },
         { title: 'Quotes and payments', body: 'Quotes to approve, online payments and invoices, always at hand.' },
       ],
-      company: ['Run a business? From the client area you can also publish a ', 'company page', ' on studiofaraj.it.'],
     },
     prepare: {
       label: 'Before you write',
@@ -198,7 +196,7 @@ const COPY = {
       {
         question: 'How much does the account cost?',
         answer:
-          'Nothing: the account is free. You only pay for the work you approve, after seeing the quote. The company page is a separate service at €4.99 a month.',
+          'Nothing: the account is free. You only pay for the work you approve, after seeing the quote.',
       },
       { question: 'How quickly do you reply?', answer: 'Usually within 24 working hours.' },
       {
@@ -386,16 +384,6 @@ export default async function StartPage({ params }: Props) {
               );
             })}
           </ul>
-          <p className="rv mt-8 text-muted-foreground">
-            {c.inside.company[0]}
-            <Link
-              href={getLocalizedPath('/pagine-aziendali', lang)}
-              className="font-medium text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:decoration-primary"
-            >
-              {c.inside.company[1]}
-            </Link>
-            {c.inside.company[2]}
-          </p>
         </section>
 
         <section className="container mx-auto grid gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">

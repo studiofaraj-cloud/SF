@@ -8,18 +8,18 @@ import { generateMetadata as generateSEOMetadata, siteConfig } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 /** Date of the last change to this text: update it with every edit. */
-const UPDATED = '2026-09-29';
+const UPDATED = '2026-12-01';
 
 type Props = { params: Promise<{ locale: string }> };
 
 const META = {
   it: {
     title: 'Termini e condizioni',
-    description: 'I termini che regolano l’uso di studiofaraj.it e i servizi di Studio Faraj: preventivi e pagamenti, proprietà dei lavori, pagine aziendali, responsabilità e foro competente.',
+    description: 'I termini che regolano l’uso di studiofaraj.it e i servizi di Studio Faraj: preventivi e pagamenti, proprietà dei lavori, responsabilità e foro competente.',
   },
   en: {
     title: 'Terms and conditions',
-    description: 'The terms for using studiofaraj.it and Studio Faraj’s services: quotes and payments, ownership of the work, business pages, liability and jurisdiction.',
+    description: 'The terms for using studiofaraj.it and Studio Faraj’s services: quotes and payments, ownership of the work, liability and jurisdiction.',
   },
 } as const;
 
@@ -124,33 +124,6 @@ function content(lang: Locale): { lead: string; sections: LegalSection[] } {
                 <li>Invoices are due 15 days from their date.</li>
               </ul>
               <p>If a payment is not made on time, Studio Faraj may suspend the work and/or the active services until it is settled, and apply late-payment interest under Legislative Decree 231/2002.</p>
-            </>
-          ),
-        },
-        {
-          id: 'business-pages',
-          title: 'Business pages',
-          body: (
-            <>
-              <p>From the client area, companies can create and publish a public page at studiofaraj.it/&lt;slug&gt; presenting their business, services, contacts and company details. Publishing requires an active subscription.</p>
-              <ul>
-                <li>Price: €4.99 a month or €49.99 a year (VAT included, invoiced separately where applicable).</li>
-                <li>The first activation includes a free 30-day trial; payment starts when the trial ends.</li>
-                <li>Automatic charge on each renewal, to the registered payment method.</li>
-                <li>You can cancel at any time from the client area or the Stripe customer portal.</li>
-                <li>The page is public only while the subscription is active or in its trial.</li>
-                <li>When the subscription ends or is cancelled, the page is removed from the sitemap and shown as unavailable.</li>
-                <li>The slug stays reserved for its original holder in case of reactivation. Reserved or offensive slugs can be refused or withdrawn.</li>
-              </ul>
-              <h3>Effects of cancelling</h3>
-              <ul>
-                <li>During the free trial: the public page is suspended immediately and nothing is charged.</li>
-                <li>On the monthly plan: the page stays public until the end of the current billing period, then it is suspended. There are no refunds for the period already billed.</li>
-                <li>On the annual plan: the page stays public until the end of the year already paid, then it is suspended. No partial refunds.</li>
-              </ul>
-              <p>If a payment fails, there is a 5-day grace period in which Stripe retries the charge. After 5 days without a successful payment the subscription is cancelled automatically and the page becomes unavailable; it can be reactivated by starting a new subscription.</p>
-              <p>Payments are handled by Stripe Payments Europe Ltd; Studio Faraj doesn’t store card details. The client is solely responsible for the truthfulness and lawfulness of what it publishes, and Studio Faraj may suspend pages that break the law, the rights of others or these terms.</p>
-              <p>The service is for businesses only (B2B): activating a business page requires a VAT number. It is not offered to consumers under art. 3 of the Italian Consumer Code (Legislative Decree 206/2005), so the 14-day right of withdrawal (art. 52) does not apply. The page is hosted on the studiofaraj.it domain and stays part of it: no ownership of the domain or of the infrastructure passes to the client.</p>
             </>
           ),
         },
@@ -290,33 +263,6 @@ function content(lang: Locale): { lead: string; sections: LegalSection[] } {
               <li>Le fatture scadono a 15 giorni dalla data di emissione.</li>
             </ul>
             <p>In caso di mancato pagamento nei termini, Studio Faraj può sospendere i lavori e/o i servizi attivi fino alla regolarizzazione e applicare gli interessi di mora previsti dal D.Lgs. 231/2002.</p>
-          </>
-        ),
-      },
-      {
-        id: 'pagine-aziendali',
-        title: 'Pagine aziendali',
-        body: (
-          <>
-            <p>Dall’area clienti le aziende possono creare e pubblicare una pagina pubblica all’indirizzo studiofaraj.it/&lt;slug&gt;, con la presentazione dell’attività, i servizi, i contatti e i dati aziendali. La pubblicazione richiede un abbonamento attivo.</p>
-            <ul>
-              <li>Costo: 4,99 € al mese oppure 49,99 € all’anno (IVA inclusa, fatturata a parte se applicabile).</li>
-              <li>La prima attivazione include 30 giorni di prova gratuita; il pagamento parte alla fine della prova.</li>
-              <li>Addebito automatico a ogni rinnovo sul metodo di pagamento registrato.</li>
-              <li>Disdetta in qualsiasi momento dall’area clienti o dal portale clienti di Stripe.</li>
-              <li>La pagina è pubblica solo finché l’abbonamento è attivo o in prova.</li>
-              <li>Alla scadenza o in caso di disdetta la pagina viene tolta dalla sitemap e mostrata come non disponibile.</li>
-              <li>Lo slug resta riservato al titolare originario in caso di riattivazione. Slug riservati o offensivi possono essere rifiutati o revocati.</li>
-            </ul>
-            <h3>Effetti della disdetta</h3>
-            <ul>
-              <li>Durante la prova gratuita: la pagina pubblica viene sospesa subito e non viene addebitato nulla.</li>
-              <li>Sul piano mensile: la pagina resta pubblica fino alla fine del periodo di fatturazione in corso, poi viene sospesa. Nessun rimborso per il periodo già fatturato.</li>
-              <li>Sul piano annuale: la pagina resta pubblica fino alla fine dell’anno già pagato, poi viene sospesa. Nessun rimborso parziale.</li>
-            </ul>
-            <p>Se un pagamento non va a buon fine, c’è un periodo di tolleranza di 5 giorni in cui Stripe ritenta l’addebito. Passati 5 giorni senza un pagamento riuscito, l’abbonamento viene cancellato automaticamente e la pagina non è più disponibile; si può riattivare avviando un nuovo abbonamento.</p>
-            <p>I pagamenti sono gestiti da Stripe Payments Europe Ltd; Studio Faraj non conserva i dati della carta. Il cliente è l’unico responsabile della veridicità e della liceità dei contenuti che pubblica, e Studio Faraj può sospendere le pagine che violano la legge, i diritti di terzi o questi termini.</p>
-            <p>Il servizio è riservato alle aziende (B2B): per attivare una pagina aziendale serve una Partita IVA. Non è offerto ai consumatori ai sensi dell’art. 3 del D.Lgs. 206/2005, quindi non si applica il diritto di recesso di 14 giorni (art. 52). La pagina è ospitata sul dominio studiofaraj.it e ne resta parte: al cliente non passa alcun diritto sul dominio o sull’infrastruttura.</p>
           </>
         ),
       },

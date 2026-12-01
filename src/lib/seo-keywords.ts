@@ -540,7 +540,6 @@ export const EXISTING_OWNERSHIP: Record<string, Keyword> = {
   '/servizi/hosting-cloud': { term: 'hosting gestito', band: 'low', intent: 'commercial' },
   '/servizi/manutenzione': { term: 'manutenzione sito web', band: 'medium', intent: 'commercial' },
   '/servizi/consulenza': { term: 'consulenza informatica aziende', band: 'low', intent: 'commercial' },
-  '/pagine-aziendali': { term: 'pagina aziendale online', band: 'low', intent: 'commercial' },
   '/projects': { term: 'portfolio siti web realizzati', band: 'low', intent: 'informational' },
 };
 

@@ -130,11 +130,6 @@ export function projectUrl(slug: string, locale: 'it' | 'en'): string {
   return `${siteConfig.url}/${locale}/projects/${slug}`;
 }
 
-/** Build the public URL for a company profile (single-locale). */
-export function companyProfileUrl(slug: string): string {
-  return `${siteConfig.url}/c/${slug}`;
-}
-
 /**
  * Convenience: notify a published post or project. They exist in Italian
  * only (the /en URLs redirect), so only the Italian URL is sent.

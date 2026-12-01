@@ -30,7 +30,6 @@ import {
     saveHeroSlides,
     listServiceRequests,
     listUsers,
-    getPublishedCompanyProfiles,
     type HeroSlideData,
 } from './firestore-data';
 import { Timestamp, deleteField } from '@/lib/server-firestore';
@@ -141,22 +140,6 @@ export async function getProjectsAction() {
         },
         ['projects-list'],
         { revalidate: 7200, tags: ['projects'] }
-    )();
-}
-
-/** Published company profile URLs, for the dynamic sitemap. */
-export async function getPublishedCompanyProfilesAction() {
-    return unstable_cache(
-        async () => {
-            const profiles = await getPublishedCompanyProfiles();
-            return profiles.map((p) => ({
-                slug: p.slug,
-                updatedAt: p.updatedAt ? p.updatedAt.toDate().toISOString() : null,
-                publishedAt: p.publishedAt ? p.publishedAt.toDate().toISOString() : null,
-            }));
-        },
-        ['company-profiles-published'],
-        { revalidate: 600, tags: ['company-profiles'] }
     )();
 }
 

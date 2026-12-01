@@ -136,11 +136,10 @@ export async function adminGetUserProfileAction(uid: string): Promise<UserProfil
 
 /**
  * Admin-only: full detail snapshot for the client detail page.
- * Returns user profile + their company profiles + Stripe invoices (if customer exists).
+ * Returns the user profile + Stripe invoices (if a customer exists).
  */
 export interface AdminClientDetail {
   user: UserProfile | null;
-  companyProfiles: any[]; // CompanyProfileDoc[] — kept as any to avoid circular import
   invoices: Array<{
     id: string;
     number?: string;
@@ -155,11 +154,9 @@ export interface AdminClientDetail {
 
 export async function adminGetClientDetailAction(uid: string): Promise<AdminClientDetail> {
   await requireRole('admin');
-  const { getCompanyProfilesByOwner } = await import('@/lib/firestore-data');
   const { getStripe, isStripeConfigured } = await import('@/lib/stripe');
 
   const userProfile = await getUserProfile(uid);
-  const companyProfiles = await getCompanyProfilesByOwner(uid);
 
   let invoices: AdminClientDetail['invoices'] = [];
   if (userProfile?.stripeCustomerId && isStripeConfigured()) {
@@ -185,7 +182,6 @@ export async function adminGetClientDetailAction(uid: string): Promise<AdminClie
 
   return {
     user: userProfile ? serialize(userProfile) : null,
-    companyProfiles: companyProfiles.map(serialize),
     invoices,
   };
 }

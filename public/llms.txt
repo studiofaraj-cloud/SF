@@ -58,5 +58,4 @@
 
 ## Optional
 
-- [Company pages](https://studiofaraj.it/it/pagine-aziendali): a public page for a business at studiofaraj.it/name, €4.99 a month or €49.99 a year, for businesses with a VAT number. Outbound links on these pages are marked rel="sponsored".
 - [Privacy](https://studiofaraj.it/it/privacy), [Cookies](https://studiofaraj.it/it/cookie), [Terms](https://studiofaraj.it/it/terms)
