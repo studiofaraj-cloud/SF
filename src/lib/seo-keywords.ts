@@ -2,8 +2,8 @@
  * KEYWORD REGISTRY — single source of truth for the search terms each page targets.
  *
  * Why this file exists: keywords were previously inlined in ~12 different
- * `generateMetadata` blocks (`src/lib/seo.ts`, every service `layout.tsx`,
- * `pagine-aziendali/page.tsx`). That made it impossible to see whether two pages
+ * `generateMetadata` blocks (`src/lib/seo.ts`, every service `layout.tsx`, and
+ * other pages). That made it impossible to see whether two pages
  * were cannibalising each other — the single most common cause of a cluster
  * failing to rank. Here, every target term is visible in one place and each one
  * has exactly one owning page.

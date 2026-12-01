@@ -134,8 +134,6 @@ const COLLECTIONS = {
   CLIENT_FILES: 'clientFiles',
 } as const;
 
-export const SLUG_INDEX_DOC = '_index';
-
 /** Firestore rejects `undefined` field values; drop them before writing. */
 function stripUndefined<T extends Record<string, any>>(obj: T): T {
   const out: Record<string, any> = {};
@@ -277,31 +275,6 @@ export async function listUsers(filters?: { role?: UserRole }): Promise<UserProf
     console.error('Error listing users:', error);
     return [];
   }
-}
-
-/** Lookup used by Stripe webhooks to map a Customer ID back to a user. */
-export async function getUserProfileByStripeCustomerId(
-  customerId: string
-): Promise<UserProfile | null> {
-  try {
-    const ref = collection(db, COLLECTIONS.USERS);
-    const q = query(ref, where('stripeCustomerId', '==', customerId), limit(1));
-    const snap = await getDocs(q);
-    if (snap.empty) return null;
-    const d = snap.docs[0];
-    return { id: d.id, ...d.data() } as UserProfile;
-  } catch (error) {
-    console.error(`Error fetching user by stripe customer ${customerId}:`, error);
-    return null;
-  }
-}
-
-/** Persist a stripeCustomerId on the user (created on their first online payment). */
-export async function setStripeCustomerId(uid: string, customerId: string): Promise<void> {
-  await updateDoc(doc(db, COLLECTIONS.USERS, uid), {
-    stripeCustomerId: customerId,
-    updatedAt: Timestamp.now(),
-  });
 }
 
 // ─── Reviews ──────────────────────────────────────────────────────────────────
