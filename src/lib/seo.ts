@@ -296,6 +296,12 @@ export interface AggregateRatingInput {
  * page regardless of reality, which is a structured-data policy violation and
  * risks a manual action that would strip every rich result on the domain.
  */
+/** Towns the studio names as served, in the order the service pages list them. */
+const SERVED_TOWNS = [
+  'Padova', 'Abano Terme', 'Selvazzano Dentro', 'Rubano', 'Vigonza', 'Cadoneghe', 'Albignasego',
+  'Piove di Sacco', 'Cittadella', 'Este', 'Monselice', 'Venezia', 'Mestre', 'Treviso', 'Vicenza', 'Verona', 'Rovigo',
+];
+
 export function generateStructuredDataLocalBusiness(
   locale: Locale = 'it',
   rating?: AggregateRatingInput | null,
@@ -314,6 +320,15 @@ export function generateStructuredDataLocalBusiness(
     telephone: '+39-320-222-3322',
     email: 'info@studiofaraj.it',
     description: seoConfig[locale].description,
+    // Facts already stated on the site (llms.txt, Chi siamo): who and since when.
+    // The founder's @id is the Person node on /chi-siamo, so the two connect.
+    foundingDate: '2020',
+    founder: {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}#person-hussein-faraj`,
+      name: FOUNDER.name,
+      url: `${siteConfig.url}/it${FOUNDER.path}`,
+    },
     // Must match the Google Business Profile listing (place ChIJV_YxeITzBAERefznEKaDrkc)
     // exactly — the same address the /contatti map shows.
     address: {
@@ -355,8 +370,10 @@ export function generateStructuredDataLocalBusiness(
     currenciesAccepted: 'EUR',
     // As the terms state: bank transfer, and card for quotes paid online (Stripe).
     paymentAccepted: locale === 'it' ? 'Bonifico bancario, Carta di credito' : 'Bank transfer, Credit card',
+    // The towns the service pages name as served (SERVICE_AREA in
+    // src/lib/service-local-content.ts), then the wider areas.
     areaServed: [
-      { '@type': 'City', name: 'Padova' },
+      ...SERVED_TOWNS.map((name) => ({ '@type': 'City', name })),
       { '@type': 'AdministrativeArea', name: 'Veneto' },
       { '@type': 'Country', name: locale === 'it' ? 'Italia' : 'Italy' },
       { '@type': 'Place', name: locale === 'it' ? 'Unione Europea' : 'European Union' },
@@ -365,7 +382,8 @@ export function generateStructuredDataLocalBusiness(
     knowsAbout: [
       'Full-Stack Web Development',
       'Custom E-Commerce Development',
-      'React', 'Next.js', 'TypeScript', 'Node.js', 'Python',
+      'React', 'Next.js', 'TypeScript', 'Astro', 'Node.js', 'Express', 'Python', 'Java',
+      'Tailwind CSS', 'PostgreSQL', 'MySQL', 'Stripe', 'Local SEO',
       'UI/UX Design',
       'SEO & Web Marketing',
       'Cloud Hosting & Infrastructure',

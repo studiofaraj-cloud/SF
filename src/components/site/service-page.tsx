@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getLocalizedPath, projectPath } from '@/lib/i18n-helpers';
 import { getRelatedProjects } from '@/lib/service-content';
 import { SERVICES, serviceGroupsFor, type ServiceSlug } from '@/lib/services-catalog';
+import { SERVICE_BRIEFS } from '@/lib/service-briefs';
 import type { ServiceLocalKey } from '@/lib/service-local-content';
 import type { Locale } from '@/i18n/config';
 import { BookCallButton } from './book-call-button';
@@ -240,6 +241,16 @@ export async function ServicePage({ content, proof, locale }: { content: Service
       </header>
 
       <div className="space-y-24 pb-24 md:space-y-32 md:pb-32">
+        {/* ── In breve: the page's answer in two or three sentences (Italian pages) ── */}
+        {locale === 'it' && SERVICE_BRIEFS[content.slug] && (
+          <section aria-labelledby="in-breve" className="container mx-auto px-5 md:px-8">
+            <div className="max-w-3xl rounded-2xl bg-muted/60 p-6 ring-1 ring-border md:p-8">
+              <h2 id="in-breve" className={MONO}>In breve</h2>
+              <p className="mt-3 text-lg leading-relaxed text-foreground/85 md:text-xl md:leading-relaxed">{SERVICE_BRIEFS[content.slug]}</p>
+            </div>
+          </section>
+        )}
+
         {/* ── What we do ── */}
         {content.features.length > 0 && (
           <section className="container mx-auto px-5 md:px-8">

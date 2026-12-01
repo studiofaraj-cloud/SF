@@ -20,7 +20,7 @@ const COPY = {
   it: {
     eyebrow: 'Chi siamo · Padova, dal 2020',
     title: ['Siamo', 'Studio Faraj.'],
-    lead: 'Studio Faraj nasce a Padova nel 2020 per aiutare le aziende a crescere nel digitale. Siti, e-commerce e piattaforme scritti su misura: il codice resta tuo.',
+    lead: 'Studio Faraj è uno studio di sviluppo web di Padova, fondato nel 2020 da Hussein Faraj. Siti, e-commerce, gestionali e web app scritti su misura per aziende di Padova, del Veneto, del resto d’Italia e dell’estero: il codice resta tuo.',
     founder: {
       label: 'Il fondatore',
       quote: 'Il codice è poesia che risolve problemi reali.',
@@ -52,7 +52,7 @@ const COPY = {
   en: {
     eyebrow: 'About us · Padova, since 2020',
     title: ['We are', 'Studio Faraj.'],
-    lead: 'Studio Faraj was founded in Padova in 2020 to help businesses grow online. Websites, e-commerce and platforms written to measure: the code stays yours.',
+    lead: 'Studio Faraj is a web development studio in Padova, Italy, founded in 2020 by Hussein Faraj. Websites, e-commerce, business software and web apps written to measure for companies in Padova, the Veneto region, the rest of Italy and abroad: the code stays yours.',
     founder: {
       label: 'The founder',
       quote: 'Code is poetry that solves real problems.',

@@ -10,7 +10,7 @@ const COPY: Record<
 > = {
   it: {
     title: 'Dal 2020 al servizio di chi fa impresa.',
-    body: 'Studio Faraj nasce a Padova con un obiettivo chiaro: aiutare le aziende a crescere nel digitale. Siamo un team di sviluppatori e designer: non creiamo solo siti web, costruiamo sistemi digitali che fanno risparmiare tempo e rendono la tua attività più facile da trovare.',
+    body: 'Studio Faraj è uno studio di sviluppo web di Padova, fondato nel 2020 da Hussein Faraj. Scriviamo su misura siti, e-commerce, gestionali e web app che fanno risparmiare tempo e rendono la tua attività più facile da trovare, e li seguiamo anche dopo con SEO, hosting e manutenzione. Lavoriamo con aziende di Padova, del Veneto, del resto d’Italia e dell’estero.',
     founder: 'Hussein Faraj',
     role: 'Fondatore',
     alt: 'Hussein Faraj, fondatore di Studio Faraj',
@@ -23,7 +23,7 @@ const COPY: Record<
   },
   en: {
     title: 'Since 2020, working for people who run businesses.',
-    body: 'Studio Faraj was founded in Padova with one clear goal: helping companies grow online. We are a team of developers and designers: we don’t just make websites, we build digital systems that save time and make your business easier to find.',
+    body: 'Studio Faraj is a web development studio in Padova, Italy, founded in 2020 by Hussein Faraj. We write custom websites, e-commerce stores, business software and web apps that save time and make your business easier to find, and we look after them afterwards with SEO, hosting and maintenance. We work with companies in Padova, the Veneto region, the rest of Italy and abroad.',
     founder: 'Hussein Faraj',
     role: 'Founder',
     alt: 'Hussein Faraj, founder of Studio Faraj',
