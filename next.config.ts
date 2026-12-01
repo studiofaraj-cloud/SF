@@ -156,6 +156,22 @@ const nextConfig: NextConfig = {
       { source: '/en/projects/:slug', destination: '/it/projects/:slug', permanent: true },
     ];
   },
+  // Addresses that look like files (/foo.xml, /old/file.pdf) skip the
+  // middleware, so nothing gives them a locale: Next matched "foo.xml" as the
+  // [locale] segment, the locale layout called notFound() and, with no layout
+  // above it to draw a 404, production answered 500. `afterFiles` runs after
+  // real files and static routes (robots.txt, sitemaps, /public) have had their
+  // turn, so only unknown addresses reach the Italian catch-all and its 404.
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        { source: '/:file([^/]*\\.[^/]*)', destination: '/it/not-found' },
+        { source: '/:first((?!(?:it|en|admin|api|_next)(?:/|$))[^/]+)/:rest*', destination: '/it/not-found' },
+      ],
+      fallback: [],
+    };
+  },
   async headers() {
     const securityHeaders = [
       {
