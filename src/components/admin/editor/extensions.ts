@@ -268,8 +268,26 @@ export function imageFiles(list: FileList | null | undefined): File[] {
   return Array.from(list ?? []).filter((f) => f.type.startsWith('image/'));
 }
 
-/** Upload an image to Firebase Storage (images/content/) and return its public URL. */
-export async function uploadContentImage(file: File, onProgress?: (pct: number) => void): Promise<string> {
+/** Animations and vectors would be flattened by the canvas: those go up as they are. */
+const KEEP_AS_IS = new Set(['image/gif', 'image/svg+xml']);
+
+/**
+ * Upload an image to Firebase Storage (images/content/) and return its public
+ * URL. Photos and screenshots are first saved as WebP, up to 2560 px and
+ * quality 0.9 (the same conversion as the other admin uploads), so a 12 MB
+ * phone photo goes up as a fraction of that. The 10 MB limit applies to the
+ * file actually uploaded; if the conversion fails, the original is used.
+ */
+export async function uploadContentImage(input: File, onProgress?: (pct: number) => void): Promise<string> {
+  let file = input;
+  if (!KEEP_AS_IS.has(input.type)) {
+    try {
+      const { compressAndConvertImage } = await import('@/lib/utils');
+      file = await compressAndConvertImage(input);
+    } catch (error) {
+      console.warn('Image conversion failed, uploading the original:', error);
+    }
+  }
   if (file.size > MAX_IMAGE_BYTES) throw new Error('L’immagine supera i 10 MB.');
   const [{ storage }, { ref, uploadBytesResumable, getDownloadURL }] = await Promise.all([import('@/firebase/config'), import('firebase/storage')]);
   const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_') || 'immagine';
