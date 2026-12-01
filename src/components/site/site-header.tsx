@@ -50,9 +50,10 @@ const COPY = {
 
 /**
  * Pages whose first section is navy: at the top the header is see-through and
- * white. Blog posts match by prefix; a slug that doesn't exist renders the
- * light 404 page instead, so on those paths the header also checks, once
- * mounted, that the page marks a navy top with `data-dark-top`.
+ * white. Blog posts match by prefix, and once mounted the header checks that
+ * the page really marks a navy top with `data-dark-top`. Any other page with
+ * that marker (the 404, at whatever address it answers) turns white too,
+ * after mounting.
  */
 const DARK_TOP = new Set(['/', '/chi-siamo', '/blog', '/inizia']);
 const DARK_PREFIXES = ['/blog/'];
@@ -88,10 +89,14 @@ export function SiteHeader({ rating = null }: { rating?: HeaderRating }) {
   const path = removeLocaleFromPath(pathname);
   const byPrefix = DARK_PREFIXES.some((p) => path.startsWith(p));
   const [lightPath, setLightPath] = useState<string | null>(null);
+  const [markedPath, setMarkedPath] = useState<string | null>(null);
   useEffect(() => {
-    if (byPrefix && !document.querySelector('[data-dark-top]')) setLightPath(path);
+    const marked = !!document.querySelector('[data-dark-top]');
+    if (byPrefix && !marked) setLightPath(path);
+    if (!DARK_TOP.has(path) && !byPrefix && marked) setMarkedPath(path);
   }, [byPrefix, path]);
-  const onDark = !scrolled && (DARK_TOP.has(path) || byPrefix) && lightPath !== path;
+  const listed = (DARK_TOP.has(path) || byPrefix) && lightPath !== path;
+  const onDark = !scrolled && (listed || markedPath === path);
   const isActive = (href: string) => {
     const localized = getLocalizedPath(href, locale);
     return pathname === localized || pathname.startsWith(`${localized}/`);
