@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 // they don't change the i18n content, so this stays in code.
 const CATEGORY_BY_KEY: Record<string, FaqCategoryKey> = {
   services: 'services',
+  veneto:   'services',
   ai:       'services',
   cost:     'pricing',
   timeline: 'process',
@@ -65,7 +66,8 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   const tCategories = await getTranslations('faq.categories');
   const tStill = await getTranslations('faq.stillHaveQuestions');
 
-  const faqs: FaqItem[] = QUESTION_KEYS.map((key) => ({
+  const keys = currentLocale === 'it' ? [...QUESTION_KEYS, 'veneto'] : QUESTION_KEYS;
+  const faqs: FaqItem[] = keys.map((key) => ({
     id: key,
     category: CATEGORY_BY_KEY[key],
     question: tQuestions(`${key}.question`),

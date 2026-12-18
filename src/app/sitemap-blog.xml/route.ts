@@ -1,4 +1,4 @@
-import { getBlogsAction } from '@/lib/actions';
+import { getPublishedBlogs } from '@/lib/blog-list';
 import { renderDefaultLocaleUrl, wrapUrlset, SITEMAP_HEADERS } from '@/lib/sitemap-helpers';
 
 export const dynamic = 'force-dynamic';
@@ -16,8 +16,7 @@ export const revalidate = 0;
  * duplicate English URLs annotated as translations that do not exist.
  */
 export async function GET() {
-  const blogs = await getBlogsAction();
-  const published = blogs.filter((b) => b.published);
+  const published = await getPublishedBlogs();
 
   const blocks: string[] = [];
   for (const { slug, createdAt, updatedAt } of published) {

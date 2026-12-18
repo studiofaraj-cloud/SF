@@ -7,7 +7,8 @@ import { BlogCard } from '@/components/site/blog-card';
 import { BrandMark } from '@/components/site/brand-mark';
 import HomeCtaSection from '@/components/site/home-cta-section';
 import { SectionEdge } from '@/components/site/section-edge';
-import { formatPostDate, getPublishedPosts, type BlogListItem } from '@/lib/blog-list';
+import { formatPostDate, getPublishedPosts, toListItem, type BlogListItem } from '@/lib/blog-list';
+import { googleVisibilityGuide } from '@/lib/blog-editorial';
 import { postPath } from '@/lib/i18n-helpers';
 import { generateStructuredDataPageBreadcrumb } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
@@ -46,8 +47,9 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   try {
     posts = await getPublishedPosts();
   } catch (error) {
-    // Firestore unavailable with nothing cached: the page says there is nothing yet.
+    // The local guide is still available when Firestore is offline.
     console.warn('Failed to fetch blogs:', error);
+    posts = [toListItem(googleVisibilityGuide)];
   }
   const [latest, ...rest] = posts;
 

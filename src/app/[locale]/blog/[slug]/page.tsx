@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 
-import { getBlogBySlugAction, getBlogsAction } from '@/lib/actions';
 import { StructuredDataServer } from '@/components/seo/structured-data-server';
 import { BlogCard } from '@/components/site/blog-card';
 import HomeCtaSection from '@/components/site/home-cta-section';
@@ -19,7 +18,8 @@ import {
 import type { Locale } from '@/i18n/config';
 import type { Blog } from '@/lib/definitions';
 import { setRequestLocale } from 'next-intl/server';
-import { formatPostDate, readingMinutes, toListItem } from '@/lib/blog-list';
+import { formatPostDate, getBlogPost, getPublishedBlogs, readingMinutes, toListItem } from '@/lib/blog-list';
+import { googleVisibilityGuide } from '@/lib/blog-editorial';
 import { getLocalizedPath } from '@/lib/i18n-helpers';
 import { cleanBlogDoc, type JSONNode } from '@/lib/blog-content';
 import { articleOutline, parseTiptap, type TiptapDocument } from '@/lib/tiptap-outline';
@@ -65,16 +65,11 @@ type Props = {
 
 export async function generateStaticParams() {
   try {
-    const blogs = await getBlogsAction();
+    const blogs = await getPublishedBlogs();
     // Italian only: /en/blog/:slug redirects here (next.config.ts).
-    const locales = ['it'];
-    return locales.flatMap((locale) =>
-      blogs
-        .filter((b: Blog) => b.published)
-        .map((b: Blog) => ({ locale, slug: b.slug }))
-    );
+    return blogs.map(({ slug }) => ({ locale: 'it', slug }));
   } catch {
-    return [];
+    return [{ locale: 'it', slug: googleVisibilityGuide.slug }];
   }
 }
 
@@ -85,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const currentLocale = (locale === 'it' || locale === 'en' ? locale : 'it') as Locale;
 
   // A failed read throws rather than falling through to "not found" — see the page below.
-  const blog: Blog | null = await getBlogBySlugAction(slug);
+  const blog = await getBlogPost(slug);
 
   if (!blog || !blog.published) {
     return { title: 'Articolo non trovato | Studio Faraj' };
@@ -104,9 +99,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     url: baseUrl,
     locale: currentLocale,
     alternateUrls,
-    // A post has one set of Firestore text fields, so /en/blog/{slug} serves the
-    // identical document as /it/blog/{slug}. Canonicalise both to the Italian
-    // URL instead of claiming a translation exists.
+    // All posts are published in Italian only.
     defaultLocaleOnly: true,
     type: 'article',
     publishedTime: blog.createdAt,
@@ -131,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
   // Only a post that doesn't exist is a 404: a failed read throws, so Next
   // keeps serving the last good version of this page instead of caching
   // "not found" for a real article.
-  const blog: Blog | null = await getBlogBySlugAction(slug);
+  const blog = await getBlogPost(slug);
   if (!blog || !blog.published) notFound();
 
   // The page this post works for, and other posts on the same topic first
@@ -139,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
   const topic = postTopic(blog);
   let related: Blog[] = [];
   try {
-    related = relatedPosts(blog, (await getBlogsAction()) as Blog[]);
+    related = relatedPosts(blog, await getPublishedBlogs());
   } catch {
     // leave the section out
   }

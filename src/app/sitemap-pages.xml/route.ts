@@ -1,8 +1,6 @@
-import {
-  getBlogsAction,
-  getProjectsAction,
-} from '@/lib/actions';
-import { locales } from '@/i18n/config';
+import { getProjectsAction } from '@/lib/actions';
+import { getPublishedBlogs } from '@/lib/blog-list';
+import { locales, type Locale } from '@/i18n/config';
 import {
   renderLocalizedUrl,
   renderDefaultLocaleUrl,
@@ -47,13 +45,14 @@ interface StaticPage {
   computedLastmod?: string;
   /** Overrides STATIC_PAGE_LASTMOD for a page whose copy changed at another date. */
   lastmod?: string;
+  /** A change to a single translation leaves the others untouched. */
+  lastmodByLocale?: Partial<Record<Locale, string>>;
 }
 
 export async function GET() {
   // Fetch dynamic lists once so we can derive accurate lastmod for index pages.
-  const [blogs, projects] = await Promise.all([getBlogsAction(), getProjectsAction()]);
+  const [publishedBlogs, projects] = await Promise.all([getPublishedBlogs(), getProjectsAction()]);
 
-  const publishedBlogs = blogs.filter((b) => b.published);
   const publishedProjects = projects.filter((p) => p.published);
 
   // Index pages' lastmod = most recent updatedAt/createdAt of the items they list.
@@ -73,7 +72,7 @@ export async function GET() {
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
     { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
-    { url: '/faq', priority: '0.7', changefreq: 'monthly' },
+    { url: '/faq', priority: '0.7', changefreq: 'monthly', lastmodByLocale: { it: '2026-12-18' } },
     {
       url: '/projects',
       priority: '0.8',
@@ -112,7 +111,8 @@ export async function GET() {
    */
   const italianOnlyPages: StaticPage[] = [
     { url: '/quanto-costa-un-sito-web', priority: '0.9', changefreq: 'monthly' },
-    { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly' },
+    { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-18' },
+    { url: '/siti-web/imprese-di-costruzioni', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-18' },
     { url: '/siti-web/imprese-di-ristrutturazione', priority: '0.8', changefreq: 'monthly' },
     { url: '/siti-web/imprese-edili', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/siti-web/geometri', priority: '0.8', changefreq: 'monthly' },
@@ -131,7 +131,7 @@ export async function GET() {
         renderLocalizedUrl(
           {
             path: page.url,
-            lastmod,
+            lastmod: page.lastmodByLocale?.[locale] ?? lastmod,
             changefreq: page.changefreq,
             priority: page.priority,
           },

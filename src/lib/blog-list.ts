@@ -1,5 +1,6 @@
 import 'server-only';
-import { getBlogsAction } from '@/lib/actions';
+import { getBlogBySlugAction, getBlogsAction } from '@/lib/actions';
+import { googleVisibilityGuide, withDealershipFaq } from '@/lib/blog-editorial';
 import { estimateReadingTime } from '@/lib/tiptap-utils';
 import type { Locale } from '@/i18n/config';
 import type { Blog } from '@/lib/definitions';
@@ -33,11 +34,23 @@ export function toListItem(b: Blog): BlogListItem {
   };
 }
 
-/** Published posts, newest first. Throws when the posts can't be read. */
-export async function getPublishedPosts(): Promise<BlogListItem[]> {
+/** Blog routes and sitemaps share one set of posts, separate from the homepage feed. */
+export async function getPublishedBlogs(): Promise<Blog[]> {
   const blogs = (await getBlogsAction()) as Blog[];
+  const published = blogs.filter((b) => b.published && b.slug !== googleVisibilityGuide.slug);
+  return [googleVisibilityGuide, ...published.map(withDealershipFaq)];
+}
+
+export async function getBlogPost(slug: string): Promise<Blog | null> {
+  if (slug === googleVisibilityGuide.slug) return googleVisibilityGuide;
+  const post: Blog | null = await getBlogBySlugAction(slug);
+  return post ? withDealershipFaq(post) : null;
+}
+
+/** Published posts, newest first. */
+export async function getPublishedPosts(): Promise<BlogListItem[]> {
+  const blogs = await getPublishedBlogs();
   return blogs
-    .filter((b) => b.published)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .map(toListItem);
 }

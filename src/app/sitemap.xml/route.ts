@@ -1,7 +1,5 @@
-import {
-  getBlogsAction,
-  getProjectsAction,
-} from '@/lib/actions';
+import { getProjectsAction } from '@/lib/actions';
+import { getPublishedBlogs } from '@/lib/blog-list';
 import {
   SITE_URL,
   xmlEscape,
@@ -28,15 +26,14 @@ export const revalidate = 0;
  * Bump this constant when you make a significant content change to a
  * static page that doesn't have a backing data source.
  */
-const STATIC_PAGES_FLOOR_LASTMOD = '2026-11-30T00:00:00.000Z';
+const STATIC_PAGES_FLOOR_LASTMOD = '2026-12-18T00:00:00.000Z';
 
 export async function GET() {
   // Fetch both dynamic sources in parallel; same data the sub-sitemaps
   // will fetch when crawled. Cheap because the actions are cached by
   // Firestore's own SDK and the route is s-maxage=600 anyway.
-  const [blogs, projects] = await Promise.all([getBlogsAction(), getProjectsAction()]);
+  const [publishedBlogs, projects] = await Promise.all([getPublishedBlogs(), getProjectsAction()]);
 
-  const publishedBlogs = blogs.filter((b) => b.published);
   const publishedProjects = projects.filter((p) => p.published);
 
   // For the dynamic-content sub-sitemaps the lastmod must reflect the actual

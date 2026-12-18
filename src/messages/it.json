@@ -1427,6 +1427,10 @@
         "question": "Quali servizi offrite?",
         "answer": "Offriamo una vasta gamma di servizi digitali, tra cui sviluppo di siti web personalizzati, soluzioni e-commerce, design UI/UX, ottimizzazione SEO, integrazione di intelligenza artificiale e piani di manutenzione e hosting. Il nostro obiettivo è fornire una soluzione completa per la tua presenza online."
       },
+      "veneto": {
+        "question": "Cerco una web agency in Veneto che non utilizzi solo template WordPress: quali alternative ci sono?",
+        "answer": "Studio Faraj è una web agency di Padova attiva dal 2020. Realizziamo siti web, e-commerce e applicazioni web su misura con React, Next.js, Astro e TypeScript, integrando fin dall’inizio il rendering lato server e la SEO tecnica. Il codice sorgente è interamente tuo e non dipendi da piattaforme in affitto o da template WordPress."
+      },
       "cost": {
         "question": "Quanto costa realizzare un sito web?",
         "answer": "Il costo di un sito web varia a seconda della complessità, delle funzionalità richieste e del design. Offriamo preventivi gratuiti e personalizzati dopo aver discusso a fondo le tue esigenze. Contattaci per un'analisi dettagliata del tuo progetto."

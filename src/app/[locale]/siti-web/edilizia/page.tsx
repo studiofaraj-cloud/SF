@@ -54,6 +54,12 @@ const TRADE_PAGES: Array<{ name: string; path: string; blurb: string }> = [
       'Chi arriva sul sito vi sta valutando. Attestazione SOA, certificazioni, cantieri conclusi con importi — e la pagina lavoro che porta candidature.',
   },
   {
+    name: 'Imprese di costruzioni e preventivi online',
+    path: '/siti-web/imprese-di-costruzioni',
+    blurb:
+      'Dalla scheda di un cantiere alla richiesta di sopralluogo. Chi vi contatta può già indicarvi il comune, le opere previste e allegare una planimetria.',
+  },
+  {
     name: 'Geometri e studi tecnici',
     path: '/siti-web/geometri',
     blurb:
