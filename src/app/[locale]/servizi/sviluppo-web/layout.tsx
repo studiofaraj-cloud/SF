@@ -11,16 +11,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   
   const seoContent = {
     it: {
-      title: 'Realizzazione e Sviluppo Siti Web a Padova',
-      description: 'Realizzazione e sviluppo di siti web su misura a Padova: codice scritto da zero, veloce e tuo. Tempi chiari, clienti in tutto il Veneto, preventivo gratuito.',
+      title: 'Realizzazione siti web su misura a Padova',
+      description: 'Siti aziendali a Padova con design su misura, moduli di preventivo e SEO tecnica. Il codice resta tuo. Guarda i progetti e chiedi un preventivo gratuito.',
       keywords: [
-        'realizzazione siti web Veneto',
+        'realizzazione siti web Padova',
         'sviluppatore React Next.js Padova',
         'sito web personalizzato senza template Veneto',
         'sviluppo web',
         'siti web personalizzati',
         'sviluppo web Padova',
-        'creazione siti web',
+        'creazione siti web Padova',
         'web development',
         'siti responsive',
       ],
@@ -73,9 +73,9 @@ export default async function SviluppoWebLayout({
   setRequestLocale(currentLocale);
   
   const serviceData = generateStructuredDataService(
-    currentLocale === 'it' ? 'Sviluppo Web' : 'Web Development',
+    currentLocale === 'it' ? 'Realizzazione siti web su misura' : 'Web Development',
     currentLocale === 'it'
-      ? 'Sviluppo web professionale e personalizzato a Padova, Veneto. Creiamo siti web moderni, responsive e performanti con le tecnologie più avanzate.'
+      ? 'Progettazione e sviluppo di siti aziendali a Padova, con codice di proprietà del cliente, moduli di preventivo e SEO tecnica.'
       : 'Professional and customized web development in Padova, Veneto. We create modern, responsive and high-performance websites with the most advanced technologies.',
     `${siteConfig.url}/${currentLocale}/servizi/sviluppo-web`,
     currentLocale

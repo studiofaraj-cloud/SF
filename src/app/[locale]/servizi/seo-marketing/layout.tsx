@@ -11,11 +11,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   
   const seoContent = {
     it: {
-      title: 'Consulente SEO e Web Marketing a Padova',
-      description: 'SEO e web marketing a Padova: ottimizzazione on-page, SEO locale, contenuti e campagne a pagamento per farti trovare dai clienti di Padova e del Veneto.',
+      title: 'Consulenza SEO a Padova e visibilità su Google Maps',
+      description: 'Audit SEO gratuito per le aziende di Padova. Analizziamo il sito, le ricerche locali e il Profilo dell’attività su Google per capire dove perdi contatti.',
       keywords: [
-        'web agency Verona',
-        'agenzia web Venezia',
+        'consulenza SEO Padova',
+        'SEO locale Padova',
         'SEO',
         'marketing digitale',
         'ottimizzazione SEO',
@@ -71,9 +71,9 @@ export default async function SEOMarketingLayout({
   setRequestLocale(currentLocale);
   
   const serviceData = generateStructuredDataService(
-    currentLocale === 'it' ? 'SEO e Marketing' : 'SEO & Marketing',
+    currentLocale === 'it' ? 'Consulenza SEO locale e web marketing' : 'SEO & Marketing',
     currentLocale === 'it'
-      ? 'Servizi SEO e marketing digitale per aumentare la visibilità online. Ottimizzazione per motori di ricerca, content marketing e campagne pubblicitarie efficaci.'
+      ? 'Audit SEO, ottimizzazione delle pagine di servizio e gestione del Profilo dell’attività su Google per aziende di Padova e del Veneto.'
       : 'SEO and digital marketing services to increase online visibility. Search engine optimization, content marketing and effective advertising campaigns.',
     `${siteConfig.url}/${currentLocale}/servizi/seo-marketing`,
     currentLocale

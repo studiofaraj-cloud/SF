@@ -141,9 +141,9 @@
       "v2": {
         "hero": {
           "badge": "Sviluppo Web · Padova",
-          "titleLine1": "Sviluppo siti web a Padova,",
-          "titleLine2": "scritti riga per riga.",
-          "subtitle": "Niente template, niente no-code. Progettiamo, sviluppiamo e consegniamo siti e piattaforme web scritti in codice, per aziende di Padova e del Veneto: veloci, sicuri e tuoi al 100%.",
+          "titleLine1": "Realizzazione siti web",
+          "titleLine2": "a Padova",
+          "subtitle": "Creiamo siti su misura per aziende e professionisti. Vuoi ricevere più telefonate o raccogliere richieste di sopralluogo? Progettiamo le pagine e i moduli intorno a quell’obiettivo. Scriviamo il codice senza template e lo consegniamo a te.",
           "ctaQuote": "Richiedi un preventivo",
           "ctaProjects": "Vedi i progetti",
           "trust": {
@@ -213,7 +213,7 @@
           "vetrina": {
             "tag": "Sito vetrina",
             "title": "Vetrina professionale",
-            "description": "Per studi professionali, freelance e PMI che vogliono presenza online seria, veloce e che converte.",
+            "description": "Per uno studio professionale o un’attività locale che vuole presentare i servizi, mostrare i lavori e ricevere richieste di preventivo.",
             "bullets": [
               "Design custom in linea con il tuo brand",
               "SEO tecnico + contenuti ottimizzati",
@@ -322,17 +322,18 @@
         },
         "faq": {
           "badge": "Domande frequenti",
-          "title": "Le risposte che",
-          "titleHighlight": "ci chiedono di più.",
+          "title": "Prima di chiedere",
+          "titleHighlight": "un preventivo",
           "items": [
-            { "q": "Posso modificare il sito da solo dopo la consegna?", "a": "Sì. Ogni progetto include una dashboard admin su misura e una sessione di formazione. Aggiungi, modifichi e pubblichi contenuti in autonomia." },
+            { "q": "Cosa vi serve per un preventivo per il mio sito?", "a": "Indicaci cosa fai, in quali zone lavori e quali richieste vorresti ricevere. Se hai già un sito, mandaci il link. Se parti da zero, bastano una descrizione dei servizi e qualche esempio di lavoro." },
+            { "q": "Posso aggiornare il sito da solo?", "a": "Sì. Se vuoi pubblicare lavori o modificare i servizi in autonomia, definiamo insieme quali contenuti gestire dall’area amministrativa e ti mostriamo come aggiornarli." },
             { "q": "Il codice è mio?", "a": "Sì, al 100%. Ti consegniamo il repository completo, la documentazione e gli accessi a hosting e database. Nessun lock-in." },
-            { "q": "Quanto costa un sito vetrina? E un gestionale?", "a": "Un sito vetrina parte da fasce contenute, un gestionale con dashboard admin dipende da numero di utenti, integrazioni e flussi. Ogni preventivo è dettagliato, gratuito e senza sorprese. Nella guida «Quanto costa un sito web» trovi cosa determina il prezzo." },
+            { "q": "Quanto costa realizzare un sito web a Padova?", "a": "Per un sito vetrina contano soprattutto le pagine da progettare e chi prepara testi e foto. Se vuoi anche raccogliere preventivi o collegare il gestionale, stimiamo a parte queste funzioni. Il preventivo è gratuito e distingue il lavoro iniziale dai costi ricorrenti." },
             { "q": "Lavorate fuori da Padova?", "a": "Sì. Lo studio è a Padova e segue aziende in città, in provincia e nel resto del Veneto, ma anche nel resto d’Italia e all’estero, dalla Svizzera al Regno Unito. Si lavora da remoto, con incontri in presenza quando servono." },
-            { "q": "Potete riscrivere un sito esistente?", "a": "Sì, e spesso è la scelta più sensata. Analizziamo il sito attuale, conserviamo SEO e contenuti, e migriamo su uno stack moderno senza perdita di traffico." },
+            { "q": "Posso rifare il sito mantenendo il dominio?", "a": "Sì. Prima del passaggio controlliamo chi gestisce il dominio, quali pagine ricevono traffico e quali indirizzi cambieranno. Per i vecchi URL prepariamo i reindirizzamenti e dopo la pubblicazione controlliamo l’indicizzazione." },
             { "q": "Integrate con il mio gestionale (CRM, fatturazione, ERP)?", "a": "Sì. Costruiamo integrazioni custom con la maggior parte dei gestionali italiani (Fatturapro, Aruba, Zoho, HubSpot, Salesforce, ecc.)." },
             { "q": "Fate manutenzione dopo il lancio?", "a": "Sì. Offriamo piani di manutenzione mensili che coprono aggiornamenti, monitoraggio, backup, sicurezza e piccole evolutive." },
-            { "q": "Quanto tempo serve per un progetto?", "a": "Un sito vetrina richiede 4–6 settimane. Un gestionale completo 8–16 settimane. La timeline esatta la definiamo nella discovery." }
+            { "q": "Quanto tempo serve per mettere online il sito?", "a": "Per un sito vetrina di 5–8 pagine considera 2–4 settimane. Per un sito aziendale con area amministrativa e gestione delle richieste, in genere 4–8 settimane. Concordiamo le date dopo aver verificato funzioni, testi e foto disponibili." }
           ]
         },
         "ctaFinal": {
@@ -440,9 +441,10 @@
     "designUIUX": {
       "label": "Design UI/UX",
       "badge": "Design UI/UX",
-      "title": "Web designer e UI/UX",
+      "title": "Web designer",
       "titleHighlight": "a Padova",
       "subtitle": "Interfacce intuitive e accattivanti ottimizzate per un'esperienza perfetta su qualsiasi dispositivo.",
+      "pageLead": "Prova il sito da telefono e computer prima che inizi lo sviluppo. Con Studio Faraj puoi scegliere il solo design, con i file da passare al tuo sviluppatore, oppure affidarci il progetto fino alla pubblicazione.",
       "ctaQuote": "Richiedi Preventivo",
       "ctaProjects": "Vedi Progetti",
       "features": {
@@ -536,6 +538,7 @@
       "title": "SEO e Web Marketing",
       "titleHighlight": "a Padova",
       "subtitle": "Strategie digitali per aumentare la visibilità online e generare lead qualificati.",
+      "pageLead": "Quando un cliente cerca il tuo servizio a Padova, dove ti trova? Confrontiamo le ricerche su Google con le pagine del sito e la scheda su Maps. L’audit iniziale è gratuito e ti aiuta a decidere da dove partire.",
       "ctaQuote": "Richiedi Preventivo",
       "ctaProjects": "Vedi Progetti",
       "metrics": {

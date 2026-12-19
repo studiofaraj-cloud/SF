@@ -194,7 +194,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (locale !== 'it') return {};
 
   return buildSEOMetadata({
-    title: 'Quanto costa un sito web nel 2026? Guida ai prezzi reali',
+    title: 'Quanto costa un sito web? Come valutare un preventivo',
     description:
       'Cosa determina davvero il prezzo di un sito web: pagine, design, funzioni, integrazioni e costi ricorrenti. Più le domande da fare prima di firmare un preventivo.',
     keywords: [
@@ -308,6 +308,14 @@ export default async function CostoSitoWebPage({ params }: Props) {
               dettagliato, gratuito e senza impegno.
             </p>
           )}
+          <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
+            Per confrontare due proposte, verifica chi prepara i testi, come aggiornerai le foto
+            e dove arriveranno le richieste dei clienti. Nella pagina sulla{' '}
+            <Link href={getLocalizedPath('/servizi/sviluppo-web', 'it')} className="font-medium text-primary underline underline-offset-4">
+              realizzazione di siti web a Padova
+            </Link>{' '}
+            trovi esempi di siti vetrina e piattaforme con area amministrativa.
+          </p>
         </section>
 
         {/* Recurring */}

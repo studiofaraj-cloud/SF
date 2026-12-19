@@ -125,7 +125,7 @@ export async function buildServiceContent(slug: ServiceSlug, locale: Locale): Pr
   return {
     slug,
     title: [m.title, m.titleHighlight].filter(Boolean).join(' '),
-    lead: sentence(m),
+    lead: m.pageLead ?? sentence(m),
     notes: Object.entries(cta)
       .filter(([k, v]) => !CTA_TEXT_KEYS.has(k) && typeof v === 'string')
       .map(([, v]) => v as string),

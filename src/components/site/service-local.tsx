@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CONTACT, OPEN_IN_MAPS_URL } from '@/lib/contact-info';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/i18n-helpers';
@@ -16,6 +17,7 @@ const MONO = 'font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreg
  */
 export function ServiceLocal({ service }: { service: ServiceLocalKey }) {
   const c = SERVICE_LOCAL_CONTENT[service];
+  const showStudio = service === 'webDevelopment' || service === 'designUIUX' || service === 'seoMarketing';
 
   return (
     <>
@@ -50,9 +52,23 @@ export function ServiceLocal({ service }: { service: ServiceLocalKey }) {
             <div className="rounded-2xl bg-muted/60 p-6 ring-1 ring-border">
               <p className="flex items-center gap-2 font-semibold">
                 <MapPin aria-hidden className="h-4 w-4 text-primary" />
-                {SERVICE_AREA.heading}
+                {showStudio ? 'Studio Faraj a Padova' : SERVICE_AREA.heading}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{SERVICE_AREA.body}</p>
+              {showStudio ? (
+                <div className="mt-3 space-y-3 text-sm leading-relaxed">
+                  <address className="not-italic">
+                    <a className="underline underline-offset-4" href={OPEN_IN_MAPS_URL}>Via Ludovico Ariosto 42, 35128 Padova</a>
+                    <br />
+                    <a className="inline-block py-2 font-medium" href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>
+                  </address>
+                  <p className="text-muted-foreground">Seguiamo aziende di Padova, della provincia e del resto del Veneto. Possiamo sentirci a distanza o concordare un incontro.</p>
+                  <Link className="inline-block font-medium text-primary underline underline-offset-4" href="/it/call-booking">
+                    Prenota una chiamata
+                  </Link>
+                </div>
+              ) : (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{SERVICE_AREA.body}</p>
+              )}
             </div>
           </aside>
         </div>

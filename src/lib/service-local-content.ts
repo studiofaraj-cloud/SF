@@ -41,25 +41,31 @@ export const SERVICE_AREA = {
 export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent> = {
   // The page's own FAQ (services.webDevelopment.v2.faq) stays where it is.
   webDevelopment: {
-    heading: 'Realizzazione siti web a Padova:',
-    headingHighlight: 'come lavoriamo, tempi e costi',
+    heading: 'Creazione di siti web a Padova',
+    headingHighlight: 'per chi lavora sul territorio',
     paragraphs: [
-      'Realizziamo siti web per aziende e professionisti di Padova e del Veneto partendo da quello che il sito deve ottenere: richieste di preventivo, telefonate, vendite o un processo interno più semplice. Ogni sito è scritto in codice, senza template né page builder, e il codice resta tuo.',
-      'I tempi dipendono da quello che serve: un sito vetrina richiede qualche settimana, un sito con area amministrativa o un gestionale qualche mese. Le date le fissiamo insieme dopo la prima analisi, prima di iniziare.',
+      'Immagina di avere un’impresa di serramenti a Padova. Chi cerca una finestra su misura vuole vedere un lavoro simile al suo, sapere se arrivi fino a Vigonza e capire come chiederti un sopralluogo. Sono le tre domande a cui deve rispondere la pagina prima del modulo.',
       {
-        before: 'Il prezzo dipende da pagine, contenuti, funzioni e integrazioni: per questo ogni preventivo è dettagliato e gratuito. Nella guida ',
+        before: 'Per un esempio concreto, guarda il ',
+        link: { href: '/projects/sito-web-di-colosimo-peinture-a-ginevra', label: 'sito di Colosimo Peinture a Ginevra' },
+        after: '. Chi deve rinnovare gli interni può distinguere pittura, gessatura e posa della carta da parati prima di chiedere un preventivo.',
+      },
+      {
+        before: 'Per decidere tra una vetrina e un sito con area amministrativa conta anche chi pubblicherà i nuovi lavori. Nella guida ',
         link: { href: '/quanto-costa-un-sito-web', label: 'quanto costa un sito web' },
         after: ' trovi cosa sposta il prezzo e quali costi tornano ogni anno.',
       },
     ],
     points: [
       { title: 'Parli con chi scrive il codice', body: 'Dal primo incontro alla manutenzione hai un solo referente, che conosce il tuo sito riga per riga.' },
-      { title: 'Veloce e trovabile', body: 'SEO tecnica e prestazioni fanno parte del progetto dal primo giorno, non si aggiungono alla fine.' },
-      { title: 'Lo aggiorni tu', body: 'Un’area amministrativa per cambiare testi, foto e lavori senza chiamare lo sviluppatore.' },
+      { title: 'Dal servizio al preventivo', body: 'Per un sopralluogo bastano spesso il comune, il tipo di intervento e un recapito. Scegliamo insieme cosa chiedere subito e cosa lasciare alla telefonata.' },
+      { title: 'Dopo la pubblicazione', body: 'Puoi aggiornare testi e foto dall’area amministrativa. Per capire se le pagine funzionano, confronta le ricerche che portano visite con le richieste che ricevi.' },
     ],
     faqs: [],
     related: [
       { href: '/quanto-costa-un-sito-web', label: 'Quanto costa un sito web' },
+      { href: '/servizi/design-ui-ux', label: 'Design e prototipi' },
+      { href: '/servizi/seo-marketing', label: 'SEO locale a Padova' },
       { href: '/siti-web/imprese-edili', label: 'Siti per imprese edili' },
       { href: '/siti-web/imprese-di-ristrutturazione', label: 'Siti per imprese di ristrutturazione' },
       { href: '/servizi/e-commerce', label: 'E-commerce su misura' },
@@ -95,25 +101,29 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
   },
 
   seoMarketing: {
-    heading: 'SEO a Padova:',
-    headingHighlight: 'farsi trovare dai clienti che cercano quello che fai',
+    heading: 'SEO locale a Padova',
+    headingHighlight: 'per chi cerca un servizio vicino',
     paragraphs: [
       {
         before:
-          'Lavoriamo spesso con artigiani e imprese del territorio — idraulici, elettricisti, serramentisti, imprese edili — per cui una ricerca locale vale più di qualsiasi campagna. Abbiamo raccolto ',
+          'Chi cerca un idraulico a Padova per una perdita vuole sapere subito chi può intervenire nella sua zona. Chi sta rifacendo il bagno ha tempo per confrontare lavori e chiedere un preventivo. Nella guida per artigiani spieghiamo come evitare ',
         link: {
           href: '/blog/idraulici-elettricisti-serramentisti-5-errori-che-ti-fanno-perdere-clienti-online',
           label: 'i 5 errori che fanno perdere clienti online',
         },
-        after: ' a chi lavora in questi settori, e come correggerli.',
+        after: '.',
       },
-      'Quando qualcuno a Padova cerca un servizio su Google, sceglie quasi sempre tra i primi risultati e le attività nella mappa. La SEO serve a portarti lì per le ricerche che contano davvero per il tuo lavoro, non per parole chiave generiche che portano visite ma nessun cliente.',
-      'Partiamo da un audit del sito: velocità, struttura delle pagine, contenuti, errori tecnici e come Google lo vede oggi. Poi individuiamo le ricerche che fanno i tuoi clienti — "idraulico Padova", "commercialista Abano Terme", "impresa edile Vicenza" — e ottimizziamo le pagine esistenti o ne creiamo di nuove per rispondere a ognuna.',
+      'Per capire da dove partire, guardiamo quali pagine compaiono su Google, per quali ricerche e quanti clic ricevono. Se arrivano visite ma poche telefonate, proviamo il percorso da smartphone e controlliamo se orari, zone servite e recapiti sono facili da trovare.',
+      {
+        before: 'Se il sito non compare nemmeno quando cerchi il nome dell’azienda, il primo passo è controllare se Google ha indicizzato le pagine. La guida ',
+        link: { href: '/blog/perche-il-mio-sito-non-riceve-traffico-da-google', label: 'Perché il mio sito non riceve traffico da Google?' },
+        after: ' spiega come fare la verifica in Search Console.',
+      },
       'Per le attività con una sede sul territorio curiamo anche la SEO locale: la scheda Google Business Profile, la coerenza di nome, indirizzo e telefono sulle directory, le recensioni e le pagine dedicate alle zone servite. Ogni mese ricevi un report con posizionamenti, traffico e contatti generati.',
     ],
     points: [
       { title: 'SEO tecnica', body: 'Velocità, indicizzazione, dati strutturati e struttura degli URL: la base senza la quale i contenuti non si posizionano.' },
-      { title: 'SEO locale', body: 'Google Business Profile, citazioni locali e pagine per città e quartieri, per comparire nella mappa e nelle ricerche "vicino a me".' },
+      { title: 'Presenza su Maps', body: 'Verifichiamo che la scheda indichi i servizi effettivi, i recapiti corretti e le zone in cui lavori. Colleghiamo il profilo alla pagina più utile per il cliente.' },
       { title: 'Contenuti e campagne', body: 'Articoli e pagine che rispondono alle domande dei clienti, e campagne Google Ads quando servono risultati subito.' },
     ],
     faqs: [
@@ -150,7 +160,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     ],
     faqs: [
       { question: 'Quanto tempo serve per il design di un sito?', answer: 'Per un sito vetrina o una landing page 1–2 settimane; per una web app o un e-commerce completo 3–5 settimane, in base al numero di schermate.' },
-      { question: 'Meglio un web designer freelance o uno studio?', answer: 'Conta meno l’etichetta e più chi fa cosa. Da noi chi progetta il design lavora con chi scrive il codice, e hai un unico referente dall’inizio alla fine: quello che approvi sul prototipo è quello che va online, senza passaggi di mano tra un grafico e uno sviluppatore.' },
+      { question: 'Web designer freelance a Padova o studio? Cosa cambia per il mio progetto?', answer: 'Prima di scegliere, chiedi di vedere un prototipo, verifica quante revisioni sono incluse e chi tradurrà il design in codice. Con Studio Faraj hai un unico referente. Puoi ricevere i file per il tuo sviluppatore oppure affidare a noi anche la realizzazione del sito.' },
       { question: 'Posso fare solo il design e far sviluppare il sito a qualcun altro?', answer: 'Sì. Consegniamo file e specifiche pronte per qualsiasi sviluppatore. Se preferisci, sviluppiamo noi anche il sito.' },
       { question: 'Quante revisioni sono incluse?', answer: 'Il numero di revisioni è indicato nel preventivo, in base alla dimensione del progetto. Lavorando su wireframe e prototipi, la maggior parte delle modifiche si fa prima dello sviluppo, quando costa poco.' },
     ],

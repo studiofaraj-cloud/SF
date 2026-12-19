@@ -34,14 +34,14 @@ type Props = { params: Promise<{ locale: string }> };
 
 const COPY = {
   it: {
-    metaTitle: 'Servizi — Sviluppo Web, E-commerce e SEO',
+    metaTitle: 'Servizi digitali a Padova per aziende e professionisti',
     metaDescription:
-      'Servizi digitali da Padova: siti web su misura, e-commerce, software gestionale, design UI/UX, SEO, AI e automazione, hosting, manutenzione e consulenza IT.',
+      'Scegli il servizio per la tua azienda a Padova. Dal primo sito all’e-commerce, dal rifacimento grafico alla SEO locale, con un preventivo gratuito per il progetto.',
     badge: 'I Nostri Servizi',
     h1a: 'Servizi digitali',
     h1b: 'dallo studio a Padova.',
     intro:
-      'Dal primo sito alla piattaforma su misura: progettiamo, sviluppiamo e manteniamo tutto con codice scritto da noi. Scegli il servizio che ti serve — o scrivici e lo capiamo insieme.',
+      'Se parti da zero, guarda come realizziamo un sito aziendale. Se hai già un sito, puoi lavorare con noi anche solo sul design, sulla visibilità su Google o sulla gestione delle richieste.',
     ctaTitle: 'Non sai da dove iniziare?',
     ctaBody: 'Raccontaci il progetto: ti rispondiamo con una proposta concreta e un preventivo gratuito.',
     ctaButton: 'Parliamone',
@@ -146,7 +146,7 @@ export default async function ServicesHubPage({ params }: Props) {
                     >
                       <div className="min-w-0">
                         <h3 className="font-display text-[1.7rem] font-bold leading-[1.05] tracking-[-0.03em] transition-transform duration-500 ease-out group-hover:translate-x-2 md:text-[2.6rem]">
-                          {SERVICES[slug].name[lang]}
+                          {lang === 'it' && slug === 'sviluppo-web' ? 'Creazione di siti web su misura' : SERVICES[slug].name[lang]}
                         </h3>
                         <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{SERVICES[slug].line[lang]}</p>
                       </div>

@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   const seoContent = {
     it: {
-      title: 'Web Designer a Padova: Design di Siti e UI/UX',
-      description: 'Web designer a Padova: design di siti web e interfacce UI/UX chiare, progettate per portare contatti su desktop e mobile. Per aziende e professionisti del Veneto.',
+      title: 'Web designer a Padova per siti e interfacce UI/UX',
+      description: 'Cerchi un web designer a Padova? Prova il prototipo su smartphone e computer. Scegli il solo design con file e specifiche o anche lo sviluppo del sito.',
       keywords: [
         'design UI/UX',
         'user experience',

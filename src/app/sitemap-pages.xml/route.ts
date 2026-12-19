@@ -36,6 +36,7 @@ const STATIC_PAGE_LASTMOD = '2026-09-28';
 // changed ("Web design e UI/UX", "Consulenza informatica"), with new copy on
 // the design and consulting pages and a guide link on /siti-web/imprese-edili.
 const SERVICES_LASTMOD = '2026-11-30';
+const PADOVA_SERVICES_LASTMOD = '2026-12-19T13:14:00.000Z';
 
 interface StaticPage {
   url: string;
@@ -71,7 +72,7 @@ export async function GET() {
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
-    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
     { url: '/faq', priority: '0.7', changefreq: 'monthly', lastmodByLocale: { it: '2026-12-18' } },
     {
       url: '/projects',
@@ -91,10 +92,10 @@ export async function GET() {
   ];
 
   const servicePages: StaticPage[] = [
-    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: '2026-12-19' } },
+    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
     { url: '/servizi/e-commerce', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
-    { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
-    { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
+    { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
     { url: '/servizi/ai-automazione', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/servizi/manutenzione', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: '2026-12-19' } },
     { url: '/servizi/hosting-cloud', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
@@ -110,7 +111,7 @@ export async function GET() {
    * duplicate aimed at a market this domain has no realistic chance in.
    */
   const italianOnlyPages: StaticPage[] = [
-    { url: '/quanto-costa-un-sito-web', priority: '0.9', changefreq: 'monthly' },
+    { url: '/quanto-costa-un-sito-web', priority: '0.9', changefreq: 'monthly', lastmod: PADOVA_SERVICES_LASTMOD },
     { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-18' },
     { url: '/siti-web/imprese-di-costruzioni', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-18' },
     { url: '/siti-web/imprese-di-ristrutturazione', priority: '0.8', changefreq: 'monthly' },
