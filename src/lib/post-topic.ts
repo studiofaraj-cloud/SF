@@ -40,6 +40,7 @@ const SERVICE_LABELS: Record<ServiceSlug, string> = {
 };
 
 const SECTOR_LINES: Record<SectorSlug, string> = {
+  'imprese-di-costruzioni': 'Dalle schede dei cantieri alle richieste di preventivo online, con due esempi di siti realizzati in Svizzera.',
   edilizia: 'Siti per imprese edili, studi tecnici e imprese specializzate: cantieri, certificazioni e richieste di preventivo.',
   'imprese-edili': 'Attestazione SOA e certificazioni in evidenza, portfolio cantieri e una sezione «Lavora con noi» che porta candidature.',
   geometri: 'Una pagina per ogni pratica, credenziali in evidenza e moduli che qualificano le richieste.',

@@ -91,12 +91,12 @@ export async function GET() {
   ];
 
   const servicePages: StaticPage[] = [
-    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: '2026-12-19' } },
     { url: '/servizi/e-commerce', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/servizi/ai-automazione', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
-    { url: '/servizi/manutenzione', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/servizi/manutenzione', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: '2026-12-19' } },
     { url: '/servizi/hosting-cloud', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
     { url: '/servizi/consulenza', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
   ];

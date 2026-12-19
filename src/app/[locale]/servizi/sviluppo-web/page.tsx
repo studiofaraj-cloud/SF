@@ -64,7 +64,7 @@ export default async function SviluppoWebPage({ params }: { params: Promise<{ lo
         ),
       },
       { kind: 'node', node: <WebComparison m={m} /> },
-      { kind: 'node', node: <WebSectors m={m} /> },
+      { kind: 'node', node: <WebSectors m={m} locale={lang} /> },
       {
         kind: 'steps',
         title: `${m.process.title} ${m.process.titleHighlight}`,

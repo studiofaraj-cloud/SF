@@ -146,7 +146,7 @@ const QUESTION = 'Su AutoScout24 e Subito vendono sia i privati sia le concessio
 
 // The 18 October post already closes with an FAQ followed by a contact prompt.
 // Add the last question there, preserving later edits and the original document.
-export function withDealershipFaq(post: Blog): Blog {
+function withDealershipFaq(post: Blog): Blog {
   if (post.slug !== DEALERSHIP_SLUG || !post.published) return post;
   const doc = parseTiptap(post.content);
   if (!doc || doc.content.some((node) => nodeText(node).trim() === QUESTION)) return post;
@@ -167,5 +167,53 @@ export function withDealershipFaq(post: Blog): Blog {
     ...post,
     content: JSON.stringify({ ...doc, content }),
     updatedAt: post.updatedAt > EDIT_DATE ? post.updatedAt : EDIT_DATE,
+  };
+}
+
+const replacements = new Map([
+  ['/it/blog/lorigine-del-web-etico-e-morale', '/it/blog/origine-web'],
+  ['/it/pagine-aziendali', '/it/servizi/sviluppo-web'],
+]);
+const constructionPath = '/it/siti-web/imprese-di-costruzioni';
+const linkEditDate = '2026-12-19T12:00:00.000Z';
+
+export function withEditorialUpdates(post: Blog): Blog {
+  if (!post.published) return post;
+  if (post.slug === DEALERSHIP_SLUG) return withDealershipFaq(post);
+  const doc = parseTiptap(post.content);
+  if (!doc) return post;
+
+  let changed = false;
+  let hasConstructionLink = false;
+  function updateLinks(node: JSONNode): JSONNode {
+    const result = { ...node };
+    if (node.content) result.content = node.content.map(updateLinks);
+    if (node.marks) result.marks = node.marks.map((mark) => {
+      const href = mark.attrs?.href;
+      if (mark.type !== 'link' || typeof href !== 'string') return mark;
+      const path = href.replace(/^https?:\/\/(?:www\.)?studiofaraj\.it\//i, '/');
+      if (path === constructionPath) hasConstructionLink = true;
+      const replacement = replacements.get(path);
+      if (!replacement) return mark;
+      changed = true;
+      return { ...mark, attrs: { ...mark.attrs, href: replacement } };
+    });
+    return result;
+  }
+
+  const content = doc.content.map(updateLinks);
+  if (post.slug === 'sito-web-per-imprese-edili-cosa-cercano-davvero-i-clienti-prima-di-chiamarti' && !hasConstructionLink) {
+    content.push(paragraph(
+      'Come si passa dalle foto di un cantiere a una richiesta di sopralluogo? Nella pagina dedicata al ',
+      link('sito web per un’impresa di costruzioni', constructionPath),
+      ' trovi due esempi reali e i dati da chiedere al cliente nel modulo di preventivo.',
+    ));
+    changed = true;
+  }
+  if (!changed) return post;
+  return {
+    ...post,
+    content: JSON.stringify({ ...doc, content }),
+    updatedAt: post.updatedAt > linkEditDate ? post.updatedAt : linkEditDate,
   };
 }

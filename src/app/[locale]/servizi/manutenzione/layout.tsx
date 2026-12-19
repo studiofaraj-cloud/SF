@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   const seoContent = {
     it: {
-      title: 'Manutenzione Siti Web a Padova',
-      description: 'Manutenzione siti web a Padova: aggiornamenti, backup, sicurezza e ottimizzazione delle prestazioni. Supporto continuo per aziende in tutto il Veneto.',
+      title: 'Manutenzione siti web e assistenza tecnica a Padova',
+      description: 'Assistenza per siti aziendali ed e-commerce a Padova e in Veneto. Aggiornamenti, backup e controlli su moduli e ordini. Richiedi una valutazione del sito.',
       keywords: [
         'manutenzione siti web',
         'supporto web',

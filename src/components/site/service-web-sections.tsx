@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import { BookCallButton } from './book-call-button';
@@ -135,7 +136,7 @@ export function WebComparison({ m }: { m: Msg }) {
 }
 
 /** Sectors: each opens the quote form with the sector already named. */
-export function WebSectors({ m }: { m: Msg }) {
+export function WebSectors({ m, locale }: { m: Msg; locale: Locale }) {
   const ind = m.industries;
   const template: string = m.prefill?.industries ?? '';
   const withSector = (name: string) => template.replace('[scrivi qui il tuo settore]', name).replace('[write your industry here]', name);
@@ -162,6 +163,14 @@ export function WebSectors({ m }: { m: Msg }) {
           </li>
         ))}
       </ul>
+      {locale === 'it' && (
+        <p className="mt-6 text-muted-foreground">
+          Lavori in edilizia? Scopri come presentare i cantieri e raccogliere preventivi con un{' '}
+          <Link className="text-primary underline underline-offset-4" href="/it/siti-web/imprese-di-costruzioni">
+            sito web per la tua impresa di costruzioni
+          </Link>.
+        </p>
+      )}
       {(ind.footer || ind.cta) && (
         <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           {ind.footer && <p className="max-w-2xl text-muted-foreground">{ind.footer}</p>}

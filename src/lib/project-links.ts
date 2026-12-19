@@ -12,23 +12,31 @@ import type { ServiceSlug } from '@/lib/services-catalog';
 export const SECTOR_PAGES = {
   edilizia: 'Siti web per l’edilizia',
   'imprese-edili': 'Siti web per imprese edili',
+  'imprese-di-costruzioni': 'Sito web per impresa di costruzioni edili',
   geometri: 'Siti web per geometri',
   'imprese-di-ristrutturazione': 'Siti web per imprese di ristrutturazione',
 } as const;
 export type SectorSlug = keyof typeof SECTOR_PAGES;
+
+// The CMS timestamp does not include edits to the case study’s sector links.
+export function sectorLinkEdit(slug: string) {
+  return PROJECT_LINKS[slug]?.sectors?.includes('imprese-di-costruzioni')
+    ? '2026-12-19T12:00:00.000Z'
+    : undefined;
+}
 
 export const PROJECT_LINKS: Record<string, { services: ServiceSlug[]; sectors?: SectorSlug[] }> = {
   'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim': { services: ['sviluppo-web', 'software-gestionale', 'sviluppo-nextjs-react'] },
   'sito-web-per-unimpresa-di-pulizie-adc-service': { services: ['sviluppo-web', 'software-gestionale', 'seo-marketing'] },
   'menu-digitale-ristorante-bella-napoli-da-luigi-a-wrzburg': { services: ['sviluppo-web', 'design-ui-ux', 'sviluppo-nextjs-react'] },
   'sito-web-per-serramentista-in-romagna-a-infissi-gambettola': { services: ['sviluppo-web', 'seo-marketing'], sectors: ['edilizia'] },
-  'sito-web-di-colosimo-peinture-a-ginevra': { services: ['sviluppo-web', 'design-ui-ux'], sectors: ['imprese-di-ristrutturazione'] },
+  'sito-web-di-colosimo-peinture-a-ginevra': { services: ['sviluppo-web', 'design-ui-ux'], sectors: ['imprese-di-ristrutturazione', 'imprese-di-costruzioni'] },
   'ecommerce-personalizzato-di-olio-di-valeria': { services: ['e-commerce'] },
   'corso-italiamo': { services: ['sviluppo-web', 'design-ui-ux', 'ai-automazione'] },
   'novametris-sito-web-per-marchio-di-rilievi-topografici-e-laser-scanner-3d': { services: ['sviluppo-web', 'design-ui-ux'], sectors: ['geometri', 'edilizia'] },
   'sito-web-per-impresa-di-ristrutturazioni-in-ticino-gs-costruzioni-ristrutturazioni': {
     services: ['sviluppo-web', 'seo-marketing'],
-    sectors: ['imprese-di-ristrutturazione', 'imprese-edili'],
+    sectors: ['imprese-di-ristrutturazione', 'imprese-edili', 'imprese-di-costruzioni'],
   },
 };
 

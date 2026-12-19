@@ -1,0 +1,28 @@
+name: Notify IndexNow after production rollout
+# For code-based SEO releases, bump release and replace paths in the manifest.
+# CMS changes are handled separately by the publishing actions.
+on:
+  push:
+    branches: [master]
+    paths: [public/indexnow-release.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    if: github.repository == 'studiofaraj-cloud/SF' && !vars.INDEXNOW_DISABLED
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow-release.mjs --submit

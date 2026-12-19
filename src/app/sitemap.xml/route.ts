@@ -1,4 +1,5 @@
 import { getProjectsAction } from '@/lib/actions';
+import { sectorLinkEdit } from '@/lib/project-links';
 import { getPublishedBlogs } from '@/lib/blog-list';
 import {
   SITE_URL,
@@ -26,7 +27,7 @@ export const revalidate = 0;
  * Bump this constant when you make a significant content change to a
  * static page that doesn't have a backing data source.
  */
-const STATIC_PAGES_FLOOR_LASTMOD = '2026-12-18T00:00:00.000Z';
+const STATIC_PAGES_FLOOR_LASTMOD = '2026-12-19T00:00:00.000Z';
 
 export async function GET() {
   // Fetch both dynamic sources in parallel; same data the sub-sitemaps
@@ -48,7 +49,7 @@ export async function GET() {
     EPOCH,
   );
   const projectsLastmod = maxLastmod(
-    publishedProjects.flatMap((p) => [p.updatedAt, p.createdAt]),
+    publishedProjects.flatMap((p) => [p.updatedAt, p.createdAt, sectorLinkEdit(p.slug)]),
     EPOCH,
   );
 

@@ -1,5 +1,6 @@
 import { getProjectsAction } from '@/lib/actions';
-import { renderDefaultLocaleUrl, wrapUrlset, SITEMAP_HEADERS } from '@/lib/sitemap-helpers';
+import { maxLastmod, renderDefaultLocaleUrl, wrapUrlset, SITEMAP_HEADERS } from '@/lib/sitemap-helpers';
+import { sectorLinkEdit } from '@/lib/project-links';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -20,7 +21,7 @@ export async function GET() {
 
   const blocks: string[] = [];
   for (const { slug, createdAt, updatedAt } of published) {
-    const lastmod = new Date(updatedAt || createdAt).toISOString();
+    const lastmod = maxLastmod([updatedAt, createdAt, sectorLinkEdit(slug)], '1970-01-01T00:00:00.000Z');
     blocks.push(
       renderDefaultLocaleUrl({
         path: `/projects/${slug}`,

@@ -1,6 +1,6 @@
 import 'server-only';
 import { getBlogBySlugAction, getBlogsAction } from '@/lib/actions';
-import { googleVisibilityGuide, withDealershipFaq } from '@/lib/blog-editorial';
+import { googleVisibilityGuide, withEditorialUpdates } from '@/lib/blog-editorial';
 import { estimateReadingTime } from '@/lib/tiptap-utils';
 import type { Locale } from '@/i18n/config';
 import type { Blog } from '@/lib/definitions';
@@ -38,13 +38,13 @@ export function toListItem(b: Blog): BlogListItem {
 export async function getPublishedBlogs(): Promise<Blog[]> {
   const blogs = (await getBlogsAction()) as Blog[];
   const published = blogs.filter((b) => b.published && b.slug !== googleVisibilityGuide.slug);
-  return [googleVisibilityGuide, ...published.map(withDealershipFaq)];
+  return [googleVisibilityGuide, ...published.map(withEditorialUpdates)];
 }
 
 export async function getBlogPost(slug: string): Promise<Blog | null> {
   if (slug === googleVisibilityGuide.slug) return googleVisibilityGuide;
   const post: Blog | null = await getBlogBySlugAction(slug);
-  return post ? withDealershipFaq(post) : null;
+  return post ? withEditorialUpdates(post) : null;
 }
 
 /** Published posts, newest first. */
