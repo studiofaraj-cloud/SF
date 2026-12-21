@@ -120,9 +120,14 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
         after: ' spiega come fare la verifica in Search Console.',
       },
       'Per le attività con una sede sul territorio curiamo anche la SEO locale: la scheda Google Business Profile, la coerenza di nome, indirizzo e telefono sulle directory, le recensioni e le pagine dedicate alle zone servite. Ogni mese ricevi un report con posizionamenti, traffico e contatti generati.',
+      {
+        before: 'Per una ricerca come “chi ristruttura bagni a Padova senza spostare gli scarichi?”, una scheda di un lavoro simile è più utile di un elenco di servizi. Spiega quali impianti sono rimasti al loro posto, quanto è durato il cantiere e cosa ha inciso sul costo. Nella ',
+        link: { href: '/blog/geo-come-farsi-citare-da-chatgpt-e-ai-overview', label: 'guida alla GEO per ChatGPT e Google AI Overviews' },
+        after: ' trovi altri esempi di informazioni che un lettore può verificare e un motore di ricerca può citare.',
+      },
     ],
     points: [
-      { title: 'SEO tecnica', body: 'Velocità, indicizzazione, dati strutturati e struttura degli URL: la base senza la quale i contenuti non si posizionano.' },
+      { title: 'SEO tecnica', body: 'Controlliamo se i motori di ricerca riescono a leggere le pagine, quale versione indicizzano e quanto tempo serve per caricarle.' },
       { title: 'Presenza su Maps', body: 'Verifichiamo che la scheda indichi i servizi effettivi, i recapiti corretti e le zone in cui lavori. Colleghiamo il profilo alla pagina più utile per il cliente.' },
       { title: 'Contenuti e campagne', body: 'Articoli e pagine che rispondono alle domande dei clienti, e campagne Google Ads quando servono risultati subito.' },
     ],
@@ -131,6 +136,8 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
       { question: 'In quanto tempo si vedono i risultati?', answer: 'I primi miglioramenti su ricerche locali e poco competitive arrivano di solito in qualche settimana; per le ricerche più contese servono diversi mesi di lavoro costante. Nessuno può garantire onestamente una posizione precisa su Google.' },
       { question: 'Gestite anche la scheda Google Business Profile?', answer: 'Sì: curiamo categorie, descrizione, orari, foto e la gestione delle recensioni.' },
       { question: 'Serve rifare il sito per fare SEO?', answer: 'Non sempre. Spesso basta intervenire sulle pagine esistenti. Se il sito ha limiti tecnici che bloccano il posizionamento, te lo diciamo nell’audit.' },
+      { question: 'Che differenza c’è tra SEO, AEO e GEO?', answer: 'La SEO aiuta le persone a trovare le tue pagine nei motori di ricerca. L’AEO (Answer Engine Optimization) punta a rispondere con precisione a una domanda. La GEO (Generative Engine Optimization) cura anche le fonti e le prove a sostegno della risposta, così chi usa un motore generativo può risalire al dato originale.' },
+      { question: 'Come faccio a sapere se ChatGPT o Google AI Overviews citano la mia azienda?', answer: 'Parti dalle domande che ricevi prima di un preventivo. Per ciascuna annota la data, la domanda esatta e gli indirizzi delle pagine citate nella risposta. Distingui una semplice menzione del nome da un link al tuo sito. Controlla poi quali visite hanno portato a un contatto. Le risposte possono cambiare e nessuno può garantire una citazione.' },
     ],
     related: [
       { href: '/servizi/sviluppo-web', label: 'Sviluppo siti web a Padova' },
@@ -185,12 +192,15 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
       { title: 'Analisi di documenti e dati', body: 'Estrazione automatica di informazioni da PDF, preventivi e fatture, e report generati senza lavoro manuale.' },
     ],
     faqs: [
-      { question: 'L’AI è utile anche per una piccola azienda?', answer: 'Sì, spesso è lì che si nota di più: bastano poche automazioni ben scelte per recuperare ore di lavoro ogni settimana.' },
+      { question: 'Quando conviene automatizzare un’attività in una piccola azienda?', answer: 'Per una settimana annota quante volte ripeti la stessa operazione e quanto tempo richiede. Se copi 20 richieste al giorno nel gestionale e ciascuna richiede 3 minuti, oggi impieghi un’ora al giorno. Nella prova di automazione misura anche il tempo per controllare i dati e correggere gli errori.' },
+      { question: 'Per smistare le richieste serve l’intelligenza artificiale?', answer: 'Se il cliente sceglie il reparto da un modulo, basta una regola di inoltro. Se descrive il problema a parole in un’email, un modello linguistico può suggerire il reparto e segnalare i casi dubbi a una persona.' },
+      { question: 'Un chatbot sul mio sito aiuta a comparire nelle risposte di ChatGPT?', answer: 'Installare un chatbot serve ad assistere chi è già sul sito. Per rendere le stesse informazioni accessibili ai motori di ricerca, pubblica le risposte utili anche nelle pagine dei servizi, con esempi verificabili e senza dati personali dei clienti.' },
       { question: 'I dati della mia azienda restano riservati?', answer: 'Scegliamo servizi e configurazioni in base al tipo di dati trattati, e ti spieghiamo prima dove vengono elaborati e conservati.' },
       { question: 'Serve cambiare i software che uso?', answer: 'Di solito no. Le automazioni si collegano ai sistemi esistenti tramite API o integrazioni.' },
     ],
     related: [
       { href: '/servizi/software-gestionale', label: 'Software gestionale su misura' },
+      { href: '/servizi/seo-marketing', label: 'Visibilità su Google e nelle risposte AI' },
       { href: '/servizi/consulenza', label: 'Consulenza informatica' },
       { href: '/servizi/sviluppo-web', label: 'Sviluppo web su misura' },
     ],

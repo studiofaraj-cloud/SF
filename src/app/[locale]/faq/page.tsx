@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   const seoContent = {
     it: {
-      title: 'FAQ - Domande Frequenti',
-      description: 'Trova risposte alle domande più frequenti su sviluppo web, e-commerce, design UI/UX, SEO e servizi digitali. Studio Faraj risponde alle tue domande.',
+      title: 'Siti web su misura a Padova: domande frequenti',
+      description: 'Quanto tempo serve per un sito, cosa incide sul preventivo e chi possiede il codice? Le risposte di Studio Faraj con esempi di siti realizzati.',
       keywords: ['FAQ', 'domande frequenti', 'sviluppo web FAQ', 'e-commerce domande', 'preventivo sito web', 'tempi sviluppo'],
     },
     en: {
@@ -41,11 +41,59 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-// Maps each question key to a category. Categories are visual grouping only —
-// they don't change the i18n content, so this stays in code.
+// Keep the full-page answers independent of the homepage translations.
+const italianFaqs: FaqItem[] = [
+  {
+    id: 'services', category: 'services',
+    question: 'Chi segue il mio progetto in Studio Faraj?',
+    answer: 'Parli direttamente con Hussein Faraj, sviluppatore e fondatore di Studio Faraj. Dal 2020 realizziamo a Padova siti web, e-commerce e gestionali su misura. Possiamo incontrarci in studio in via Ludovico Ariosto 42 oppure lavorare a distanza.',
+    link: { href: '/it/chi-siamo', label: 'Conosci lo studio' },
+  },
+  {
+    id: 'cost', category: 'pricing',
+    question: 'Quanto costa realizzare un sito web?',
+    answer: 'Prepariamo un preventivo gratuito in base alle funzioni che ti servono. Per esempio, pubblicare le foto dei cantieri ha un costo diverso da creare un’area in cui il tuo team carica i lavori, aggiorna le schede e gestisce le richieste di preventivo. Per confrontare due offerte, separa il costo di sviluppo dalle spese ricorrenti per dominio, hosting e manutenzione.',
+    link: { href: '/it/quanto-costa-un-sito-web', label: 'Confronta le voci di costo' },
+  },
+  {
+    id: 'timeline', category: 'process',
+    question: 'Quanto tempo ci vuole per creare un sito?',
+    answer: 'In Studio Faraj stimiamo 2–4 settimane per un sito vetrina di 5–8 pagine, 4–8 settimane per un sito aziendale con area amministrativa e 8–14 settimane per un e-commerce su misura. I tempi dipendono anche da quando sono pronti testi, foto e dati dei prodotti.',
+    link: { href: '/it/inizia', label: 'Cosa preparare prima di iniziare' },
+  },
+  {
+    id: 'ownership', category: 'process',
+    question: 'Se cambio fornitore, posso portare con me il sito?',
+    answer: 'Sì. Con Studio Faraj il codice sorgente, il dominio e i contenuti restano tuoi. Prima del passaggio verifica con il nuovo fornitore dove ospitare il sito, come trasferire i dati e quali servizi esterni dovrai mantenere attivi.',
+  },
+  {
+    id: 'examples', category: 'services',
+    question: 'Quando basta un sito vetrina e quando serve un’area amministrativa?',
+    answer: 'Un sito vetrina può bastare se presenti servizi che cambiano poco, come pittura e gessatura per Colosimo Peinture a Ginevra. Se aggiorni spesso i lavori o ricevi richieste online, valuta un’area amministrativa. Per GS Costruzioni & Ristrutturazioni a Monte Carasso, in Ticino, abbiamo realizzato un sito multilingue con area amministrativa e richieste di preventivo online.',
+    link: { href: '/it/siti-web/imprese-di-costruzioni', label: 'Confronta i due progetti' },
+  },
+  {
+    id: 'existing', category: 'process',
+    question: 'Se il mio sito non riceve visite da Google devo rifarlo?',
+    answer: 'Prima controlla in Google Search Console se Google ha indicizzato le pagine dei servizi. Se compaiono nei risultati ma ricevono pochi clic, confronta le ricerche degli utenti con il titolo e il contenuto di ogni pagina. Se invece arrivano visite ma poche richieste, prova a inviare il modulo dal telefono.',
+    link: { href: '/it/blog/perche-il-mio-sito-non-riceve-traffico-da-google', label: 'Segui i controlli in Search Console' },
+  },
+  {
+    id: 'ai', category: 'services',
+    question: 'Posso usare l’intelligenza artificiale per gestire le richieste di preventivo?',
+    answer: 'Sì. Per esempio, un assistente può leggere le email, distinguere il tipo di intervento e segnalare se mancano le misure o il luogo dei lavori. Puoi lasciare al tuo team la verifica dei dati e la decisione sul prezzo.',
+    link: { href: '/it/servizi/ai-automazione', label: 'Valuta cosa automatizzare' },
+  },
+  {
+    id: 'support', category: 'support',
+    question: 'Offrite supporto dopo il lancio del sito?',
+    answer: 'Sì. Puoi affidare a Studio Faraj gli aggiornamenti, i backup e il monitoraggio del sito. Prima di scegliere il piano, chiarisci anche chi interviene se il modulo contatti smette di inviare le richieste.',
+    link: { href: '/it/servizi/manutenzione', label: 'Vedi i piani di manutenzione' },
+  },
+];
+
 const CATEGORY_BY_KEY: Record<string, FaqCategoryKey> = {
   services: 'services',
-  veneto:   'services',
   ai:       'services',
   cost:     'pricing',
   timeline: 'process',
@@ -66,8 +114,13 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   const tCategories = await getTranslations('faq.categories');
   const tStill = await getTranslations('faq.stillHaveQuestions');
 
-  const keys = currentLocale === 'it' ? [...QUESTION_KEYS, 'veneto'] : QUESTION_KEYS;
-  const faqs: FaqItem[] = keys.map((key) => ({
+  const faqs: FaqItem[] = currentLocale === 'it' ? [...italianFaqs, {
+    id: 'veneto',
+    category: 'services',
+    question: tQuestions('veneto.question'),
+    answer: tQuestions('veneto.answer'),
+    link: { href: '/it/servizi/sviluppo-web', label: 'Come sviluppiamo i siti su misura' },
+  }] : QUESTION_KEYS.map((key) => ({
     id: key,
     category: CATEGORY_BY_KEY[key],
     question: tQuestions(`${key}.question`),

@@ -34,7 +34,8 @@
 
 ## Websites by sector (Italian)
 
-- [Construction companies](https://studiofaraj.it/it/siti-web/imprese-edili)
+- [Building contractors](https://studiofaraj.it/it/siti-web/imprese-edili)
+- [Construction website examples](https://studiofaraj.it/it/siti-web/imprese-di-costruzioni) — online quotes and project galleries.
 - [Renovation companies](https://studiofaraj.it/it/siti-web/imprese-di-ristrutturazione)
 - [Building trades](https://studiofaraj.it/it/siti-web/edilizia)
 - [Surveyors (geometri)](https://studiofaraj.it/it/siti-web/geometri)
@@ -54,7 +55,11 @@
 - [Projects](https://studiofaraj.it/it/projects): case studies of published work.
 - [Blog](https://studiofaraj.it/it/blog): articles on websites, SEO, performance and AI search (Italian).
 - [About](https://studiofaraj.it/it/chi-siamo)
-- [FAQ](https://studiofaraj.it/it/faq)
+- [FAQ](https://studiofaraj.it/it/faq) — project timelines, ownership, estimates and maintenance.
+- [Google visibility checks](https://studiofaraj.it/it/blog/perche-il-mio-sito-non-riceve-traffico-da-google)
+- [GEO, ChatGPT and Google AI Overviews](https://studiofaraj.it/it/blog/geo-come-farsi-citare-da-chatgpt-e-ai-overview)
+- [GS Costruzioni & Ristrutturazioni](https://studiofaraj.it/it/projects/sito-web-per-impresa-di-ristrutturazioni-in-ticino-gs-costruzioni-ristrutturazioni) — multilingual site with online quote requests in Ticino.
+- [Colosimo Peinture](https://studiofaraj.it/it/projects/sito-web-di-colosimo-peinture-a-ginevra) — interior finishing services in Geneva.
 
 ## Optional
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { ChevronDown, Search, Sparkles, Tag, Clock, LifeBuoy, X, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -11,6 +12,7 @@ export interface FaqItem {
   category: FaqCategoryKey;
   question: string;
   answer: string;
+  link?: { href: string; label: string };
 }
 
 export interface FaqLabels {
@@ -189,6 +191,15 @@ export function FaqAccordion({ faqs, labels }: { faqs: FaqItem[]; labels: FaqLab
                     <div className="overflow-hidden">
                       <div className="px-4 md:px-5 pb-5 pt-0 sm:pl-[5.5rem] text-sm md:text-[15px] text-muted-foreground leading-relaxed">
                         {item.answer}
+                        {item.link && (
+                          <Link
+                            href={item.link.href}
+                            inert={!isOpen}
+                            className="mt-3 block w-fit font-medium text-primary underline underline-offset-4"
+                          >
+                            {item.link.label}
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </div>
