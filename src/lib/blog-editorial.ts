@@ -133,12 +133,12 @@ export const googleVisibilityGuide: Blog = {
   title: 'Perché il mio sito non riceve traffico da Google?',
   excerpt: 'Ti trovi solo se cerchi il nome della tua azienda? Segui una pagina in Search Console, dall’indicizzazione ai clic, e scopri dove intervenire.',
   content: JSON.stringify(guide),
-  featuredImage: '',
+  featuredImage: `/assets/${GUIDE_SLUG}.webp`,
   published: true,
   author: 'Studio Faraj',
   topic: '/servizi/seo-marketing',
   createdAt: EDIT_DATE,
-  updatedAt: EDIT_DATE,
+  updatedAt: '2026-12-21T20:33:00.000Z',
 };
 
 const DEALERSHIP_SLUG = 'autoscout24-subito-o-sito-proprio-concessionaria-auto';

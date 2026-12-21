@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     en: `${siteConfig.url}/en/blog/${slug}`,
   };
 
-  return generateSEOMetadata({
+  const metadata = generateSEOMetadata({
     title: blog.seoTitle || blog.title,
     description: blog.seoDescription || blog.excerpt,
     image: blog.featuredImage || siteConfig.ogImage,
@@ -105,6 +105,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     publishedTime: blog.createdAt,
     modifiedTime: blog.updatedAt,
   });
+
+  // This local cover is 16:9, unlike the default social preview.
+  if (slug === googleVisibilityGuide.slug && blog.featuredImage && metadata.openGraph) {
+    metadata.openGraph.images = [{
+      url: new URL(blog.featuredImage, siteConfig.url),
+      width: 1600,
+      height: 900,
+      alt: blog.title,
+    }];
+  }
+  return metadata;
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -149,7 +160,9 @@ export default async function BlogPostPage({ params }: Props) {
     blog.title,
     blog.excerpt,
     postUrl,
-    blog.featuredImage || siteConfig.ogImage,
+    slug === googleVisibilityGuide.slug && blog.featuredImage
+      ? new URL(blog.featuredImage, siteConfig.url).href
+      : blog.featuredImage || siteConfig.ogImage,
     blog.createdAt,
     blog.updatedAt,
     blog.author,
