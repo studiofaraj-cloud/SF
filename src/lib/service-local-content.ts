@@ -64,6 +64,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     faqs: [],
     related: [
       { href: '/quanto-costa-un-sito-web', label: 'Quanto costa un sito web' },
+      { href: '/siti-web/come-scegliere-web-agency-padova', label: 'Come scegliere una web agency a Padova' },
       { href: '/servizi/design-ui-ux', label: 'Design e prototipi' },
       { href: '/servizi/seo-marketing', label: 'SEO locale a Padova' },
       { href: '/siti-web/imprese-edili', label: 'Siti per imprese edili' },
@@ -78,7 +79,11 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     headingHighlight: 'un negozio online costruito sul tuo modo di vendere',
     paragraphs: [
       'Un e-commerce non è solo un catalogo con un carrello. Deve gestire i tuoi prodotti e le loro varianti, i pagamenti, le spedizioni e le email ai clienti senza costringerti a lavorare attorno ai limiti di una piattaforma. Per questo a Padova sviluppiamo negozi online su misura: il codice è scritto da zero per il tuo catalogo e il tuo processo, e alla consegna è tuo.',
-      'Rispetto a un tema pronto su una piattaforma in abbonamento, un e-commerce su misura ti dà pieno controllo su velocità, struttura delle pagine e SEO. Le schede prodotto sono pensate per posizionarsi su Google, il checkout ha solo i passaggi necessari e il sito resta veloce anche da smartphone, dove arriva la maggior parte degli acquisti.',
+      {
+        before: 'Per un negozio di Padova che offre il ritiro in sede, la prima domanda è dove si aggiorna la disponibilità. Se vendi l’ultimo pezzo al banco, chi lo toglie dal sito? Prima del preventivo verifichiamo come il tuo ',
+        link: { href: '/servizi/software-gestionale', label: 'gestionale' },
+        after: ' registra la vendita e quanto tempo passa prima che il catalogo online si aggiorni.',
+      },
       'Integriamo i pagamenti con Stripe e PayPal, il calcolo delle spedizioni e il tracking degli ordini, e colleghiamo il negozio ai sistemi che usi già, come gestionale, magazzino o CRM. Lavoriamo con negozi e aziende di Padova e del Veneto che vendono ai privati, ad altre aziende o a entrambi.',
     ],
     points: [
@@ -88,6 +93,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     ],
     faqs: [
       { question: 'Quanto costa realizzare un e-commerce a Padova?', answer: 'Dipende dal numero di prodotti, dalle integrazioni (gestionale, spedizioni, fatturazione) e dalle funzioni richieste. Dopo una prima call gratuita ti mandiamo un preventivo dettagliato con le voci separate, così sai cosa stai pagando.' },
+      { question: 'Quando conviene un e-commerce su misura rispetto a una piattaforma in abbonamento?', answer: 'Se vendi con un solo listino e spedizioni standard, una piattaforma pronta può coprire le esigenze iniziali. Valuta lo sviluppo su misura quando devi coordinare prezzi diversi per rivenditore, scorte condivise con il negozio o regole di consegna particolari. Nel confronto includi anche manutenzione, commissioni di pagamento e ore di lavoro manuale.' },
       { question: 'Posso gestire prodotti e ordini da solo?', answer: 'Sì. Ogni negozio ha un pannello di gestione per prodotti, ordini e clienti, pensato per chi non è tecnico. Alla consegna ti mostriamo come usarlo.' },
       { question: 'Potete collegare l’e-commerce al mio gestionale?', answer: 'Nella maggior parte dei casi sì, tramite API o esportazioni periodiche. Lo verifichiamo nella fase di analisi, prima del preventivo.' },
       { question: 'Seguite anche aziende fuori Padova?', answer: 'Sì, lavoriamo con clienti in tutto il Veneto e nel resto d’Italia. Il progetto si segue bene anche da remoto.' },
@@ -97,6 +103,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
       { href: '/servizi/design-ui-ux', label: 'Web Design e UI/UX' },
       { href: '/servizi/hosting-cloud', label: 'Hosting e Cloud' },
       { href: '/quanto-costa-un-sito-web', label: 'Quanto costa un sito web?' },
+      { href: '/siti-web/come-scegliere-web-agency-padova#progetti', label: 'Come valutare un portfolio e-commerce' },
     ],
   },
 
@@ -212,7 +219,11 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     paragraphs: [
       'Scegliere il software sbagliato, o il fornitore sbagliato, costa caro e si scopre tardi. La consulenza informatica (o consulenza IT) serve a prendere queste decisioni prima di spendere: che tipo di sito o applicazione ti serve davvero, quali tecnologie usare, cosa conviene sviluppare su misura e cosa invece acquistare.',
       'Partiamo da una call per capire il tuo business e i tuoi obiettivi. Poi analizziamo la situazione attuale — sito, strumenti, processi, concorrenti — e ti consegniamo una roadmap con priorità, stime di costo e tempi. Se vuoi, ti affianchiamo anche durante la realizzazione, con noi o con altri fornitori.',
-      'Siamo a Padova e seguiamo aziende, professionisti e startup in tutto il Veneto: da chi deve digitalizzare un processo interno a chi sta valutando preventivi di altri fornitori e vuole un parere indipendente.',
+      {
+        before: 'Se stai confrontando due agenzie a Padova, porta le offerte e un esempio di richiesta che ricevi spesso. Con le ',
+        link: { href: '/siti-web/come-scegliere-web-agency-padova#confronto', label: 'cinque verifiche per scegliere una web agency' },
+        after: ' puoi distinguere le funzioni già comprese da quelle che richiedono un abbonamento o un intervento extra.',
+      },
     ],
     points: [
       { title: 'Audit tecnologico', body: 'Una fotografia chiara di cosa usi oggi, cosa funziona e cosa ti sta costando più del necessario.' },
@@ -222,6 +233,7 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     faqs: [
       { question: 'La prima consulenza è gratuita?', answer: 'Sì, la prima call conoscitiva è gratuita e senza impegno. Serve a capire se e come possiamo aiutarti.' },
       { question: 'Fate consulenza anche se poi il progetto lo sviluppa un altro fornitore?', answer: 'Sì. La consulenza è un servizio a sé: le nostre indicazioni restano valide chiunque realizzi il progetto.' },
+      { question: 'Come capisco se conviene acquistare un gestionale o svilupparlo su misura?', answer: 'Prova a ricostruire una commessa reale, dal preventivo alla consegna. Se il software disponibile gestisce anche modifiche e imprevisti, verifica il costo per utente. Se devi ricopiare i dati in un foglio di calcolo a ogni passaggio, confronta il tempo perso con il costo di un’integrazione o di uno sviluppo su misura.' },
       { question: 'La consulenza si può fare da remoto?', answer: 'Sì. Per le aziende fuori Padova lavoriamo soprattutto in videochiamata, con incontri in presenza quando servono.' },
     ],
     related: [

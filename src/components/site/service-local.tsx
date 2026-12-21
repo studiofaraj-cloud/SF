@@ -17,7 +17,7 @@ const MONO = 'font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreg
  */
 export function ServiceLocal({ service }: { service: ServiceLocalKey }) {
   const c = SERVICE_LOCAL_CONTENT[service];
-  const showStudio = service === 'webDevelopment' || service === 'designUIUX' || service === 'seoMarketing';
+  const showStudio = ['webDevelopment', 'designUIUX', 'seoMarketing', 'ecommerce', 'consulting'].includes(service);
 
   return (
     <>

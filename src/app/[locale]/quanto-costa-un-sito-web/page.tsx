@@ -365,6 +365,9 @@ export default async function CostoSitoWebPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              <Link className="mt-5 inline-block font-medium text-primary underline underline-offset-4" href="/it/siti-web/come-scegliere-web-agency-padova#confronto">
+                Cinque verifiche per confrontare le web agency di Padova
+              </Link>
             </div>
           </div>
         </section>
