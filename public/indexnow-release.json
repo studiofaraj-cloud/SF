@@ -1,8 +1,12 @@
 {
-  "release": "2026-12-22-1",
+  "release": "2026-12-22-2",
   "paths": [
     "/it/servizi",
-    "/it/servizi/sviluppo-web",
-    "/it/blog/autoscout24-subito-o-sito-proprio-concessionaria-auto"
+    "/it/siti-web/veneto",
+    "/it/siti-web/vicenza",
+    "/it/siti-web/treviso",
+    "/it/siti-web/venezia",
+    "/it/siti-web/verona",
+    "/it/siti-web/milano"
   ]
 }

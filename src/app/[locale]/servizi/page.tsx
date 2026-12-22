@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { areaPath, areaSlugs, webAreas } from '@/lib/web-areas';
+import { landings } from '../siti-web/[area]/landings';
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -164,6 +166,22 @@ export default async function ServicesHubPage({ params }: Props) {
           ))}
         </div>
 
+        {lang === 'it' && (
+          <section className="container mx-auto px-5 md:px-8">
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Siti web in Veneto e a Milano</h2>
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Dallo studio di Padova seguiamo le aziende anche a distanza. Scegli una zona per vedere come possiamo gestire una richiesta tipica del tuo settore.</p>
+            <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+              {areaSlugs.map(area => (
+                <li key={area} className="border-t border-border">
+                  <Link href={'/it' + areaPath(area)} className="flex items-center justify-between gap-5 py-5 hover:text-primary">
+                    <span><strong className="block font-display text-2xl">{webAreas[area]}</strong>{landings[area].focus}</span>
+                    <ArrowUpRight aria-hidden className="shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <HomeCtaSection locale={lang} title={[copy.ctaTitle, copy.ctaButton.endsWith('.') ? copy.ctaButton : `${copy.ctaButton}.`]} lead={copy.ctaBody} />
       </div>
     </>

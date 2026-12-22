@@ -1,4 +1,5 @@
 import { getProjectsAction } from '@/lib/actions';
+import { areaPath, areaSlugs, areasLastModified } from '@/lib/web-areas';
 import { getPublishedBlogs } from '@/lib/blog-list';
 import { locales, type Locale } from '@/i18n/config';
 import {
@@ -75,7 +76,7 @@ export async function GET() {
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
-    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: WEB_DEVELOPMENT_LASTMOD } },
+    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: areasLastModified } },
     { url: '/faq', priority: '0.7', changefreq: 'monthly', lastmodByLocale: { it: ANSWERS_LASTMOD } },
     {
       url: '/projects',
@@ -114,6 +115,9 @@ export async function GET() {
    * duplicate aimed at a market this domain has no realistic chance in.
    */
   const italianOnlyPages: StaticPage[] = [
+    ...areaSlugs.map((area): StaticPage => ({
+      url: areaPath(area), priority: '0.8', changefreq: 'monthly', lastmod: areasLastModified,
+    })),
     { url: '/quanto-costa-un-sito-web', priority: '0.9', changefreq: 'monthly', lastmod: AGENCY_GUIDE_LASTMOD },
     { url: '/siti-web/come-scegliere-web-agency-padova', priority: '0.8', changefreq: 'monthly', lastmod: AGENCY_GUIDE_LASTMOD },
     { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-18' },
