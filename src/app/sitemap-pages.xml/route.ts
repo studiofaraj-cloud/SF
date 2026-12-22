@@ -38,6 +38,7 @@ const STATIC_PAGE_LASTMOD = '2026-09-28';
 const SERVICES_LASTMOD = '2026-11-30';
 const PADOVA_SERVICES_LASTMOD = '2026-12-19T13:14:00.000Z';
 const ANSWERS_LASTMOD = '2026-12-21T11:53:00.000Z';
+const WEB_DEVELOPMENT_LASTMOD = '2026-12-22T19:49:00.000Z';
 const AGENCY_GUIDE_LASTMOD = '2026-12-21T13:05:00.000Z';
 
 interface StaticPage {
@@ -74,7 +75,7 @@ export async function GET() {
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
-    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
+    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: WEB_DEVELOPMENT_LASTMOD } },
     { url: '/faq', priority: '0.7', changefreq: 'monthly', lastmodByLocale: { it: ANSWERS_LASTMOD } },
     {
       url: '/projects',
@@ -94,7 +95,7 @@ export async function GET() {
   ];
 
   const servicePages: StaticPage[] = [
-    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: AGENCY_GUIDE_LASTMOD } },
+    { url: '/servizi/sviluppo-web', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: WEB_DEVELOPMENT_LASTMOD } },
     { url: '/servizi/e-commerce', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: AGENCY_GUIDE_LASTMOD } },
     { url: '/servizi/design-ui-ux', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: PADOVA_SERVICES_LASTMOD } },
     { url: '/servizi/seo-marketing', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: ANSWERS_LASTMOD } },

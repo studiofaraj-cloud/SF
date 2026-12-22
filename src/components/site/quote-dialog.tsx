@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useCallback, useEffect, useState, useTransition } from 'react';
+import { useActionState, useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { canUseAnalytics, hasCookieConsent } from '@/lib/cookie-preferences';
 import Link from 'next/link';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ArrowRight, ArrowUpRight, Loader2, Mail, MapPin } from 'lucide-react';
@@ -121,6 +122,21 @@ function QuoteForm({
     errors: {},
   });
   const [isPending, startTransition] = useTransition();
+
+  const reported = useRef<string | null>(null);
+  useEffect(() => {
+    if (window.location.pathname !== '/it/servizi/sviluppo-web') return;
+    const event = state.success ? 'generate_lead' : 'quote_form_open';
+    if (reported.current === event) return;
+    reported.current = event;
+    try {
+      if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && window.gtag && hasCookieConsent() && canUseAnalytics()) {
+        window.gtag('event', event, { form_id: 'quote-dialog-form' });
+      }
+    } catch {
+      // Analytics must never interrupt a quote request.
+    }
+  }, [state.success]);
 
   useEffect(() => {
     if (state.success) onSent();

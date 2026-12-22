@@ -9,7 +9,7 @@ import type { ServiceSlug } from '@/lib/services-catalog';
  */
 export const SERVICE_BRIEFS: Record<ServiceSlug, string> = {
   'sviluppo-web':
-    'Studio Faraj sviluppa siti web su misura a Padova: codice scritto da zero, senza template né plugin, veloce e di tua proprietà. Seguiamo aziende e professionisti di Padova, del Veneto e del resto d’Italia dall’analisi alla messa online, e poi con hosting, SEO e manutenzione. Il preventivo è gratuito.',
+    'Studio Faraj, in via Ludovico Ariosto 42 a Padova, realizza siti web su misura senza template e consegna al cliente il codice sorgente. Per un sito vetrina di 5–8 pagine servono in genere 2–4 settimane. Per un sito aziendale con area amministrativa e gestione delle richieste considera 4–8 settimane, in base alle funzioni e ai contenuti disponibili.',
   'e-commerce':
     'Realizziamo e-commerce su misura a Padova: catalogo e varianti, carrello, pagamenti con Stripe e PayPal, spedizioni e collegamento a gestionale, magazzino o CRM. Il negozio è costruito sul tuo modo di vendere invece che sui limiti di una piattaforma in abbonamento, e alla consegna il codice è tuo.',
   'software-gestionale':

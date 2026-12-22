@@ -143,11 +143,11 @@
           "badge": "Sviluppo Web · Padova",
           "titleLine1": "Realizzazione siti web",
           "titleLine2": "a Padova",
-          "subtitle": "Creiamo siti su misura per aziende e professionisti. Vuoi ricevere più telefonate o raccogliere richieste di sopralluogo? Progettiamo le pagine e i moduli intorno a quell’obiettivo. Scriviamo il codice senza template e lo consegniamo a te.",
-          "ctaQuote": "Richiedi un preventivo",
+          "subtitle": "Progettiamo siti su misura per aziende e professionisti di Padova e provincia. Raccontaci cosa offri, dove lavori e quali richieste vuoi ricevere. Se hai già un sito, mandaci il link per capire insieme cosa tenere e cosa cambiare.",
+          "ctaQuote": "Chiedi un preventivo gratuito",
           "ctaProjects": "Vedi i progetti",
           "trust": {
-            "response": "Risposta in 24h",
+            "response": "Risposta in 24 ore lavorative",
             "free": "Preventivo gratuito",
             "owned": "Codice tuo al 100%",
             "italy": "Made in Italy"
@@ -156,109 +156,119 @@
         },
         "differentiators": {
           "badge": "Perché siamo diversi",
-          "title": "Non siamo un template.",
-          "titleHighlight": "E nemmeno un freelance qualunque.",
-          "subtitle": "Confronto onesto tra le opzioni che hai sul mercato.",
+          "title": "Come confrontare",
+          "titleHighlight": "i preventivi per un sito web",
+          "subtitle": "Chiedi a ogni fornitore di indicare cosa consegna, cosa potrai gestire e quali spese resteranno dopo il lancio.",
           "columns": {
-            "feature": "Aspetto",
-            "noCode": "Template / No-code",
-            "freelance": "Freelance generico",
-            "us": "Studio Faraj"
+            "feature": "Voce",
+            "noCode": "Domanda da fare",
+            "freelance": "Cosa verificare",
+            "us": "Come lavoriamo"
           },
           "rows": [
             {
-              "feature": "Codice sorgente",
-              "noCode": "Chiuso, della piattaforma",
-              "freelance": "Variabile, spesso non documentato",
-              "us": "100% open, consegnato a te"
+              "feature": "Contenuti",
+              "noCode": "Chi prepara testi e foto?",
+              "freelance": "Numero di pagine e materiali da fornire",
+              "us": "Concordiamo quali servizi presentare e quali lavori mostrare."
             },
             {
-              "feature": "Performance",
-              "noCode": "Media, dipende dal tema",
-              "freelance": "Variabile",
-              "us": "Performance misurata con Lighthouse"
+              "feature": "Richieste",
+              "noCode": "Dove arrivano i contatti?",
+              "freelance": "Destinatario delle notifiche e collegamento al gestionale",
+              "us": "Proviamo l’invio dal telefono e controlliamo la ricezione."
             },
             {
-              "feature": "Dashboard admin",
-              "noCode": "Limitata o assente",
-              "freelance": "Raramente inclusa",
-              "us": "Su misura, multi-utente"
+              "feature": "Autonomia",
+              "noCode": "Cosa posso aggiornare?",
+              "freelance": "Accessi e funzioni dell’area riservata",
+              "us": "Se ti serve un pannello, lo progettiamo intorno alle modifiche che fai più spesso."
             },
             {
-              "feature": "Scalabilità",
-              "noCode": "Vincolata al pricing",
-              "freelance": "Spesso da rifare",
-              "us": "Next.js + cloud, illimitata"
+              "feature": "Proprietà",
+              "noCode": "Se cambio fornitore, cosa porto con me?",
+              "freelance": "Disponibilità dei sorgenti e accessi ai servizi",
+              "us": "Ti consegniamo codice, documentazione e credenziali."
             },
             {
-              "feature": "Conoscenza di dominio",
-              "noCode": "Nessuna",
-              "freelance": "Generalista",
-              "us": "Onboarding tecnico del tuo settore"
-            },
-            {
-              "feature": "Supporto",
-              "noCode": "Chatbot",
-              "freelance": "\"Quando posso\"",
-              "us": "Team dedicato, tempi di risposta chiari"
+              "feature": "Costi annuali",
+              "noCode": "Quanto spenderò dal secondo anno?",
+              "freelance": "Dominio, hosting, licenze e assistenza",
+              "us": "Separiamo le spese ricorrenti dal costo di realizzazione."
             }
           ],
-          "cta": "Parla con noi 15 minuti"
+          "cta": "Chiedi una consulenza sul progetto"
         },
         "archetypes": {
           "badge": "Cosa costruiamo",
-          "title": "Tre modi in cui",
-          "titleHighlight": "lavoriamo con te.",
-          "subtitle": "Identifica il tuo scenario e parti da lì. Tutto è personalizzabile.",
+          "title": "Quale sito serve",
+          "titleHighlight": "alla tua attività?",
+          "subtitle": "Parti da ciò che il cliente deve poter fare online. Chiedere un sopralluogo, scegliere tra i prodotti disponibili e pagare un ordine richiedono funzioni diverse.",
           "vetrina": {
             "tag": "Sito vetrina",
-            "title": "Vetrina professionale",
-            "description": "Per uno studio professionale o un’attività locale che vuole presentare i servizi, mostrare i lavori e ricevere richieste di preventivo.",
+            "title": "Presentare i servizi e ricevere richieste",
+            "description": "Se lavori su appuntamento o su commessa, mostra i lavori svolti, le zone che raggiungi e come fissare un incontro. Per 5–8 pagine considera 2–4 settimane.",
             "bullets": [
-              "Design custom in linea con il tuo brand",
-              "SEO tecnico + contenuti ottimizzati",
-              "Form richiesta preventivo collegato",
-              "Email transazionali automatiche",
-              "Multilingua (IT/EN o più)"
+              "Pagine dedicate ai servizi",
+              "Galleria dei lavori",
+              "SEO tecnica e locale",
+              "Modulo per richieste di preventivo",
+              "Notifiche via email"
             ],
-            "techs": ["Next.js", "TypeScript", "Tailwind", "Resend", "Vercel"],
-            "cta": "Preventivo vetrina"
+            "techs": [
+              "Next.js",
+              "TypeScript",
+              "Tailwind",
+              "Resend",
+              "Vercel"
+            ],
+            "cta": "Chiedi un preventivo per un sito vetrina"
           },
           "dashboard": {
-            "tag": "★ Flagship",
-            "title": "Sito dinamico con dashboard admin",
-            "description": "Gestisci il tuo inventario in totale autonomia. Aggiungi, modifica, archivia: nessuna chiamata allo sviluppatore.",
-            "painLine": "\"Ogni volta devo chiamare lo sviluppatore per pubblicare un nuovo immobile / un'auto / un appartamento.\" Mai più.",
+            "tag": "Catalogo con area riservata",
+            "title": "Aggiornare le offerte in autonomia",
+            "description": "Se la disponibilità cambia ogni giorno, puoi pubblicare una scheda, aggiornare il prezzo e ritirare un’offerta appena venduta. Con area amministrativa e gestione delle richieste servono in genere 4–8 settimane.",
             "bullets": [
-              "Dashboard admin con autenticazione e ruoli",
-              "CRUD completo: aggiungi, modifica, pubblica, archivia",
-              "Upload immagini, gallerie, schede tecniche",
-              "Filtri pubblici dinamici (prezzo, zona, anno…)",
-              "Notifiche email automatiche al cambio stato"
+              "Accesso riservato per il team",
+              "Gestione delle schede",
+              "Foto e dati tecnici",
+              "Filtri per chi cerca",
+              "Richieste collegate alla singola scheda"
             ],
-            "examplesTitle": "Perfetto per:",
+            "examplesTitle": "Esempi di catalogo",
             "examples": [
-              "Immobiliari — appartamenti, case, terreni",
-              "Concessionarie auto — schede veicolo complete",
-              "Noleggi — calendario disponibilità",
-              "Eventi e corsi — sessioni a tempo limitato"
+              "Auto usate",
+              "Immobili",
+              "Attrezzature a noleggio"
             ],
-            "techs": ["Next.js", "Firebase", "PostgreSQL", "Stripe", "AWS S3"],
-            "cta": "Voglio gestire il mio inventario"
+            "techs": [
+              "Next.js",
+              "Firebase",
+              "PostgreSQL",
+              "Stripe",
+              "AWS S3"
+            ],
+            "cta": "Richiedi un preventivo per il catalogo"
           },
           "platform": {
-            "tag": "Piattaforma completa",
-            "title": "E-commerce, pagamenti & automazioni",
-            "description": "Per chi vende online, gestisce abbonamenti o costruisce un marketplace. Tutto integrato, tutto automatico.",
+            "tag": "E-commerce",
+            "title": "Vendere e incassare online",
+            "description": "Se il cliente può scegliere e pagare senza chiedere un’offerta, progettiamo il percorso dalla scheda prodotto alla conferma dell’ordine. I tempi dipendono da varianti, spedizioni e collegamenti al magazzino.",
             "bullets": [
-              "Pagamenti: Stripe, PayPal, Satispay, Klarna, carte, bonifico",
-              "Email transazionali (ordini, fatture, password)",
-              "Mail marketing automatico con segmentazione",
-              "AI bot per assistenza clienti e qualificazione lead",
-              "Dashboard analytics & KPI"
+              "Prodotti e varianti",
+              "Carrello e pagamenti online",
+              "Regole di spedizione",
+              "Email di conferma",
+              "Gestione degli ordini"
             ],
-            "techs": ["Next.js", "Stripe", "OpenAI", "Resend", "PostgreSQL"],
-            "cta": "Costruisci la mia piattaforma"
+            "techs": [
+              "Next.js",
+              "Stripe",
+              "OpenAI",
+              "Resend",
+              "PostgreSQL"
+            ],
+            "cta": "Chiedi un preventivo per l’e-commerce"
           }
         },
         "industries": {
@@ -285,15 +295,39 @@
         },
         "process": {
           "badge": "Come lavoriamo",
-          "title": "Un processo trasparente,",
-          "titleHighlight": "passo dopo passo.",
+          "title": "Come realizziamo",
+          "titleHighlight": "il tuo sito web",
           "steps": [
-            { "step": "01", "title": "Discovery & analisi tecnica", "duration": "1–2 settimane", "description": "Capiamo dominio, vincoli, obiettivi misurabili. Glossario tecnico del tuo settore." },
-            { "step": "02", "title": "Architettura & wireframe", "duration": "1 settimana", "description": "Modelliamo struttura dati, flussi utente, prototipi a bassa fedeltà." },
-            { "step": "03", "title": "Design UI", "duration": "1–2 settimane", "description": "Moodboard, design system, prototipo cliccabile su Figma." },
-            { "step": "04", "title": "Sviluppo", "duration": "4–10 settimane", "description": "Sprint settimanali, demo live, repository accessibile in qualsiasi momento." },
-            { "step": "05", "title": "QA, performance, SEO, accessibilità", "duration": "1 settimana", "description": "Lighthouse 95+, WCAG AA, test cross-browser, audit di sicurezza." },
-            { "step": "06", "title": "Lancio & formazione admin", "duration": "1 settimana", "description": "Handoff dashboard, manuale d'uso, sessione formazione, supporto post-lancio." }
+            {
+              "step": "01",
+              "title": "Obiettivo",
+              "description": "Partiamo da una richiesta tipica di un tuo cliente e decidiamo quali informazioni servono per rispondere."
+            },
+            {
+              "step": "02",
+              "title": "Pagine e ricerche locali",
+              "description": "Organizziamo i servizi per argomento. Per chi cerca in zona indichiamo i comuni serviti e mostriamo lavori pertinenti."
+            },
+            {
+              "step": "03",
+              "title": "Prototipo",
+              "description": "Provi su smartphone il percorso dalla prima pagina al modulo e ci dici cosa cambieresti."
+            },
+            {
+              "step": "04",
+              "title": "Sviluppo",
+              "description": "Scriviamo il codice e colleghiamo il modulo alla tua email o, se previsto, al gestionale."
+            },
+            {
+              "step": "05",
+              "title": "Verifiche",
+              "description": "Controlliamo velocità, accessibilità e indicizzazione tecnica. Inviamo una richiesta di prova e verifichiamo che arrivi a destinazione."
+            },
+            {
+              "step": "06",
+              "title": "Pubblicazione",
+              "description": "Ti consegniamo il codice e gli accessi. Se hai scelto un’area amministrativa, ti mostriamo come pubblicare il primo aggiornamento."
+            }
           ],
           "cta": "Inizia il discovery"
         },
@@ -325,42 +359,73 @@
           "title": "Prima di chiedere",
           "titleHighlight": "un preventivo",
           "items": [
-            { "q": "Cosa vi serve per un preventivo per il mio sito?", "a": "Indicaci cosa fai, in quali zone lavori e quali richieste vorresti ricevere. Se hai già un sito, mandaci il link. Se parti da zero, bastano una descrizione dei servizi e qualche esempio di lavoro." },
-            { "q": "Posso aggiornare il sito da solo?", "a": "Sì. Se vuoi pubblicare lavori o modificare i servizi in autonomia, definiamo insieme quali contenuti gestire dall’area amministrativa e ti mostriamo come aggiornarli." },
-            { "q": "Il codice è mio?", "a": "Sì, al 100%. Ti consegniamo il repository completo, la documentazione e gli accessi a hosting e database. Nessun lock-in." },
-            { "q": "Quanto costa realizzare un sito web a Padova?", "a": "Per un sito vetrina contano soprattutto le pagine da progettare e chi prepara testi e foto. Se vuoi anche raccogliere preventivi o collegare il gestionale, stimiamo a parte queste funzioni. Il preventivo è gratuito e distingue il lavoro iniziale dai costi ricorrenti." },
-            { "q": "Lavorate fuori da Padova?", "a": "Sì. Lo studio è a Padova e segue aziende in città, in provincia e nel resto del Veneto, ma anche nel resto d’Italia e all’estero, dalla Svizzera al Regno Unito. Si lavora da remoto, con incontri in presenza quando servono." },
-            { "q": "Posso rifare il sito mantenendo il dominio?", "a": "Sì. Prima del passaggio controlliamo chi gestisce il dominio, quali pagine ricevono traffico e quali indirizzi cambieranno. Per i vecchi URL prepariamo i reindirizzamenti e dopo la pubblicazione controlliamo l’indicizzazione." },
-            { "q": "Integrate con il mio gestionale (CRM, fatturazione, ERP)?", "a": "Sì. Costruiamo integrazioni custom con la maggior parte dei gestionali italiani (Fatturapro, Aruba, Zoho, HubSpot, Salesforce, ecc.)." },
-            { "q": "Fate manutenzione dopo il lancio?", "a": "Sì. Offriamo piani di manutenzione mensili che coprono aggiornamenti, monitoraggio, backup, sicurezza e piccole evolutive." },
-            { "q": "Quanto tempo serve per mettere online il sito?", "a": "Per un sito vetrina di 5–8 pagine considera 2–4 settimane. Per un sito aziendale con area amministrativa e gestione delle richieste, in genere 4–8 settimane. Concordiamo le date dopo aver verificato funzioni, testi e foto disponibili." }
+            {
+              "q": "Cosa vi serve per un preventivo per il mio sito?",
+              "a": "Indicaci cosa fai, in quali zone lavori e quali richieste vorresti ricevere. Se hai già un sito, mandaci il link. Se parti da zero, bastano una descrizione dei servizi e qualche esempio di lavoro."
+            },
+            {
+              "q": "Come capisco se il sito porta clienti a Padova e provincia?",
+              "a": "Tieni traccia delle richieste ricevute, del comune in cui si svolgerà il lavoro e dei preventivi accettati. Per esempio, se da dieci richieste nascono tre sopralluoghi e un ordine, puoi confrontare il margine di quell’ordine con la spesa per il sito. Conta come richiesta solo un invio riuscito, anche se la stessa persona apre il modulo più volte."
+            },
+            {
+              "q": "Posso aggiornare il sito da solo?",
+              "a": "Sì. Se vuoi pubblicare lavori o modificare i servizi in autonomia, definiamo insieme quali contenuti gestire dall’area amministrativa e ti mostriamo come aggiornarli."
+            },
+            {
+              "q": "Il codice è mio?",
+              "a": "Sì, al 100%. Ti consegniamo il repository completo, la documentazione e gli accessi a hosting e database. Nessun lock-in."
+            },
+            {
+              "q": "Quanto costa realizzare un sito web a Padova?",
+              "a": "Per un sito vetrina contano soprattutto le pagine da progettare e chi prepara testi e foto. Se vuoi anche raccogliere preventivi o collegare il gestionale, stimiamo a parte queste funzioni. Il preventivo è gratuito e distingue il lavoro iniziale dai costi ricorrenti."
+            },
+            {
+              "q": "Lavorate fuori da Padova?",
+              "a": "Sì. Lo studio è a Padova e segue aziende in città, in provincia e nel resto del Veneto, ma anche nel resto d’Italia e all’estero, dalla Svizzera al Regno Unito. Si lavora da remoto, con incontri in presenza quando servono."
+            },
+            {
+              "q": "Posso rifare il sito mantenendo il dominio?",
+              "a": "Sì. Prima del passaggio controlliamo chi gestisce il dominio, quali pagine ricevono traffico e quali indirizzi cambieranno. Per i vecchi URL prepariamo i reindirizzamenti e dopo la pubblicazione controlliamo l’indicizzazione."
+            },
+            {
+              "q": "Integrate con il mio gestionale (CRM, fatturazione, ERP)?",
+              "a": "Sì. Costruiamo integrazioni custom con la maggior parte dei gestionali italiani (Fatturapro, Aruba, Zoho, HubSpot, Salesforce, ecc.)."
+            },
+            {
+              "q": "Fate manutenzione dopo il lancio?",
+              "a": "Sì. Offriamo piani di manutenzione mensili che coprono aggiornamenti, monitoraggio, backup, sicurezza e piccole evolutive."
+            },
+            {
+              "q": "Quanto tempo serve per mettere online il sito?",
+              "a": "Per un sito vetrina di 5–8 pagine considera 2–4 settimane. Per un sito aziendale con area amministrativa e gestione delle richieste, in genere 4–8 settimane. Concordiamo le date dopo aver verificato funzioni, testi e foto disponibili."
+            }
           ]
         },
         "ctaFinal": {
           "badge": "Parliamone",
-          "title": "Hai un'idea?",
-          "titleHighlight": "Iniziamo a costruirla.",
-          "subtitle": "Due strade. Scegli quella che preferisci.",
+          "title": "Parliamo",
+          "titleHighlight": "del tuo sito",
+          "subtitle": "Puoi scriverci o fissare un primo incontro.",
           "pathA": {
             "title": "Ho un'idea chiara",
-            "description": "Compila il form, ricevi un preventivo dettagliato in 24h.",
+            "description": "Indicaci servizio, zona e obiettivo. Ti rispondiamo entro 24 ore lavorative per definire il preventivo.",
             "cta": "Richiedi un preventivo"
           },
           "pathB": {
             "title": "Voglio prima parlarne",
-            "description": "30 minuti di call gratuita per capire insieme se siamo il match giusto.",
+            "description": "In 30 minuti valutiamo insieme le funzioni utili e i materiali da preparare.",
             "cta": "Prenota una call"
           },
-          "trustResponse": "Risposta in 24h",
+          "trustResponse": "Risposta in 24 ore lavorative",
           "trustFree": "Preventivo gratuito",
           "trustPiva": "P.IVA 05783550287",
           "trustHQ": "Sede Padova"
         },
         "prefill": {
-          "differentiators": "Vorrei una breve call di 15 minuti per capire come lavorate e se siete la scelta giusta per il mio progetto.",
+          "differentiators": "Vorrei capire quali funzioni includere nel preventivo e quali costi prevedere ogni anno.",
           "vetrina": "Sono interessato a un sito vetrina professionale. Vorrei capire meglio cosa includerebbe per la mia attività.",
-          "dashboard": "Sono interessato a un sito dinamico con dashboard admin per gestire il mio inventario in autonomia.",
-          "platform": "Vorrei costruire una piattaforma con pagamenti online e automazioni (mail marketing, AI bot).",
+          "dashboard": "Vorrei un catalogo aggiornabile in autonomia con richieste collegate alle singole schede.",
+          "platform": "Vorrei vendere online e gestire ordini e pagamenti dal sito.",
           "industries": "Lavoro nel settore: [scrivi qui il tuo settore]. Vorrei capire come potete aiutarmi.",
           "process": "Vorrei iniziare con una fase di discovery per il mio progetto."
         }

@@ -141,6 +141,7 @@ export const googleVisibilityGuide: Blog = {
   updatedAt: '2026-12-21T20:33:00.000Z',
 };
 
+const DEALERSHIP_UPDATED = '2026-12-22T19:49:00.000Z';
 const DEALERSHIP_SLUG = 'autoscout24-subito-o-sito-proprio-concessionaria-auto';
 const QUESTION = 'Su AutoScout24 e Subito vendono sia i privati sia le concessionarie?';
 
@@ -159,14 +160,16 @@ function withDealershipFaq(post: Blog): Blog {
   content.splice(end < 0 ? content.length : end, 0,
     heading(faq === -1 ? 2 : 3, QUESTION),
     paragraph(
-      'Sì, AutoScout24 e Subito offrono formati di annuncio diversi a privati e concessionarie, ma chi scorre le offerte confronta soprattutto i prezzi. Accanto agli annunci dei privati fatichi a distinguerti e rischi di ridurre il margine, mentre sul sito della tua concessionaria puoi mostrare controlli e garanzie, creare fiducia e ricevere richieste dirette.',
+      'Sì, AutoScout24 e Subito offrono formati di annuncio diversi a privati e concessionarie, ma chi scorre le offerte confronta soprattutto i prezzi. Accanto agli annunci dei privati fatichi a distinguerti e rischi di ridurre il margine, mentre sul ',
+      link('sito della tua concessionaria', getLocalizedPath('/servizi/sviluppo-web', 'it')),
+      ' puoi mostrare controlli e garanzie, creare fiducia e ricevere richieste dirette.',
     ),
   );
 
   return {
     ...post,
     content: JSON.stringify({ ...doc, content }),
-    updatedAt: post.updatedAt > EDIT_DATE ? post.updatedAt : EDIT_DATE,
+    updatedAt: post.updatedAt > DEALERSHIP_UPDATED ? post.updatedAt : DEALERSHIP_UPDATED,
   };
 }
 

@@ -46,9 +46,9 @@ export const SERVICE_LOCAL_CONTENT: Record<ServiceLocalKey, ServiceLocalContent>
     paragraphs: [
       'Immagina di avere un’impresa di serramenti a Padova. Chi cerca una finestra su misura vuole vedere un lavoro simile al suo, sapere se arrivi fino a Vigonza e capire come chiederti un sopralluogo. Sono le tre domande a cui deve rispondere la pagina prima del modulo.',
       {
-        before: 'Per un esempio concreto, guarda il ',
-        link: { href: '/projects/sito-web-di-colosimo-peinture-a-ginevra', label: 'sito di Colosimo Peinture a Ginevra' },
-        after: '. Chi deve rinnovare gli interni può distinguere pittura, gessatura e posa della carta da parati prima di chiedere un preventivo.',
+        before: 'Un esempio nel settore è il ',
+        link: { href: '/projects/sito-web-per-serramentista-in-romagna-a-infissi-gambettola', label: 'sito di A-Infissi a Gambettola' },
+        after: '. Per questo serramentista romagnolo abbiamo realizzato pagine prodotto con 20 cataloghi sfogliabili e un modulo per richiedere un sopralluogo. L’azienda gestisce il sito da un’area riservata.',
       },
       {
         before: 'Per decidere tra una vetrina e un sito con area amministrativa conta anche chi pubblicherà i nuovi lavori. Nella guida ',

@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   
   const seoContent = {
     it: {
-      title: 'Realizzazione siti web su misura a Padova',
-      description: 'Siti aziendali a Padova con design su misura, moduli di preventivo e SEO tecnica. Il codice resta tuo. Guarda i progetti e chiedi un preventivo gratuito.',
+      title: 'Realizzazione siti web a Padova',
+      description: 'Studio Faraj crea siti web su misura a Padova. Per un sito vetrina di 5–8 pagine considera 2–4 settimane. Il codice è tuo. Chiedi un preventivo gratuito.',
       keywords: [
         'realizzazione siti web Padova',
         'sviluppatore React Next.js Padova',
@@ -73,9 +73,9 @@ export default async function SviluppoWebLayout({
   setRequestLocale(currentLocale);
   
   const serviceData = generateStructuredDataService(
-    currentLocale === 'it' ? 'Realizzazione siti web su misura' : 'Web Development',
+    currentLocale === 'it' ? 'Realizzazione siti web a Padova' : 'Web Development',
     currentLocale === 'it'
-      ? 'Progettazione e sviluppo di siti aziendali a Padova, con codice di proprietà del cliente, moduli di preventivo e SEO tecnica.'
+      ? 'Creazione di siti vetrina, cataloghi e siti aziendali con area amministrativa a Padova, con codice di proprietà del cliente, moduli di preventivo e SEO tecnica.'
       : 'Professional and customized web development in Padova, Veneto. We create modern, responsive and high-performance websites with the most advanced technologies.',
     `${siteConfig.url}/${currentLocale}/servizi/sviluppo-web`,
     currentLocale

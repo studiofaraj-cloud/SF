@@ -27,7 +27,7 @@ export const revalidate = 0;
  * Bump this constant when you make a significant content change to a
  * static page that doesn't have a backing data source.
  */
-const STATIC_PAGES_FLOOR_LASTMOD = '2026-12-21T13:05:00.000Z';
+const STATIC_PAGES_FLOOR_LASTMOD = '2026-12-22T19:49:00.000Z';
 
 export async function GET() {
   // Fetch both dynamic sources in parallel; same data the sub-sitemaps

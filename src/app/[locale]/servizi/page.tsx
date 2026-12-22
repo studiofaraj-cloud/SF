@@ -146,9 +146,9 @@ export default async function ServicesHubPage({ params }: Props) {
                     >
                       <div className="min-w-0">
                         <h3 className="font-display text-[1.7rem] font-bold leading-[1.05] tracking-[-0.03em] transition-transform duration-500 ease-out group-hover:translate-x-2 md:text-[2.6rem]">
-                          {lang === 'it' && slug === 'sviluppo-web' ? 'Creazione di siti web su misura' : SERVICES[slug].name[lang]}
+                          {lang === 'it' && slug === 'sviluppo-web' ? 'Creazione siti web a Padova' : SERVICES[slug].name[lang]}
                         </h3>
-                        <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{SERVICES[slug].line[lang]}</p>
+                        <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{lang === 'it' && slug === 'sviluppo-web' ? 'Confronta siti vetrina, cataloghi e negozi online. Guarda i progetti e scopri quanto tempo serve per andare online.' : SERVICES[slug].line[lang]}</p>
                       </div>
                       <span
                         aria-hidden
