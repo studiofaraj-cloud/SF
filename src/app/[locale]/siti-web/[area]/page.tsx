@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, Check, Star } from 'lucide-react';
-import { fetchGoogleReviews } from '@/lib/google-reviews';
-import { OPEN_IN_MAPS_URL } from '@/lib/contact-info';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { ReviewAvatar } from '@/components/site/review-avatar';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,6 +12,7 @@ import { ServiceQuoteButton } from '@/components/site/service-quote-button';
 import { generateMetadata as buildMetadata, generateStructuredDataBreadcrumbList, generateStructuredDataService, siteConfig } from '@/lib/seo';
 import { areaPath, areaSlugs, webAreas, type WebArea } from '@/lib/web-areas';
 import { landings } from './landings';
+import { landingTestimonials as reviews } from './landing-testimonials';
 import { DemoGallery, SitePreview } from './site-preview';
 import founder from './hussein-faraj.png';
 import hotel from './palazzo-aurelia.png';
@@ -113,11 +112,6 @@ export default async function AreaPage({ params }: Props) {
     { name: 'Servizi', url: siteConfig.url + '/it/servizi' },
     { name: title, url },
   ]);
-  const place = await fetchGoogleReviews('it');
-  // The feed can be curated. Only show attributable quotes, never infer a profile rating.
-  const reviews = place.reviews.filter(r =>
-    r.text?.trim() && r.authorDisplayName && /^https:\/\/(www\.)?google\.com\/maps\/contrib\//.test(r.authorUri)
-  ).slice(0, 3);
   const conceptOrder = slug === 'treviso' || slug === 'milano' ? [...demos].reverse() : demos;
   const quote = <ServiceQuoteButton service="sviluppo-web" label="Chiedi un preventivo gratuito" message={page.message} />;
   return (
@@ -135,7 +129,7 @@ export default async function AreaPage({ params }: Props) {
           {reviews.length > 0 && (
             <a href="#recensioni" className="inline-flex items-center gap-3 text-sm font-medium hover:underline">
               <span className="flex -space-x-2" aria-hidden>
-                {reviews.map(r => <ReviewAvatar key={r.authorUri} name={r.authorDisplayName} photo={r.authorPhotoUri} />)}
+                {reviews.map(r => <ReviewAvatar key={r.name} name={r.name} />)}
               </span>
               Cosa dicono i clienti ↓
             </a>
@@ -165,21 +159,19 @@ export default async function AreaPage({ params }: Props) {
         <section id="recensioni" className="scroll-mt-28 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-5">
             <h2 className={heading}>Chi ha lavorato con noi</h2>
-            <a className={link} href={OPEN_IN_MAPS_URL} target="_blank" rel="noopener noreferrer">Vedi il profilo su Google Maps ↗</a>
           </div>
           <div className="grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
             {reviews.map(r => (
-              <figure key={r.authorUri} className="border-t border-border pt-5">
+              <figure key={r.name} className="border-t border-border pt-5">
                 <figcaption className="flex items-center gap-3">
-                  <ReviewAvatar name={r.authorDisplayName} photo={r.authorPhotoUri} />
+                  <ReviewAvatar name={r.name} />
                   <div>
-                    <a href={r.authorUri} rel="noopener noreferrer" target="_blank" className="font-semibold hover:underline">{r.authorDisplayName}</a>
-                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                      <Star aria-hidden className="h-4 w-4 fill-amber-400 text-amber-500" />{r.rating}/5 · Google
-                    </div>
+                    <div className="font-semibold">{r.name}</div>
+                    <div className="text-sm text-muted-foreground">{r.role ? r.role + ' · ' : ''}{r.company}</div>
                   </div>
                 </figcaption>
-                <blockquote className="mt-5 max-h-60 overflow-y-auto pe-3 leading-relaxed" tabIndex={0}>“{r.text}”</blockquote>
+                <blockquote className="mt-5 max-h-60 overflow-y-auto pe-3 whitespace-pre-line leading-relaxed" tabIndex={0}>“{r.text}”</blockquote>
+                <Link className={`mt-4 inline-block ${link}`} href={'/it/projects/' + r.project}>Vedi il progetto</Link>
               </figure>
             ))}
           </div>

@@ -10,4 +10,4 @@ export const webAreas = {
 export type WebArea = keyof typeof webAreas;
 export const areaSlugs = Object.keys(webAreas) as WebArea[];
 export const areaPath = (slug: WebArea) => `/siti-web/${slug}`;
-export const areasLastModified = '2026-12-25T16:58:00.000Z';
+export const areasLastModified = '2026-12-25T17:32:00.000Z';
