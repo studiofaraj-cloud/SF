@@ -1,0 +1,73 @@
+.window {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.15;
+  container-type: inline-size;
+}
+
+.hero {
+  aspect-ratio: 1.55;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .window img {
+    transition: transform 650ms ease-out;
+  }
+
+  button:is(:hover, :focus-visible) .window img {
+    transform: translateY(calc(86.957cqw - 100%));
+    transition: transform 3s ease-in-out;
+  }
+
+  button:is(:hover, :focus-visible) .hero img {
+    transform: translateY(calc(64.516cqw - 100%));
+    transition-duration: 6s;
+  }
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  padding: 6% 8% 10% 4%;
+  background: linear-gradient(140deg, var(--project-tint), transparent 95%);
+  border-radius: 1.5rem;
+}
+
+.stage > button {
+  box-shadow: 0 16px 38px -12px rgb(15 23 42 / 38%);
+}
+
+.phone {
+  position: absolute;
+  pointer-events: none;
+  width: 23%;
+  height: auto;
+  right: 2%;
+  bottom: 2%;
+  border: clamp(3px, .34vw, 6px) solid #101929;
+  border-radius: clamp(10px, 1.6vw, 22px);
+  box-shadow: 0 12px 25px -8px rgb(15 23 42 / 38%);
+}
+
+.stage:focus-within .phone {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .stage:hover .phone { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone {
+    transition: opacity .25s;
+    animation: arrive .65s ease-out;
+  }
+}
+
+@keyframes arrive {
+  from { transform: translateY(12%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .concept { animation: arrive .4s ease-out; }
+}

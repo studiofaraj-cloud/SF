@@ -76,7 +76,7 @@ export async function GET() {
     { url: '/contatti', priority: '0.9', changefreq: 'monthly' },
     { url: '/inizia', priority: '0.9', changefreq: 'monthly' },
     { url: '/call-booking', priority: '0.7', changefreq: 'monthly' },
-    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: areasLastModified } },
+    { url: '/servizi', priority: '0.9', changefreq: 'monthly', lastmod: SERVICES_LASTMOD, lastmodByLocale: { it: '2026-12-22T20:08:00.000Z' } },
     { url: '/faq', priority: '0.7', changefreq: 'monthly', lastmodByLocale: { it: ANSWERS_LASTMOD } },
     {
       url: '/projects',
