@@ -123,7 +123,7 @@ export async function GET() {
     { url: '/siti-web/edilizia', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-18' },
     { url: '/siti-web/imprese-di-costruzioni', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-18' },
     { url: '/siti-web/imprese-di-ristrutturazione', priority: '0.8', changefreq: 'monthly' },
-    { url: '/siti-web/imprese-edili', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },
+    { url: '/siti-web/imprese-edili', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-30' },
     { url: '/siti-web/geometri', priority: '0.8', changefreq: 'monthly' },
     { url: '/dall-idea-al-progetto', priority: '0.8', changefreq: 'monthly' },
     { url: '/servizi/software-gestionale', priority: '0.8', changefreq: 'monthly', lastmod: SERVICES_LASTMOD },

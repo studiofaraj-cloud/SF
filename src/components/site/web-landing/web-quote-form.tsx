@@ -9,6 +9,7 @@ import { whatsappUrl } from '@/lib/contact-info';
 import { trackQuote } from '@/lib/quote-tracking';
 import { cn } from '@/lib/utils';
 import { FIELD, FieldError, SentMark } from '@/components/site/form-fields';
+import { WHATSAPP_TEXT } from './boot';
 import s from './web-landing.module.css';
 
 const FORM_ID = 'web-landing-form';
@@ -22,8 +23,10 @@ const Frame = ({ children }: { children: ReactNode }) => (
   </svg>
 );
 
+type Kind = { value: string; service: string; example: string; art?: ReactNode };
+
 /** What the site has to do: each choice is drawn as the page it needs. */
-const KINDS: { value: string; service: string; example: string; art?: ReactNode }[] = [
+const WEB_KINDS: Kind[] = [
   {
     value: 'Farmi conoscere',
     service: 'sviluppo-web',
@@ -78,14 +81,43 @@ const KINDS: { value: string; service: string; example: string; art?: ReactNode 
   { value: 'Non lo so ancora', service: 'sviluppo-web', example: 'Raccontaci cosa fai e cosa vorresti migliorare…' },
 ];
 
-const FIRST_EXAMPLE = 'Per esempio: impresa di impianti a Rubano, abbiamo già un sito…';
+const like = (value: string) => WEB_KINDS.find((k) => k.value === value)?.art;
+
+const BUILDER_KINDS: Kind[] = [
+  { value: 'Ricevere preventivi', service: 'sviluppo-web', example: 'Per esempio: ristrutturiamo case tra Padova e Vicenza, ci scrivono quasi solo per passaparola…', art: like('Farmi conoscere') },
+  { value: 'Mostrare i cantieri', service: 'sviluppo-web', example: 'Per esempio: abbiamo le foto di tanti lavori sul telefono e nessun posto dove mostrarle…', art: like('Gestire un catalogo') },
+  {
+    value: 'Trovare personale',
+    service: 'sviluppo-web',
+    example: 'Per esempio: cerchiamo muratori e un capocantiere in zona Cittadella…',
+    art: (
+      <Frame>
+        <circle className={s.a} cx="19" cy="16" r="5.5" />
+        <path className={s.a} d="M9 35a10 10 0 0 1 20 0z" />
+        <rect className={s.b} x="36" y="11" width="20" height="4" rx="1.5" />
+        <rect className={s.b} x="36" y="19" width="14" height="4" rx="1.5" />
+        <rect className={s.a} x="36" y="28" width="17" height="7" rx="2.5" />
+      </Frame>
+    ),
+  },
+  { value: 'Rifare il mio sito', service: 'sviluppo-web', example: 'Per esempio: il sito è fermo da anni e i cantieri recenti non ci sono. L’indirizzo è…', art: like('Rifare il mio sito') },
+  { value: 'Non lo so ancora', service: 'sviluppo-web', example: 'Raccontaci che lavori fai e cosa vorresti migliorare…' },
+];
+
+export type Audience = 'web' | 'edili';
+
+const AUDIENCES: Record<Audience, { kinds: Kind[]; label: string; example: string; about?: string }> = {
+  web: { kinds: WEB_KINDS, label: 'Di cosa ti occupi?', example: 'Per esempio: impresa di impianti a Rubano, abbiamo già un sito…' },
+  edili: { kinds: BUILDER_KINDS, label: 'Che lavori fate, e dove?', example: 'Per esempio: nuove costruzioni e ampliamenti in provincia di Padova, siamo in sei…', about: 'Impresa edile' },
+};
 
 /**
  * The page's own quote form. It sends the same enquiry as the quote dialog
  * (same action, emails and inbox); the chosen goal opens the message.
  * Links with data-kind elsewhere on the page pick the goal on the way here.
  */
-export function WebQuoteForm() {
+export function WebQuoteForm({ audience = 'web', whatsapp = WHATSAPP_TEXT }: { audience?: Audience; whatsapp?: string }) {
+  const { kinds, label: question, example, about } = AUDIENCES[audience];
   const t = useTranslations('quoteDialog');
   const tServer = useTranslations('serverActions');
   const [kind, setKind] = useState('');
@@ -112,9 +144,10 @@ export function WebQuoteForm() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const choice = KINDS.find((k) => k.value === kind);
+    const choice = kinds.find((k) => k.value === kind);
     const message = String(data.get('message') ?? '').trim();
-    if (choice && message) data.set('message', `Obiettivo del sito: ${choice.value}\n\n${message}`);
+    const notes = [about && `Settore: ${about}`, choice && `Obiettivo del sito: ${choice.value}`].filter(Boolean).join('\n');
+    if (notes && message) data.set('message', `${notes}\n\n${message}`);
     data.set('service', choice?.service ?? 'sviluppo-web');
     data.delete('kind');
     startTransition(() => dispatch(data));
@@ -156,7 +189,7 @@ export function WebQuoteForm() {
       <fieldset>
         <legend className="mb-3 font-semibold">Cosa deve fare il sito?</legend>
         <div className={s.kinds}>
-          {KINDS.map((k) => (
+          {kinds.map((k) => (
             <label key={k.value} className={k.art ? undefined : s.unsure}>
               <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} />
               <span className={s.tile}>
@@ -170,13 +203,13 @@ export function WebQuoteForm() {
       </fieldset>
 
       <div>
-        <label htmlFor="wl-message" className={label}>Di cosa ti occupi?</label>
+        <label htmlFor="wl-message" className={label}>{question}</label>
         <textarea
           id="wl-message"
           name="message"
           required
           rows={4}
-          placeholder={KINDS.find((k) => k.value === kind)?.example ?? FIRST_EXAMPLE}
+          placeholder={kinds.find((k) => k.value === kind)?.example ?? example}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'wl-message-error' : undefined}
           className={cn(FIELD, 'h-auto min-h-[112px] w-full resize-y border py-3 text-base leading-relaxed outline-none md:text-base')}
@@ -215,7 +248,7 @@ export function WebQuoteForm() {
       </button>
       <p className={`text-center text-[15px] ${s.soft}`}>
         Preferisci WhatsApp?{' '}
-        <a href={whatsappUrl('Ciao, vorrei parlare di un sito web.')} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-primary">Scrivici lì</a>
+        <a href={whatsappUrl(whatsapp)} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-primary">Scrivici lì</a>
       </p>
     </form>
   );

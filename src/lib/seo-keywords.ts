@@ -170,12 +170,13 @@ export const GEOMETRI: KeywordSet = {
     'requirement — it feeds Person/Organization schema and is a real trust signal.',
 };
 
-/** Launch page #3. No exact case study yet — Colosimo is the nearest adjacency. */
+/** Launch page #3. Case study: GS Costruzioni. */
 export const IMPRESE_EDILI: KeywordSet = {
   path: '/siti-web/imprese-edili',
   primary: { term: 'sito web impresa edile', band: 'low', intent: 'commercial' },
   secondary: [
-    { term: 'sito web impresa di costruzioni', band: 'low', intent: 'commercial' },
+    { term: 'siti web per imprese edili', band: 'low', intent: 'commercial' },
+    { term: 'sito internet impresa edile', band: 'niche', intent: 'commercial' },
     { term: 'sito web azienda edile', band: 'low', intent: 'commercial' },
     { term: 'realizzazione siti web imprese edili', band: 'niche', intent: 'commercial' },
   ],

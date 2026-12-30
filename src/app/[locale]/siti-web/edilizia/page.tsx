@@ -48,10 +48,10 @@ const TRADE_PAGES: Array<{ name: string; path: string; blurb: string }> = [
       'Ristrutturazioni chiavi in mano, finiture, rifacimento bagni. Il prima-dopo è l\'argomento di vendita: il sito deve essere costruito attorno alla galleria lavori.',
   },
   {
-    name: 'Imprese edili e di costruzioni',
+    name: 'Imprese edili',
     path: '/siti-web/imprese-edili',
     blurb:
-      'Chi arriva sul sito vi sta valutando. Attestazione SOA, certificazioni, cantieri conclusi con importi — e la pagina lavoro che porta candidature.',
+      'Chi arriva sul sito vi sta valutando. Cantieri conclusi, certificazioni, richieste di sopralluogo e una pagina per chi cerca lavoro.',
   },
   {
     name: 'Imprese di costruzioni e preventivi online',

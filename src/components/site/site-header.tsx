@@ -58,7 +58,7 @@ const COPY = {
 const DARK_TOP = new Set(['/', '/chi-siamo', '/blog', '/inizia']);
 const DARK_PREFIXES = ['/blog/'];
 /** Navy at the top in Italian only. */
-const DARK_TOP_IT = new Set(['/servizi/sviluppo-web']);
+const DARK_TOP_IT = new Set(['/servizi/sviluppo-web', '/siti-web/imprese-edili']);
 
 /**
  * The site header: a full-width bar, see-through at the top of the page
