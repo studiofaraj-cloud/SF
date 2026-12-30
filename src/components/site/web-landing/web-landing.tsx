@@ -4,32 +4,25 @@ import { ArrowRight } from 'lucide-react';
 import { SERVICE_BRIEFS } from '@/lib/service-briefs';
 import { SERVICE_LOCAL_CONTENT } from '@/lib/service-local-content';
 import { FaqList } from '@/components/site/service-faq';
-import gs from '../../../../public/assets/landing-work/gs-costruzioni.jpg';
-import gsPhone from '../../../../public/assets/landing-work/gs-costruzioni-mobile.jpg';
-import infissi from '../../../../public/assets/landing-work/a-infissi.jpg';
-import infissiPhone from '../../../../public/assets/landing-work/a-infissi-mobile.jpg';
-import miniCar from '../../../../public/assets/landing-work/minicar.jpg';
-import miniCarPhone from '../../../../public/assets/landing-work/minicar-mobile.jpg';
-import olio from '../../../../public/assets/landing-work/olio-di-valeria.jpg';
-import olioPhone from '../../../../public/assets/landing-work/olio-di-valeria-mobile.jpg';
 import { Founder, H3, LINK, LandingShell, Lead, RelatedLinks, RequestSection, SECTION, Title, WRAP, WorkSection, type Work } from './landing-parts';
+import { GS, INFISSI, MINICAR, OLIO } from './shots';
 import { WebHero, type HeroClient } from './web-hero';
 import s from './web-landing.module.css';
 
 // Each quote is taken word for word from the client's published review.
 const CLIENTS: HeroClient[] = [
   {
-    site: 'gscostruzioni.ch', name: 'GS Costruzioni & Ristrutturazioni', desktop: gs, mobile: gsPhone, google: true,
+    site: 'gscostruzioni.ch', name: 'GS Costruzioni & Ristrutturazioni', ...GS, google: true,
     quote: 'Il risultato finale ha superato le mie aspettative e rappresenta perfettamente l’immagine che volevo dare alla mia azienda.',
     author: 'Giuliano Subashi, GS Costruzioni',
   },
   {
-    site: 'oliodivaleria.it', name: 'Olio di Valeria', desktop: olio, mobile: olioPhone, google: true,
+    site: 'oliodivaleria.it', name: 'Olio di Valeria', ...OLIO, google: true,
     quote: 'Hussein si è dimostrato sempre disponibile, preciso e professionale, con idee chiare e grande attenzione alle nostre esigenze.',
     author: 'L’Olio di Valeria',
   },
   {
-    site: 'ainfissi.it', name: 'A-Infissi', desktop: infissi, mobile: infissiPhone,
+    site: 'ainfissi.it', name: 'A-Infissi', ...INFISSI,
     quote: 'Molto professionali, consiglio',
     author: 'Arnold Meta, A-Infissi',
   },
@@ -37,17 +30,17 @@ const CLIENTS: HeroClient[] = [
 
 const WORK: Work[] = [
   {
-    site: 'ainfissi.it', title: 'A-Infissi, serramenti', desktop: infissi, mobile: infissiPhone,
+    site: 'ainfissi.it', title: 'A-Infissi, serramenti', ...INFISSI,
     project: 'sito-web-per-serramentista-in-romagna-a-infissi-gambettola',
     body: 'Chi cerca finestre vuole scegliere con calma e poi farsi prendere le misure. Qui sfoglia 20 cataloghi e chiede il sopralluogo. L’azienda trova ogni richiesta in un unico pannello.',
   },
   {
-    site: 'minicardiali.it', title: 'MiniCar di Ali, auto usate', desktop: miniCar, mobile: miniCarPhone,
+    site: 'minicardiali.it', title: 'MiniCar di Ali, auto usate', ...MINICAR,
     project: 'sito-web-e-gestionale-per-concessionaria-auto-usate-minicar-di-ali-ibrahim',
     body: 'Il team pubblica e toglie le auto da solo, senza passare da noi. Ogni richiesta arriva già collegata alla scheda dell’auto.',
   },
   {
-    site: 'oliodivaleria.it', title: 'Olio di Valeria, vendita online', desktop: olio, mobile: olioPhone,
+    site: 'oliodivaleria.it', title: 'Olio di Valeria, vendita online', ...OLIO,
     project: 'ecommerce-personalizzato-di-olio-di-valeria',
     body: 'Un’azienda agricola siciliana che vende il suo olio direttamente a chi lo mette in tavola, con pagamento online sul proprio sito.',
   },

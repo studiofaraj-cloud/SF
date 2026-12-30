@@ -1,20 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { whatsappUrl } from '@/lib/contact-info';
 import { SectionEdge } from '@/components/site/section-edge';
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon';
 import { WHATSAPP_TEXT } from './boot';
+import { Shot } from './shot';
+import type { Shots } from './shots';
 import s from './web-landing.module.css';
 
-export type HeroClient = {
+export type HeroClient = Shots & {
   site: string;
   name: string;
-  desktop: StaticImageData;
-  mobile: StaticImageData;
   quote: string;
   author: string;
   /** The review is a five-star one on Google. */
@@ -166,7 +165,7 @@ export function WebHero({ title, lead, clients, crumb = { href: '/it/servizi', l
               <div className={s.view}>
                 {clients.map((c, i) => (
                   <div key={c.site} className={s.slide} data-s={turn(i)} aria-hidden={i !== at}>
-                    <Image src={c.desktop} alt={`Sito web realizzato per ${c.name}`} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} />
+                    <Shot picture={c.desktop} alt={`Sito web realizzato per ${c.name}`} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 92vw" eager={i === 0} />
                   </div>
                 ))}
               </div>
@@ -174,7 +173,7 @@ export function WebHero({ title, lead, clients, crumb = { href: '/it/servizi', l
             <div className={s.phone}>
               {clients.map((c, i) => (
                 <div key={c.site} className={s.slide} data-s={turn(i)} aria-hidden={i !== at}>
-                  <Image src={c.mobile} alt={`${c.name} sul telefono`} sizes="150px" loading={i === 0 ? 'eager' : 'lazy'} />
+                  <Shot picture={c.mobile} alt={`${c.name} sul telefono`} eager={i === 0} />
                 </div>
               ))}
             </div>

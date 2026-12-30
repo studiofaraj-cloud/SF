@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react';
-import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CONTACT, OPEN_IN_MAPS_URL, whatsappUrl } from '@/lib/contact-info';
 import { RevealWords } from '@/components/site/reveal-words';
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon';
-import founder from '@/app/[locale]/siti-web/[area]/hussein-faraj.png';
 import { LANDING_ID, MOTION_BOOT, WHATSAPP_TEXT } from './boot';
 import { LandingMotion } from './landing-motion';
+import { Shot } from './shot';
+import { FOUNDER, type Shots } from './shots';
 import { WebQuoteForm, type Audience } from './web-quote-form';
 import s from './web-landing.module.css';
 
@@ -19,7 +19,7 @@ export const LINK = 'font-semibold text-foreground underline decoration-border d
 export const WRAP = 'container mx-auto px-5 md:px-8';
 export const SECTION = 'scroll-mt-16 py-20 lg:py-28';
 
-export type Work = { site: string; title: string; body: string; project: string; desktop: StaticImageData; mobile: StaticImageData };
+export type Work = { site: string; title: string; body: string; project: string } & Shots;
 
 const STEPS = [
   ['Ci scrivi', 'Dal modulo o su WhatsApp, come preferisci.'],
@@ -34,11 +34,11 @@ function Preview({ work, sizes }: { work: Work; sizes: string }) {
       <div className={s.win}>
         <div className={s.addr}>{work.site}</div>
         <div className={s.view}>
-          <Image src={work.desktop} alt={`Sito web realizzato per ${work.title}`} sizes={sizes} />
+          <Shot picture={work.desktop} alt={`Sito web realizzato per ${work.title}`} sizes={sizes} />
         </div>
       </div>
       <div className={s.phone}>
-        <Image src={work.mobile} alt={`${work.title}, versione per telefono`} sizes="160px" />
+        <Shot picture={work.mobile} alt={`${work.title}, versione per telefono`} />
       </div>
     </div>
   );
@@ -116,7 +116,7 @@ export function Founder() {
       <div aria-hidden className={s.meGlow} />
       <div aria-hidden className={s.rings}><i /><i /><i /></div>
       <div className={`${WRAP} relative grid items-end lg:grid-cols-[.85fr_1fr] lg:gap-[72px]`}>
-        <Image src={founder} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 1024px) 470px, 290px" className={`mx-auto mt-14 h-auto w-full max-w-[290px] lg:max-w-[470px] ${s.portrait}`} />
+        <Shot picture={FOUNDER} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 1024px) 470px, 290px" className={`mx-auto mt-14 h-auto w-full max-w-[290px] lg:max-w-[470px] ${s.portrait}`} />
         <div className="pb-20 lg:self-center lg:py-28">
           <Title>Piacere, sono Hussein Faraj</Title>
           <div data-in="" className={`mt-6 space-y-5 text-lg leading-relaxed text-white/80 ${s.txt}`}>

@@ -2,13 +2,8 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { FaqList } from '@/components/site/service-faq';
-import gs from '../../../../public/assets/landing-work/gs-costruzioni.jpg';
-import gsPhone from '../../../../public/assets/landing-work/gs-costruzioni-mobile.jpg';
-import infissi from '../../../../public/assets/landing-work/a-infissi.jpg';
-import infissiPhone from '../../../../public/assets/landing-work/a-infissi-mobile.jpg';
-import novametris from '../../../../public/assets/landing-work/novametris.jpg';
-import novametrisPhone from '../../../../public/assets/landing-work/novametris-mobile.jpg';
 import { Founder, H3, LINK, LandingShell, Lead, RelatedLinks, RequestSection, SECTION, Title, WRAP, WorkSection, type Work } from './landing-parts';
+import { GS, INFISSI, NOVAMETRIS } from './shots';
 import { WebHero, type HeroClient } from './web-hero';
 import s from './web-landing.module.css';
 
@@ -18,12 +13,12 @@ const GUIDE = '/it/blog/sito-web-per-imprese-edili-cosa-cercano-davvero-i-client
 // Each quote is taken word for word from the client's published review.
 const CLIENTS: HeroClient[] = [
   {
-    site: 'gscostruzioni.ch', name: 'GS Costruzioni & Ristrutturazioni', desktop: gs, mobile: gsPhone, google: true,
+    site: 'gscostruzioni.ch', name: 'GS Costruzioni & Ristrutturazioni', ...GS, google: true,
     quote: 'Il risultato finale ha superato le mie aspettative e rappresenta perfettamente l’immagine che volevo dare alla mia azienda.',
     author: 'Giuliano Subashi, GS Costruzioni',
   },
   {
-    site: 'ainfissi.it', name: 'A-Infissi', desktop: infissi, mobile: infissiPhone,
+    site: 'ainfissi.it', name: 'A-Infissi', ...INFISSI,
     quote: 'Molto professionali, consiglio',
     author: 'Arnold Meta, A-Infissi',
   },
@@ -32,17 +27,17 @@ const CLIENTS: HeroClient[] = [
 // Facts from each project's own page.
 const WORK: Work[] = [
   {
-    site: 'gscostruzioni.ch', title: 'GS Costruzioni, impresa edile', desktop: gs, mobile: gsPhone,
+    site: 'gscostruzioni.ch', title: 'GS Costruzioni, impresa edile', ...GS,
     project: 'sito-web-per-impresa-di-ristrutturazioni-in-ticino-gs-costruzioni-ristrutturazioni',
     body: 'Lavorava con il passaparola e online non c’era. Oggi ha una pagina per ogni tipo di intervento, in quattro lingue, e chi vuole un preventivo lo chiede dal sito.',
   },
   {
-    site: 'ainfissi.it', title: 'A-Infissi, serramenti e posa', desktop: infissi, mobile: infissiPhone,
+    site: 'ainfissi.it', title: 'A-Infissi, serramenti e posa', ...INFISSI,
     project: 'sito-web-per-serramentista-in-romagna-a-infissi-gambettola',
     body: 'I lavori fatti sono divisi per località, così chi abita a Cesena vede quelli di Cesena. Sopralluoghi e preventivi arrivano in un unico pannello.',
   },
   {
-    site: 'novametris.com', title: 'Novametris, rilievi per i cantieri', desktop: novametris, mobile: novametrisPhone,
+    site: 'novametris.com', title: 'Novametris, rilievi per i cantieri', ...NOVAMETRIS,
     project: 'novametris-sito-web-per-marchio-di-rilievi-topografici-e-laser-scanner-3d',
     body: 'Il preventivo si chiede in tre passaggi, allegando planimetrie, foto e file DWG. Il geometra ha già il quadro tecnico prima del sopralluogo.',
   },
