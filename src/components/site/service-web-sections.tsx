@@ -93,15 +93,22 @@ export function WebScenarios({
 }
 
 /** Template / freelance / studio, as one table that stacks into cards on phones. */
-export function WebComparison({ m }: { m: Msg }) {
+export function WebComparison({ m, embedded = false }: { m: Msg; embedded?: boolean }) {
   const d = m.differentiators;
   const cols = d.columns;
   const cell = 'max-md:block max-md:py-1 max-md:before:mr-2 max-md:before:font-mono max-md:before:text-[11px] max-md:before:uppercase max-md:before:tracking-[0.14em] max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]';
 
   return (
-    <section className="container mx-auto px-5 md:px-8">
-      <Header title={`${d.title} ${d.titleHighlight}`} lead={d.subtitle} />
-      <table className="mt-12 w-full border-collapse text-left md:mt-16">
+    <section className={embedded ? undefined : 'container mx-auto px-5 md:px-8'}>
+      {embedded ? (
+        <>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{`${d.title} ${d.titleHighlight}`}</h2>
+          <p className="mt-4 text-muted-foreground">{d.subtitle}</p>
+        </>
+      ) : (
+        <Header title={`${d.title} ${d.titleHighlight}`} lead={d.subtitle} />
+      )}
+      <table className={`w-full border-collapse text-left ${embedded ? 'mt-6' : 'mt-12 md:mt-16'}`}>
         <caption className="sr-only">{d.subtitle}</caption>
         <thead className="max-md:sr-only">
           <tr className="border-b-2 border-foreground">
@@ -126,7 +133,7 @@ export function WebComparison({ m }: { m: Msg }) {
           ))}
         </tbody>
       </table>
-      {d.cta && (
+      {d.cta && !embedded && (
         <div className="mt-10">
           <ServiceQuoteButton label={d.cta} service="consulenza" message={m.prefill?.differentiators} variant="outline" />
         </div>

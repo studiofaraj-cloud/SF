@@ -1,7 +1,7 @@
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ServicePage, type ServicePageContent, type ServiceProof } from '@/components/site/service-page';
 import { WebComparison, WebFaq, WebScenarios, WebSectors, WebTwoPaths } from '@/components/site/service-web-sections';
-import { ServiceLocal } from '@/components/site/service-local';
+import { WebLanding } from '@/components/site/web-landing/web-landing';
 import { getProjectsAction } from '@/lib/actions';
 import { SERVICES } from '@/lib/services-catalog';
 import type { Locale } from '@/i18n/config';
@@ -17,10 +17,14 @@ const EXAMPLES = {
   platform: 'ecommerce-personalizzato-di-olio-di-valeria',
 } as const;
 
+/** The Italian FAQ (v2.faq.items) the landing doesn't already answer above. */
+const LANDING_FAQS = [0, 2, 4, 5, 7, 1];
+
 /**
- * /servizi/sviluppo-web — the shared service template with this page's own
- * sections (scenarios, comparison, sectors, process, stack, FAQ) and its
- * two-path closing. Copy from services.webDevelopment.v2.
+ * /servizi/sviluppo-web. Italian visitors get the landing (WebLanding), built
+ * for local searches. English keeps the shared service template with this
+ * page's own sections and two-path closing. Copy from
+ * services.webDevelopment.v2.
  */
 export default async function SviluppoWebPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -29,6 +33,11 @@ export default async function SviluppoWebPage({ params }: { params: Promise<{ lo
 
   const messages = (await getMessages({ locale: lang })) as Record<string, any>;
   const m = messages.services.webDevelopment.v2;
+
+  if (lang === 'it') {
+    const faqs = LANDING_FAQS.map((i) => m.faq.items[i] as { q: string; a: string }).filter(Boolean);
+    return <WebLanding title="Realizzazione siti web a Padova" faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />;
+  }
 
   let projects: Project[] = [];
   try {
@@ -80,8 +89,6 @@ export default async function SviluppoWebPage({ params }: { params: Promise<{ lo
         lead: m.stack.subtitle,
         items: (m.stack.groups as { name: string; items: string[] }[]).map((g) => ({ name: g.name, description: g.items.join(', ') })),
       },
-      // How we work in Padova, timing and cost (Italian page), right before the FAQ.
-      ...(lang === 'it' ? [{ kind: 'node' as const, node: <ServiceLocal service="webDevelopment" /> }] : []),
       { kind: 'node', node: <WebFaq m={m} /> },
     ],
     closingNode: <WebTwoPaths m={m} locale={lang} />,

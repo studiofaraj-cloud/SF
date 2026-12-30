@@ -12,17 +12,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const seoContent = {
     it: {
       title: 'Realizzazione siti web a Padova',
-      description: 'Studio Faraj crea siti web su misura a Padova. Per un sito vetrina di 5–8 pagine considera 2–4 settimane. Il codice è tuo. Chiedi un preventivo gratuito.',
+      description: 'Creazione di siti web professionali a Padova: siti vetrina, siti aziendali ed e-commerce su misura. Il codice è tuo. Chiedi un preventivo gratuito.',
       keywords: [
         'realizzazione siti web Padova',
-        'sviluppatore React Next.js Padova',
-        'sito web personalizzato senza template Veneto',
-        'sviluppo web',
-        'siti web personalizzati',
-        'sviluppo web Padova',
         'creazione siti web Padova',
-        'web development',
-        'siti responsive',
+        'siti web Padova',
+        'realizzazione siti internet Padova',
+        'siti web professionali',
+        'sito web aziendale',
+        'sito vetrina',
       ],
     },
     en: {

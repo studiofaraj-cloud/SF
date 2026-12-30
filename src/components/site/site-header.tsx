@@ -57,6 +57,8 @@ const COPY = {
  */
 const DARK_TOP = new Set(['/', '/chi-siamo', '/blog', '/inizia']);
 const DARK_PREFIXES = ['/blog/'];
+/** Navy at the top in Italian only. */
+const DARK_TOP_IT = new Set(['/servizi/sviluppo-web']);
 
 /**
  * The site header: a full-width bar, see-through at the top of the page
@@ -81,21 +83,23 @@ export function SiteHeader({ rating = null }: { rating?: HeaderRating }) {
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    // A busy page delivers several entries at once, oldest first: only the last is current.
+    const io = new IntersectionObserver((entries) => setScrolled(!entries[entries.length - 1].isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   const path = removeLocaleFromPath(pathname);
+  const darkTop = DARK_TOP.has(path) || (locale === 'it' && DARK_TOP_IT.has(path));
   const byPrefix = DARK_PREFIXES.some((p) => path.startsWith(p));
   const [lightPath, setLightPath] = useState<string | null>(null);
   const [markedPath, setMarkedPath] = useState<string | null>(null);
   useEffect(() => {
     const marked = !!document.querySelector('[data-dark-top]');
     if (byPrefix && !marked) setLightPath(path);
-    if (!DARK_TOP.has(path) && !byPrefix && marked) setMarkedPath(path);
-  }, [byPrefix, path]);
-  const listed = (DARK_TOP.has(path) || byPrefix) && lightPath !== path;
+    if (!darkTop && !byPrefix && marked) setMarkedPath(path);
+  }, [byPrefix, darkTop, path]);
+  const listed = (darkTop || byPrefix) && lightPath !== path;
   const onDark = !scrolled && (listed || markedPath === path);
   const isActive = (href: string) => {
     const localized = getLocalizedPath(href, locale);

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { StructuredDataServer } from '@/components/seo/structured-data-server';
 import { FaqList } from '@/components/site/service-faq';
+import { WebComparison } from '@/components/site/service-web-sections';
 import { Button } from '@/components/ui/button';
 import { CONTACT, OPEN_IN_MAPS_URL } from '@/lib/contact-info';
 import {
@@ -81,6 +82,7 @@ const heading = 'text-2xl font-bold tracking-tight sm:text-3xl';
 export default async function AgencyGuide({ params }: Props) {
   if ((await params).locale !== 'it') notFound();
   setRequestLocale('it');
+  const messages = (await getMessages({ locale: 'it' })) as Record<string, any>;
 
   return (
     <article className="container mx-auto max-w-5xl space-y-14 px-5 pb-24 pt-32 md:px-8 md:pt-40">
@@ -125,6 +127,8 @@ export default async function AgencyGuide({ params }: Props) {
         </ol>
         <Link className={link} href="/it/quanto-costa-un-sito-web">Come leggere i costi di un sito web</Link>
       </section>
+
+      <WebComparison m={messages.services.webDevelopment.v2} embedded />
 
       <section id="progetti" className="scroll-mt-24 space-y-6">
         <h2 className={heading}>Cosa guardare nel portfolio di un’agenzia?</h2>
