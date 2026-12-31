@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { ReviewAvatar } from '@/components/site/review-avatar';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -12,6 +11,8 @@ import { FaqList } from '@/components/site/service-faq';
 import { ServiceQuoteButton } from '@/components/site/service-quote-button';
 import { generateMetadata as buildMetadata, generateStructuredDataBreadcrumbList, generateStructuredDataService, siteConfig } from '@/lib/seo';
 import { areaPath, areaSlugs, webAreas, type WebArea } from '@/lib/web-areas';
+import { ButtonLink } from './button-link';
+import { ClientReviews } from './client-reviews';
 import { landings } from './landings';
 import { landingTestimonials as reviews } from './landing-testimonials';
 import { DemoGallery, SitePreview } from './site-preview';
@@ -84,6 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const link = 'font-semibold underline decoration-primary/60 underline-offset-4 hover:decoration-current';
+const chip = 'inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium ring-1 ring-inset ring-border transition-colors hover:bg-foreground hover:text-background hover:ring-foreground';
 const heading = 'font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl';
 const split = 'grid gap-8 border-t border-border pt-10 lg:grid-cols-[2fr_3fr] lg:gap-16';
 
@@ -101,7 +103,7 @@ export default async function AreaPage({ params }: Props) {
     { name: title, url },
   ]);
   const conceptOrder = slug === 'treviso' || slug === 'milano' ? [...demos].reverse() : demos;
-  const quote = <ServiceQuoteButton service="sviluppo-web" label="Chiedi un preventivo gratuito" message={page.message} />;
+  const quote = <ServiceQuoteButton service="sviluppo-web" label="Chiedi un preventivo gratuito" message={page.message} className="max-sm:px-4" />;
   return (
     <article className="container mx-auto max-w-7xl space-y-16 px-5 pb-24 pt-24 md:space-y-24 md:px-8 md:pt-28">
       <StructuredDataServer id={`web-${slug}`} data={[service, crumb]} />
@@ -112,12 +114,12 @@ export default async function AreaPage({ params }: Props) {
           </nav>
           <h1 className="font-display text-[clamp(2.2rem,4.9vw,4.35rem)] font-bold leading-[1.03] tracking-[-0.045em]">{title}</h1>
           <p className="max-w-2xl text-lg leading-relaxed md:text-xl">{page.lead}</p>
-          <div className="flex flex-wrap items-center gap-5">{quote}<a className={link} href="#lavori">Guarda i lavori</a></div>
+          <div className="flex flex-wrap items-center gap-3">{quote}<ButtonLink href="#lavori">Guarda i lavori</ButtonLink></div>
           <p className="text-sm text-muted-foreground">Risposta entro 24 ore lavorative · Studio a Padova</p>
           {reviews.length > 0 && (
             <a href="#recensioni" className="inline-flex items-center gap-3 text-sm font-medium hover:underline">
               <span className="flex -space-x-2" aria-hidden>
-                {reviews.map(r => <ReviewAvatar key={r.name} name={r.name} />)}
+                {reviews.map(r => <span key={r.name} className="grid h-10 w-10 place-items-center rounded-full bg-accent text-xs font-bold text-primary ring-2 ring-background">{r.initials}</span>)}
               </span>
               Cosa dicono i clienti ↓
             </a>
@@ -144,25 +146,9 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
       {reviews.length > 0 && (
-        <section id="recensioni" className="scroll-mt-28 space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <h2 className={heading}>Chi ha lavorato con noi</h2>
-          </div>
-          <div className="grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
-            {reviews.map(r => (
-              <figure key={r.name} className="border-t border-border pt-5">
-                <figcaption className="flex items-center gap-3">
-                  <ReviewAvatar name={r.name} />
-                  <div>
-                    <div className="font-semibold">{r.name}</div>
-                    <div className="text-sm text-muted-foreground">{r.role ? r.role + ' · ' : ''}{r.company}</div>
-                  </div>
-                </figcaption>
-                <blockquote className="mt-5 max-h-60 overflow-y-auto pe-3 whitespace-pre-line leading-relaxed" tabIndex={0}>“{r.text}”</blockquote>
-                <Link className={`mt-4 inline-block ${link}`} href={'/it/projects/' + r.project}>Vedi il progetto</Link>
-              </figure>
-            ))}
-          </div>
+        <section id="recensioni" className="scroll-mt-28 space-y-10">
+          <h2 className={heading}>Chi ha lavorato con noi</h2>
+          <ClientReviews />
         </section>
       )}
       <section className={split}>
@@ -189,9 +175,11 @@ export default async function AreaPage({ params }: Props) {
           ))}
           <div className="border-l-4 border-primary pl-6">
             <p className="text-lg leading-relaxed">{highlights[slug].test}</p>
-            <Link href="/it/call-booking" className={`mt-4 inline-block ${link}`}>Parliamone in una chiamata gratuita di 30 minuti</Link>
+            <div className="mt-4">
+              <ButtonLink href="/it/call-booking">Parliamone in una chiamata gratuita di 30 minuti</ButtonLink>
+            </div>
           </div>
-          <Link className={link} href={'/it' + page.related[1]}>{page.related[0]}</Link>
+          <ButtonLink href={'/it' + page.related[1]}>{page.related[0]}</ButtonLink>
         </div>
       </section>
 
@@ -199,9 +187,9 @@ export default async function AreaPage({ params }: Props) {
         <div className="space-y-6 p-7 md:self-center lg:p-14">
           <h2 className={heading}>Piacere, sono Hussein Faraj.</h2>
           <p className="max-w-lg text-lg leading-relaxed">Ho fondato Studio Faraj nel 2020. Al primo incontro ti chiedo di mostrarmi come lavori oggi. Insieme scegliamo cosa mettere online subito e cosa può aspettare.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link className="rounded-xl bg-white px-5 py-4 font-semibold text-[#08142e] hover:bg-blue-50" href="/it/call-booking">Prenota 30 minuti gratuiti</Link>
-            <Link className={link} href="/it/chi-siamo">Conosci lo studio</Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <ButtonLink href="/it/call-booking" tone="white">Prenota 30 minuti gratuiti</ButtonLink>
+            <ButtonLink href="/it/chi-siamo" tone="glass">Conosci lo studio</ButtonLink>
           </div>
         </div>
         <Shot picture={FOUNDER} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 480px) 384px, 80vw" className="mx-auto mt-4 h-auto w-full max-w-sm" />
@@ -219,7 +207,7 @@ export default async function AreaPage({ params }: Props) {
               <div><h3 className="font-display text-xl font-bold">{label}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></div>
             </div>
           ))}
-          <Link className={link} href="/it/quanto-costa-un-sito-web">Quali voci incidono sul prezzo?</Link>
+          <ButtonLink href="/it/quanto-costa-un-sito-web">Quali voci incidono sul prezzo?</ButtonLink>
         </div>
       </section>
       <section className={split}>
@@ -229,12 +217,12 @@ export default async function AreaPage({ params }: Props) {
       <section className="space-y-6 rounded-2xl bg-muted p-6 md:p-12">
         <h2 className={heading}>{page.prompt}</h2>
         <p className="max-w-2xl text-lg leading-relaxed">Bastano due righe e il link al tuo sito, se ne hai uno. Entro 24 ore lavorative ti rispondiamo con le domande che ci servono per preparare il preventivo gratuito.</p>
-        <div className="flex flex-wrap items-center gap-6">{quote}<Link className={link} href="/it/call-booking">Preferisci parlarne a voce?</Link></div>
+        <div className="flex flex-wrap items-center gap-3 pt-2">{quote}<ButtonLink href="/it/call-booking">Preferisci parlarne a voce?</ButtonLink></div>
       </section>
-      <nav aria-label="Altre zone servite" className="flex flex-wrap gap-x-6 gap-y-4 border-t border-border pt-8">
-        <Link className={link} href="/it/servizi/sviluppo-web">Siti web a Padova</Link>
+      <nav aria-label="Altre zone servite" className="flex flex-wrap gap-2 border-t border-border pt-8">
+        <Link className={chip} href="/it/servizi/sviluppo-web">Siti web a Padova</Link>
         {areaSlugs.filter(key => key !== slug).map(key => (
-          <Link className={link} href={'/it' + areaPath(key)} key={key}>{webAreas[key]}</Link>
+          <Link className={chip} href={'/it' + areaPath(key)} key={key}>{webAreas[key]}</Link>
         ))}
       </nav>
     </article>
