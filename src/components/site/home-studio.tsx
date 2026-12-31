@@ -53,7 +53,7 @@ export function HomeStudio({ locale }: { locale: Locale }) {
         <figure className="flex items-center gap-4 lg:col-span-4 lg:block">
           <div className="rv-img relative aspect-square w-24 shrink-0 overflow-clip rounded-xl bg-muted [--rv-r:0.75rem] lg:w-full lg:max-w-[22rem]">
             <Image
-              src="/assets/hussein-faraj-fondatore-studio-faraj.webp"
+              src="/assets/hussein-faraj-fondatore-studio-faraj-ritratto.webp"
               alt={copy.alt}
               fill
               sizes="(min-width: 1024px) 352px, 96px"

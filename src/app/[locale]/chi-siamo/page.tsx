@@ -12,7 +12,7 @@ import { SERVICES, serviceGroupsFor } from '@/lib/services-catalog';
 import type { Locale } from '@/i18n/config';
 
 const MONO = 'font-mono text-[11px] uppercase tracking-[0.16em]';
-const PHOTO = '/assets/hussein-faraj-fondatore-studio-faraj.webp';
+const PHOTO = '/assets/hussein-faraj-fondatore-studio-faraj-ritratto.webp';
 const LINKEDIN = 'https://www.linkedin.com/in/hussein-faraj-9572b72b5/';
 const EMAIL = 'husseinfaraj101@gmail.com';
 

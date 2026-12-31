@@ -87,7 +87,7 @@ export default async function ChiSiamoLayout({
     generateStructuredDataPerson({
       name: 'Hussein Faraj',
       jobTitle: 'Founder & Full-Stack Developer',
-      image: '/assets/hussein-faraj-fondatore-studio-faraj.webp',
+      image: '/assets/hussein-faraj-fondatore-studio-faraj-ritratto.webp',
       url: pageUrl,
     }),
   ];

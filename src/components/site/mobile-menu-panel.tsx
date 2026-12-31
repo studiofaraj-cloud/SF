@@ -307,7 +307,7 @@ export default function MobileMenuPanel({
             <div className="mm-item mx-7 mt-6 rounded-2xl bg-white/[0.05] p-4 ring-1 ring-white/10" style={item(NAV.length)}>
               <div className="flex items-center gap-3.5">
                 <Image
-                  src="/assets/hussein-faraj-fondatore-studio-faraj.webp"
+                  src="/assets/hussein-faraj-fondatore-studio-faraj-ritratto.webp"
                   alt=""
                   width={52}
                   height={52}
