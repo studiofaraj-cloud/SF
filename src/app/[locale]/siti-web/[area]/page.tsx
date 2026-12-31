@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { ReviewAvatar } from '@/components/site/review-avatar';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { StructuredDataServer } from '@/components/seo/structured-data-server';
+import { Shot } from '@/components/site/web-landing/shot';
+import { FOUNDER, GS, INFISSI, MINICAR, NOVAMETRIS, OLIO } from '@/components/site/web-landing/shots';
 import { FaqList } from '@/components/site/service-faq';
 import { ServiceQuoteButton } from '@/components/site/service-quote-button';
 import { generateMetadata as buildMetadata, generateStructuredDataBreadcrumbList, generateStructuredDataService, siteConfig } from '@/lib/seo';
@@ -14,26 +15,13 @@ import { areaPath, areaSlugs, webAreas, type WebArea } from '@/lib/web-areas';
 import { landings } from './landings';
 import { landingTestimonials as reviews } from './landing-testimonials';
 import { DemoGallery, SitePreview } from './site-preview';
-import founder from './hussein-faraj.png';
-import hotel from './palazzo-aurelia.png';
-import fashion from './velora.png';
-import infissi from '../../../../../public/assets/landing-work/a-infissi.jpg';
-import novametris from '../../../../../public/assets/landing-work/novametris.jpg';
-import olio from '../../../../../public/assets/landing-work/olio-di-valeria.jpg';
-import napoli from '../../../../../public/assets/landing-work/bella-napoli.webp';
-import gs from '../../../../../public/assets/landing-work/gs-costruzioni.jpg';
-import miniCar from '../../../../../public/assets/landing-work/minicar.jpg';
-import infissiPhone from '../../../../../public/assets/landing-work/a-infissi-mobile.jpg';
-import novaPhone from '../../../../../public/assets/landing-work/novametris-mobile.jpg';
-import olioPhone from '../../../../../public/assets/landing-work/olio-di-valeria-mobile.jpg';
-import gsPhone from '../../../../../public/assets/landing-work/gs-costruzioni-mobile.jpg';
-import carPhone from '../../../../../public/assets/landing-work/minicar-mobile.jpg';
+import { fashion, gs, hotel, infissi, miniCar, napoli, novametris, olio } from './shots';
 
 export const revalidate = 86400;
 
 const phones = {
-  veneto: infissiPhone, vicenza: novaPhone, treviso: olioPhone,
-  venezia: undefined, verona: gsPhone, milano: carPhone,
+  veneto: INFISSI.mobile, vicenza: NOVAMETRIS.mobile, treviso: OLIO.mobile,
+  venezia: undefined, verona: GS.mobile, milano: MINICAR.mobile,
 };
 
 const highlights = {
@@ -216,7 +204,7 @@ export default async function AreaPage({ params }: Props) {
             <Link className={link} href="/it/chi-siamo">Conosci lo studio</Link>
           </div>
         </div>
-        <Image src={founder} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 1024px) 460px, 80vw" className="mx-auto mt-4 h-auto w-full max-w-sm" />
+        <Shot picture={FOUNDER} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 480px) 384px, 80vw" className="mx-auto mt-4 h-auto w-full max-w-sm" />
       </section>
       <section className={split}>
         <h2 className={heading}>Cosa ricevi, dal preventivo alla consegna</h2>

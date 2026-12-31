@@ -1,12 +1,13 @@
 'use client';
 
-import Image, { type StaticImageData } from 'next/image';
 import { Expand, X } from 'lucide-react';
 import { ServiceQuoteButton } from '@/components/site/service-quote-button';
+import { Shot } from '@/components/site/web-landing/shot';
+import type { Picture } from '@/components/site/web-landing/shots';
 import { useRef, useState } from 'react';
 import styles from './preview.module.css';
 
-type Demo = { image: StaticImageData; name: string; title: string; service: string; message: string };
+type Demo = { image: Picture; name: string; title: string; service: string; message: string };
 
 export function DemoGallery({ demos }: { demos: Demo[] }) {
   const [selected, setSelected] = useState(0);
@@ -34,8 +35,8 @@ export function DemoGallery({ demos }: { demos: Demo[] }) {
 }
 
 export function SitePreview({ image, label, hero = false, framed = false, mobile }: {
-  image: StaticImageData;
-  mobile?: StaticImageData;
+  image: Picture;
+  mobile?: Picture;
   label: string;
   hero?: boolean;
   framed?: boolean;
@@ -58,17 +59,17 @@ export function SitePreview({ image, label, hero = false, framed = false, mobile
           <Expand className="h-4 w-4 shrink-0" aria-hidden />
         </span>
         <span className={`${styles.window} ${hero ? styles.hero : ''}`}>
-          <Image
-            src={image}
+          <Shot
+            picture={image}
             alt={`Anteprima del sito di ${label}`}
-            sizes="(min-width: 1280px) 605px, (min-width: 1024px) 50vw, 94vw"
+            sizes={hero ? '(min-width: 1280px) 605px, (min-width: 1024px) 50vw, 94vw' : '(min-width: 1024px) 345px, 84vw'}
             className="h-auto w-full"
-            preload={hero}
+            eager={hero}
           />
         </span>
       </button>
       {mobile && (
-        <Image src={mobile} sizes="(max-width: 640px) 25vw, 154px" alt={`Versione mobile di ${label}`} className={styles.phone} />
+        <Shot picture={mobile} alt={`Versione mobile di ${label}`} className={styles.phone} />
       )}
       <dialog ref={dialog} aria-label={label} className="fixed inset-0 m-auto max-h-[90dvh] w-[96vw] max-w-6xl overflow-y-auto overscroll-contain rounded-xl bg-background text-foreground backdrop:bg-black/75">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-background px-4 py-2 font-semibold">
@@ -77,7 +78,7 @@ export function SitePreview({ image, label, hero = false, framed = false, mobile
             Chiudi <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
-        <Image src={image} alt={`Schermata completa di ${label}`} sizes="(min-width: 1200px) 1152px, 96vw" className="h-auto w-full" />
+        <Shot picture={image} alt={`Schermata completa di ${label}`} sizes="(min-width: 1200px) 1152px, 96vw" className="h-auto w-full" />
       </dialog>
     </div>
   );
