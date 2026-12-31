@@ -113,11 +113,14 @@ export function WorkSection({ title, lead, works }: { title: string; lead: strin
 export function Founder() {
   return (
     <section id="hussein" data-scrub className={`scroll-mt-16 ${s.me}`}>
-      <div aria-hidden className={s.meGlow} />
-      <div aria-hidden className={s.rings}><i /><i /><i /></div>
-      <div className={`${WRAP} relative grid items-end lg:grid-cols-[.85fr_1fr] lg:gap-[72px]`}>
-        <Shot picture={FOUNDER} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 1024px) 470px, 290px" className={`mx-auto mt-14 h-auto w-full max-w-[290px] lg:max-w-[470px] ${s.portrait}`} />
-        <div className="pb-20 lg:self-center lg:py-28">
+      <div className={`${WRAP} relative grid items-end lg:grid-cols-[1fr_.85fr] lg:gap-[72px]`}>
+        {/* On the right from 1024px: the open hand leads to the text. */}
+        <div className="relative mx-auto mt-14 w-full max-w-[290px] lg:order-2 lg:max-w-[470px]">
+          <div aria-hidden className={s.meGlow} />
+          <div aria-hidden className={s.rings}><i /><i /><i /></div>
+          <Shot picture={FOUNDER} alt="Hussein Faraj, fondatore di Studio Faraj" sizes="(min-width: 1024px) 470px, 290px" className={`relative h-auto w-full ${s.portrait}`} />
+        </div>
+        <div className="relative pb-20 lg:self-center lg:py-28">
           <Title>Piacere, sono Hussein Faraj</Title>
           <div data-in="" className={`mt-6 space-y-5 text-lg leading-relaxed text-white/80 ${s.txt}`}>
             <p>Ho fondato Studio Faraj nel 2020. Quando ci scrivi, ti rispondo io. Al primo incontro ti chiedo di mostrarmi come lavori oggi, poi scegliamo insieme cosa mettere online subito e cosa può aspettare.</p>
